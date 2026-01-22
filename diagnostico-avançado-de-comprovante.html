@@ -317,7 +317,7 @@
       <pre>Transferência PIX
 Valor: R$ 10,00
 Data: 06/09/2025
-Chave: santossilvac992@gemail.com
+Chave: santossilvac992@gmail.com
 Banco: NuBank (260)
 Descrição: Manutenção mensal do site - Salão Digital</pre>
       
@@ -325,7 +325,7 @@ Descrição: Manutenção mensal do site - Salão Digital</pre>
       <pre>Transferência PIX
 Valor: R$ 50,00
 Data: 06/09/2025
-Chave: santossilvac992@gemail.com
+Chave: santossilvac992@gmail.com
 Banco: NuBank (260)
 Descrição: Compra de domínio próprio - Salão Digital</pre>
     </div>
@@ -535,6 +535,12 @@ ${typeof conteudo === 'object' ? JSON.stringify(conteudo, null, 2) : conteudo}
       
       async function diagnosticarComprovante() {
         const arquivo = uploadInput.files[0];
+        // Garantir que TODAS variáveis estejam definidas no escopo principal
+        let dataValida = false;
+        let dataValidaTexto = false;
+        let motivoDataInvalida = '';
+        let mesVigente, anoVigente;
+        
         mostrarResultado('Analisando comprovante...', 'info');
         
         if (!arquivo) {
@@ -566,6 +572,31 @@ ${typeof conteudo === 'object' ? JSON.stringify(conteudo, null, 2) : conteudo}
           
           // Análise detalhada
           analisarComprovante(conteudo);
+          
+          // Verificação de pagamento
+          const conteudoStr = typeof conteudo === 'object' ? JSON.stringify(conteudo) : conteudo;
+          const resultadoPagamento = verificarPagamentoPIX(conteudoStr);
+          
+          if (resultadoPagamento.sucesso) {
+            mostrarResultado(`${resultadoPagamento.mensagem}\n\n✅ ACESSO LIBERADO! Você pode agora acessar seu site personalizado.`, 'sucesso');
+            
+            // Atualizar lista de pagamentos
+            setTimeout(() => {
+              if (document.getElementById('listaPagamentosPendentes')) {
+                document.getElementById('listaPagamentosPendentes').innerHTML = mostrarPagamentosPendentes();
+              }
+            }, 2000);
+          } else {
+            // Mesmo que não encontre pagamento, mostrar resultado da verificação
+            const resultadoDiv = document.getElementById('resultadoPagamento');
+            if (resultadoDiv) {
+              resultadoDiv.innerHTML = `
+                <div class="${resultadoPagamento.sucesso ? 'sucesso' : 'warning'}" style="padding:10px;border-radius:5px">
+                  ${resultadoPagamento.mensagem}
+                </div>
+              `;
+            }
+          }
           
         } catch (error) {
           console.error('Erro ao diagnosticar comprovante:', error);
@@ -623,7 +654,7 @@ ${typeof conteudo === 'object' ? JSON.stringify(conteudo, null, 2) : conteudo}
       }
       
       function analisarComprovante(conteudo) {
-        const chaveAutorizada = "santossilvac992@gemail.com";
+        const chaveAutorizada = "santossilvac992@gmail.com";
         const nomeBeneficiarioAutorizado = "Celio Santos Silva";
         
         // Preços dos serviços do site
@@ -634,6 +665,10 @@ ${typeof conteudo === 'object' ? JSON.stringify(conteudo, null, 2) : conteudo}
         
         // Gerar valores autorizados para serviços do site
         const valoresAutorizados = gerarValoresAutorizados(precosServicos);
+        
+        // Adicionar valor de teste
+        valoresAutorizados.push("1,00");
+        valoresAutorizados.push("1.00");
         
         const codigosBancoValidos = ["260", "001", "033", "104", "237", "341", "077", "212", "336", "756"]; // Principais bancos brasileiros
         
@@ -648,6 +683,8 @@ ${typeof conteudo === 'object' ? JSON.stringify(conteudo, null, 2) : conteudo}
           });
           
           // Adicionar valores especiais mais comuns
+          valores.add("1,00");
+          valores.add("1.00");
           valores.add("10,00");
           valores.add("10.00");
           valores.add("50,00");
@@ -670,17 +707,57 @@ ${typeof conteudo === 'object' ? JSON.stringify(conteudo, null, 2) : conteudo}
         // Também verificar formato AAAA-MM-DD
         const dataHojeYMD = `${ano}-${mes}-${dia}`;
         
+        // Definir mês vigente para validação (usar variáveis do escopo superior)
+        mesVigente = mes;
+        anoVigente = ano;
+        
         let diagnostico = "\n\n🔍 ANÁLISE DETALHADA:\n";
         
         // Verificar se é um objeto JSON
         if (typeof conteudo === 'object' && conteudo !== null) {
           diagnostico += "✓ Formato: JSON válido\n";
           
-          // Verificar data e hora (formato AAAA-MM-DD ou com hora)
-          if (conteudo.data === dataHojeYMD || conteudo.data?.includes(dataHojeYMD)) {
-            diagnostico += "✓ Data: CORRETA (hoje)\n";
+          // Verificar data (apenas mês vigente)
+          if (conteudo.data) {
+            // Extrair mês e ano da data do comprovante
+            const dataComprovante = conteudo.data;
+            let mesComprovante, anoComprovante;
+            
+            // Tentar diferentes formatos de data
+            if (dataComprovante.includes('/')) {
+              // Formato DD/MM/AAAA
+              const partes = dataComprovante.split('/');
+              if (partes.length === 3) {
+                diaComprovante = partes[0];
+                mesComprovante = partes[1];
+                anoComprovante = partes[2].split(' ')[0]; // Remove hora se tiver
+              }
+            } else if (dataComprovante.includes('-')) {
+              // Formato AAAA-MM-DD
+              const partes = dataComprovante.split('-');
+              if (partes.length === 3) {
+                anoComprovante = partes[0];
+                mesComprovante = partes[1];
+                diaComprovante = partes[2].split(' ')[0]; // Remove hora se tiver
+              }
+            }
+            
+            // ACEITAR QUALQUER DATA DO MÊS VIGENTE
+            if (mesComprovante && anoComprovante) {
+              if (mesComprovante === mesVigente && anoComprovante == anoVigente) {
+                dataValida = true;
+                diagnostico += `✓ Data: CORRETA (${dataComprovante}) - Mês vigente\n`;
+              } else {
+                motivoDataInvalida = `Data de ${mesComprovante}/${anoComprovante} não é do mês vigente (${mesVigente}/${anoVigente})`;
+                diagnostico += `❌ Data: INVÁLIDA\n  ${motivoDataInvalida}\n`;
+              }
+            } else {
+              motivoDataInvalida = 'Formato de data não reconhecido';
+              diagnostico += `❌ Data: NÃO RECONHECIDA\n  ${motivoDataInvalida}\n`;
+            }
           } else {
-            diagnostico += `❌ Data: INCORRETA\n  Esperado: ${dataHojeYMD} ou ${dataHoraHoje}\n  Encontrado: ${conteudo.data || 'não encontrado'}\n`;
+            motivoDataInvalida = 'Data não encontrada no comprovante';
+            diagnostico += `❌ Data: NÃO ENCONTRADA\n  ${motivoDataInvalida}\n`;
           }
           
           // Verificar valor
@@ -761,7 +838,6 @@ ${typeof conteudo === 'object' ? JSON.stringify(conteudo, null, 2) : conteudo}
           // Tentar encontrar data no texto do comprovante (apenas data atual)
           const dataMatch = conteudoStr.match(/(\d{1,2})\/(\d{2})\/(\d{4})/);
           let dataEncontrada = null;
-          let dataValida = false;
           
           if (dataMatch) {
             const diaEncontrado = parseInt(dataMatch[1]);
@@ -826,11 +902,26 @@ ${typeof conteudo === 'object' ? JSON.stringify(conteudo, null, 2) : conteudo}
             }
           }
           
-          // Verificar se encontrou data válida
-          if (dataValida) {
-            diagnostico += `✓ Data: Encontrada (${dataEncontrada})\n`;
+          // Verificar se encontrou data válida (para conteúdo textual)
+          // Inicializar variável antes do uso
+          dataValidaTexto = false;
+          
+          if (dataMatch) {
+            const diaEncontrado = parseInt(dataMatch[1]);
+            const mesEncontrado = parseInt(dataMatch[2]);
+            const anoEncontrado = parseInt(dataMatch[3]);
+            
+            // ACEITAR QUALQUER DATA DO MÊS VIGENTE (janeiro/2026)
+            // Não precisa ser exatamente hoje, basta ser janeiro/2026
+            if (mesEncontrado === parseInt(mes) && anoEncontrado === ano) {
+              dataValidaTexto = true;
+              dataEncontrada = `${diaEncontrado}/${mes}/${ano}`;
+              diagnostico += `✓ Data: CORRETA (${dataEncontrada}) - Mês vigente\n`;
+            } else {
+              diagnostico += `❌ Data: INVÁLIDA\n  Esperado: Mês ${mes}/${ano} (mês vigente)\n  Encontrado: ${diaEncontrado}/${mesEncontrado}/${anoEncontrado}\n`;
+            }
           } else {
-            diagnostico += `❌ Data: NÃO ENCONTRADA ou INVÁLIDA\n  Esperado: Apenas data de hoje (${dataHojeDMY})\n  Encontrado: ${dataEncontrada || 'não encontrado'}\n`;
+            diagnostico += `❌ Data: NÃO ENCONTRADA\n  Esperado: Qualquer data de ${mes}/${ano}\n`;
           }
           
           // Verificar se encontrou hora e mostrar informações detalhadas
@@ -964,7 +1055,7 @@ ${typeof conteudo === 'object' ? JSON.stringify(conteudo, null, 2) : conteudo}
           resultado.innerHTML += `\n🔍 **Código da Transação PIX:** ${codigoTransacao}\n`;
         }
         
-        // Verificação final
+        // Verificação final - usar variáveis disponíveis
         const todasCondicoes = diagnostico.includes("✓ Data") && 
                               diagnostico.includes("✓ Valor") &&
                               diagnostico.includes("✓ Chave PIX");
@@ -987,6 +1078,7 @@ ${typeof conteudo === 'object' ? JSON.stringify(conteudo, null, 2) : conteudo}
           }
         }
         
+        // Condição final simplificada
         if (todasCondicoes && !transacaoDuplicada) {
           resultado.innerHTML += "\n🎉 RESULTADO FINAL: Comprovante ACEITO! Você pode prosseguir com a validação normal.\n";
           resultado.className = 'sucesso';
@@ -999,13 +1091,13 @@ ${typeof conteudo === 'object' ? JSON.stringify(conteudo, null, 2) : conteudo}
 • Manutenção do site: R$ 10,00/mês
 • Domínio próprio: R$ 50,00 (único)
 
-📧 **Chave PIX:** santossilvac992@gemail.com
+📧 **Chave PIX:** santossilvac992@gmail.com
 👤 **Beneficiário:** Celio Santos Silva
 
 🔔 **COMO PAGAR:**
 1️⃣ Abra o app do seu banco
 2️⃣ Escolha transferência PIX
-3️⃣ Cole a chave: santossilvac992@gemail.com
+3️⃣ Cole a chave: santossilvac992@gmail.com
 4️⃣ Digite o valor correto (R$ 10,00 ou R$ 50,00)
 5️⃣ Confirme a transferência
 6️⃣ Salve o comprovante
@@ -1190,20 +1282,20 @@ ${typeof conteudo === 'object' ? JSON.stringify(conteudo, null, 2) : conteudo}
             
             // Adicionar mensagem de aprovação ao resultado
             resultado.innerHTML += `\n\n🎉 **APROVADO!** Seu comprovante foi validado com sucesso!\n`;
-            resultado.innerHTML += `📋 **Rifa Comprada:** ${tipoRifa} (R$ ${valor})\n`;
+            resultado.innerHTML += `📋 **Serviço Contratado:** ${tipoRifa} (R$ ${valor})\n`;
             resultado.innerHTML += `🆔 **Código da Transação:** ${transactionId}\n`;
             resultado.innerHTML += `⏰ **Data/Hora:** ${new Date().toLocaleString('pt-BR')}\n\n`;
-            resultado.innerHTML += `👇 **Clique no botão abaixo para acessar:**\n`;
+            resultado.innerHTML += `👇 **Clique no botão abaixo para acessar seu site personalizado:**\n`;
             
             btnAcesso.style.display = 'inline-block';
-            btnAcesso.textContent = `✅ ACESSAR RIFA ${tipoRifa.toUpperCase()} - APROVADO`;
+            btnAcesso.textContent = `✅ ACESSAR SITE PERSONALIZADO - APROVADO`;
             btnAcesso.setAttribute('data-transaction-id', transactionId);
             btnAcesso.setAttribute('data-user-id', userId);
             
             // Adicionar evento de clique ao botão de continuação
             btnAcesso.onclick = () => {
-              // Redirecionar para a página de nomes comprados em vez da página inexistente
-              window.location.href = `nomes-comprados.html?transacao_id=${transactionId}&user=${userId}`;
+              // Redirecionar para o site personalizado
+              window.location.href = 'site-personalizado.html';
             };
           }
           
@@ -1218,6 +1310,140 @@ ${typeof conteudo === 'object' ? JSON.stringify(conteudo, null, 2) : conteudo}
         resultado.innerHTML = mensagem;
         resultado.className = tipo;
       }
+      
+      // Sistema de verificação de pagamentos integrado
+      function verificarPagamentoPIX(textoComprovante) {
+        // Extrair informações do comprovante
+        const valorMatch = textoComprovante.match(/R\$\s*[0-9]+[,\.][0-9]{2}|[0-9]+[,\.][0-9]{2}/i);
+        const chaveMatch = textoComprovante.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+        const dataMatch = textoComprovante.match(/\d{2}\/\d{2}\/\d{4}|\d{4}-\d{2}-\d{2}/);
+        
+        const valor = valorMatch ? valorMatch[0].replace(/[^0-9,\.]/g, '') : null;
+        const chave = chaveMatch ? chaveMatch[0] : null;
+        const data = dataMatch ? dataMatch[0] : null;
+        
+        // Verificar pagamentos pendentes
+        const pagamentosPendentes = JSON.parse(localStorage.getItem('pagamentosPendentes') || '[]');
+        
+        let pagamentoEncontrado = null;
+        
+        // Procurar pagamento correspondente
+        for (let pagamento of pagamentosPendentes) {
+          if (pagamento.status === 'pendente') {
+            // Verificar valor (com tolerância)
+            const valorNumerico = parseFloat(valor.replace(',', '.'));
+            const valorEsperado = parseFloat(pagamento.valor);
+            
+            if (Math.abs(valorNumerico - valorEsperado) <= 1.00) { // Tolerância de R$ 1,00
+              pagamentoEncontrado = pagamento;
+              break;
+            }
+          }
+        }
+        
+        if (pagamentoEncontrado) {
+          // Confirmar pagamento
+          confirmarPagamento(pagamentoEncontrado.id, textoComprovante);
+          return {
+            sucesso: true,
+            tipo: pagamentoEncontrado.tipo,
+            valor: pagamentoEncontrado.valor,
+            mensagem: `✅ Pagamento de ${pagamentoEncontrado.tipo} confirmado! Valor: R$ ${pagamentoEncontrado.valor}`
+          };
+        } else {
+          return {
+            sucesso: false,
+            mensagem: '❌ Nenhum pagamento pendente encontrado para este valor.'
+          };
+        }
+      }
+      
+      function confirmarPagamento(pagamentoId, comprovanteTexto) {
+        // Mover de pendentes para confirmados
+        let pendentes = JSON.parse(localStorage.getItem('pagamentosPendentes') || '[]');
+        let confirmados = JSON.parse(localStorage.getItem('pagamentosConfirmados') || '[]');
+        
+        const pagamentoIndex = pendentes.findIndex(p => p.id === pagamentoId);
+        
+        if (pagamentoIndex !== -1) {
+          const pagamento = pendentes[pagamentoIndex];
+          pagamento.status = 'confirmado';
+          pagamento.dataConfirmacao = new Date().toISOString();
+          pagamento.comprovante = comprovanteTexto;
+          
+          // Mover para confirmados
+          confirmados.push(pagamento);
+          pendentes.splice(pagamentoIndex, 1);
+          
+          // Atualizar localStorage
+          localStorage.setItem('pagamentosPendentes', JSON.stringify(pendentes));
+          localStorage.setItem('pagamentosConfirmados', JSON.stringify(confirmados));
+          
+          // Liberar acesso ao site personalizado após aprovação
+          localStorage.setItem('acessoSiteLiberado', 'true');
+          localStorage.setItem('sitePersonalizadoAprovado', 'true');
+          console.log('✅ Acesso ao site personalizado liberado após aprovação do comprovante');
+          
+          console.log('✅ Pagamento confirmado:', pagamento);
+        }
+      }
+      
+      // Exibir lista de pagamentos pendentes
+      function mostrarPagamentosPendentes() {
+        const pendentes = JSON.parse(localStorage.getItem('pagamentosPendentes') || '[]');
+        
+        if (pendentes.length === 0) {
+          return '<div class="info">📋 Nenhum pagamento pendente no momento.</div>';
+        }
+        
+        let html = '<div class="warning"><h3>💳 Pagamentos Pendentes:</h3>';
+        
+        pendentes.forEach(pagamento => {
+          if (pagamento.status === 'pendente') {
+            html += `
+              <div style="background:#fff;padding:10px;margin:10px 0;border-radius:5px;border-left:4px solid #FFD700">
+                <strong>${pagamento.tipo.toUpperCase()}</strong> - R$ ${pagamento.valor}<br>
+                <small>Data: ${new Date(pagamento.data).toLocaleDateString('pt-BR')}</small>
+              </div>
+            `;
+          }
+        });
+        
+        html += '</div>';
+        return html;
+      }
+      
+      // Integrar com sistema de diagnóstico existente
+      function integrarVerificacaoPagamento() {
+        // Adicionar seção de pagamentos pendentes
+        const container = document.querySelector('.container-diagnostico');
+        
+        const pagamentoSection = document.createElement('div');
+        pagamentoSection.innerHTML = `
+          <div style="background:linear-gradient(135deg,#4de3ff,#6f7cff);color:#000;padding:20px;border-radius:12px;margin:30px 0">
+            <h2 style="margin-top:0;color:#000">💳 Controle de Pagamentos</h2>
+            <div id="listaPagamentosPendentes">
+              ${mostrarPagamentosPendentes()}
+            </div>
+            <button id="btnAtualizarPagamentos" class="btn-upload" style="background:#00ff88;color:#000;margin-top:15px">
+              🔄 Atualizar Lista
+            </button>
+            <div id="resultadoPagamento" style="margin-top:15px"></div>
+          </div>
+        `;
+        
+        container.appendChild(pagamentoSection);
+        
+        // Adicionar evento ao botão de atualização
+        document.getElementById('btnAtualizarPagamentos').addEventListener('click', function() {
+          document.getElementById('listaPagamentosPendentes').innerHTML = mostrarPagamentosPendentes();
+        });
+      }
+      
+      // Inicializar sistema de pagamentos
+      window.addEventListener('load', function() {
+        integrarVerificacaoPagamento();
+      });
     });
   </script>
 </body>

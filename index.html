@@ -174,8 +174,8 @@ footer{text-align:center;padding:20px;color:#6b8bbd}
 <h2>Link do Seu Site</h2>
 <p>https://seusalao.salaodigital.com.br</p>
 <button class="btn" onclick="comprarDominio()">Comprar Domínio Próprio</button>
-<button class="btn" onclick="abrirSitePersonalizado()" style="background:linear-gradient(90deg,#00ff88,#00cc6a);color:#000;margin-top:10px;width:100%">🚀 Abrir Meu Site Personalizado</button>
-<button class="btn" onclick="abrirSiteNovaAba()" style="background:linear-gradient(90deg,#4de3ff,#6f7cff);color:#000;margin-top:10px;width:100%">↗️ Abrir em Nova Aba</button>
+<button class="btn" onclick="abrirSitePersonalizado()" style="background:linear-gradient(90deg,#00ff88,#00cc6a);color:#000;margin-top:10px;width:100%" id="btnAbrirSite">🚀 Abrir Meu Site Personalizado</button>
+<button class="btn" onclick="abrirSiteNovaAba()" style="background:linear-gradient(90deg,#4de3ff,#6f7cff);color:#000;margin-top:10px;width:100%" id="btnNovaAba">↗️ Abrir em Nova Aba</button>
 <div id="dominioMessage" style="margin-top:15px"></div>
 <div id="sitePreview" style="margin-top:20px;display:none">
     <h3 style="color:#4de3ff;margin-bottom:15px">🌐 Preview do Seu Site</h3>
@@ -290,19 +290,38 @@ let fotosSelecionadas = [];
 
 // Funções principais do sistema
 function comprarDominio() {
-    const pixCode = '00020126580014br.gov.bcb.pix0136santossilvac992@gemail.com520400005303986540650.005802BR5913Salao Digital6009Sao Paulo62070503***6304';
+    const pixCode = '00020126580014br.gov.bcb.pix0136santossilvac992@gmail.com520400005303986540650.005802BR5913Salao Digital6009Sao Paulo62070503***6304';
+    
+    // Registrar pagamento pendente
+    registrarPagamentoPendente('dominio', '50.00');
     
     if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(pixCode).then(() => {
-            document.getElementById('dominioMessage').innerHTML = `
-                <div style="background:linear-gradient(135deg,#00ff88,#00cc6a);color:#000;padding:15px;border-radius:8px;font-weight:600;text-align:center">
-                    ✅ Código PIX copiado! Valor: R$ 50,00 (único)<br>
-                    Chave: santossilvac992@gemail.com<br>
-                    Cole no app do seu banco.
-                </div>
-            `;
-            setTimeout(() => document.getElementById('dominioMessage').innerHTML = '', 10000);
+            // Tentar mostrar mensagem de sucesso
+            const dominioMessage = document.getElementById('dominioMessage');
+            if (dominioMessage) {
+                dominioMessage.innerHTML = `
+                    <div style="background:linear-gradient(135deg,#00ff88,#00cc6a);color:#000;padding:15px;border-radius:8px;font-weight:600;text-align:center">
+                        ✅ Código PIX copiado! Valor: R$ 50,00 (único)<br>
+                        Chave: santossilvac992@gmail.com<br>
+                        <strong>Próximo passo:</strong> Envie o comprovante para diagnóstico<br>
+                        <a href="diagnostico-avançado-de-comprovante.html" target="_blank" style="color:#000;text-decoration:underline;font-weight:bold">👉 Ir para Diagnóstico</a>
+                    </div>
+                `;
+                setTimeout(() => {
+                    if (dominioMessage) dominioMessage.innerHTML = '';
+                }, 10000);
+            } else {
+                // Fallback: alerta
+                alert('✅ PIX copiado!\n\nValor: R$ 50,00\nChave: santossilvac992@gmail.com\n\nAcesse o Diagnóstico Avançado para enviar o comprovante.');
+            }
+        }).catch(error => {
+            console.error('Erro ao copiar PIX:', error);
+            alert('❌ Erro ao copiar código PIX. Tente novamente.');
         });
+    } else {
+        // Fallback para navegadores sem suporte a clipboard
+        alert('⚠️ Seu navegador não suporta cópia automática.\n\nCódigo PIX:\n' + pixCode + '\n\nChave: santossilvac992@gmail.com');
     }
 }
 
@@ -1129,30 +1148,57 @@ window.addEventListener('load', function() {
 
 // Função para pagamento mensal
 function pagarMensalidade() {
-    const chavePIX = 'santossilvac992@gemail.com';
+    const chavePIX = 'santossilvac992@gmail.com';
     const valor = '10.00';
     const codigoPIX = `00020126580014br.gov.bcb.pix0136${chavePIX}520400005303986540${valor.length}${valor}5802BR5913Salao Digital6009Sao Paulo62070503***6304`;
     
+    // Registrar pagamento pendente
+    registrarPagamentoPendente('mensalidade', valor);
+    
     if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(codigoPIX).then(() => {
+            // Tentar mostrar mensagem de sucesso
             const cardPagamento = event.target.closest('.card');
-            const mensagem = document.createElement('div');
-            mensagem.innerHTML = `
-                <div style="background:linear-gradient(135deg,#00ff88,#00cc6a);color:#000;padding:15px;border-radius:8px;font-weight:600;margin-top:15px;text-align:center">
-                    ✅ PIX COPIADO COM SUCESSO!<br>
-                    <strong>Valor:</strong> R$ ${valor}/mês<br>
-                    <strong>Chave PIX:</strong> ${chavePIX}<br>
-                    <small>Cole no app do seu banco</small>
-                </div>
-            `;
-            cardPagamento.appendChild(mensagem);
-            
-            setTimeout(() => {
-                if (mensagem.parentNode) {
-                    mensagem.parentNode.removeChild(mensagem);
-                }
-            }, 8000);
+            if (cardPagamento) {
+                const mensagem = document.createElement('div');
+                mensagem.innerHTML = `
+                    <div style="background:linear-gradient(135deg,#00ff88,#00cc6a);color:#000;padding:15px;border-radius:8px;font-weight:600;margin-top:15px;text-align:center">
+                        ✅ PIX COPIADO COM SUCESSO!<br>
+                        <strong>Valor:</strong> R$ ${valor}/mês<br>
+                        <strong>Chave PIX:</strong> ${chavePIX}<br>
+                        <small>Cole no app do seu banco</small><br>
+                        <strong>Próximo passo:</strong> Envie o comprovante para diagnóstico<br>
+                        <a href="diagnostico-avançado-de-comprovante.html" target="_blank" style="color:#000;text-decoration:underline;font-weight:bold">👉 Ir para Diagnóstico</a>
+                    </div>
+                `;
+                cardPagamento.appendChild(mensagem);
+                
+                setTimeout(() => {
+                    if (mensagem.parentNode) {
+                        mensagem.parentNode.removeChild(mensagem);
+                    }
+                }, 8000);
+            } else {
+                // Fallback: alerta
+                alert(`✅ PIX copiado!
+
+Valor: R$ ${valor}/mês
+Chave: ${chavePIX}
+
+Acesse o Diagnóstico Avançado para enviar o comprovante.`);
+            }
+        }).catch(error => {
+            console.error('Erro ao copiar PIX:', error);
+            alert('❌ Erro ao copiar código PIX. Tente novamente.');
         });
+    } else {
+        // Fallback para navegadores sem suporte a clipboard
+        alert(`⚠️ Seu navegador não suporta cópia automática.
+
+Código PIX:
+${codigoPIX}
+
+Chave: ${chavePIX}`);
     }
 }
 
@@ -1173,6 +1219,96 @@ function atualizarPreview() {
         btn.innerHTML = originalText;
         btn.style.background = '';
     }, 2000);
+}
+
+// Sistema de controle de pagamentos
+function registrarPagamentoPendente(tipo, valor) {
+    const pagamento = {
+        tipo: tipo,
+        valor: valor,
+        data: new Date().toISOString(),
+        status: 'pendente',
+        id: Date.now().toString()
+    };
+    
+    let pagamentos = JSON.parse(localStorage.getItem('pagamentosPendentes') || '[]');
+    pagamentos.push(pagamento);
+    localStorage.setItem('pagamentosPendentes', JSON.stringify(pagamentos));
+    
+    console.log('✅ Pagamento registrado:', pagamento);
+}
+
+function verificarAcessoSite() {
+    // Verificar se tem domínio pago
+    const pagamentos = JSON.parse(localStorage.getItem('pagamentosConfirmados') || '[]');
+    const dominioPago = pagamentos.some(p => p.tipo === 'dominio' && p.status === 'confirmado');
+    
+    return dominioPago;
+}
+
+// Função para liberar acesso ao site
+function liberarAcessoSite() {
+    localStorage.setItem('acessoSiteLiberado', 'true');
+    console.log('✅ Acesso ao site liberado!');
+}
+
+// Verificar acesso ao carregar
+window.addEventListener('load', function() {
+    // Inicializar sistema de pagamentos
+    inicializarControlePagamentos();
+    
+    if (verificarAcessoSite()) {
+        liberarAcessoSite();
+        // Habilitar botões de acesso ao site
+        const btnAbrir = document.getElementById('btnAbrirSite');
+        const btnNovaAba = document.getElementById('btnNovaAba');
+        
+        if (btnAbrir) {
+            btnAbrir.disabled = false;
+            btnAbrir.innerHTML = '🚀 Abrir Meu Site Personalizado';
+        }
+        if (btnNovaAba) {
+            btnNovaAba.disabled = false;
+            btnNovaAba.innerHTML = '↗️ Abrir em Nova Aba';
+        }
+    } else {
+        // Bloquear acesso
+        bloquearAcessoSite();
+    }
+});
+
+function inicializarControlePagamentos() {
+    // Garantir que as estruturas existam
+    if (!localStorage.getItem('pagamentosPendentes')) {
+        localStorage.setItem('pagamentosPendentes', '[]');
+    }
+    if (!localStorage.getItem('pagamentosConfirmados')) {
+        localStorage.setItem('pagamentosConfirmados', '[]');
+    }
+}
+
+function bloquearAcessoSite() {
+    const btnAbrir = document.getElementById('btnAbrirSite');
+    const btnNovaAba = document.getElementById('btnNovaAba');
+    
+    if (btnAbrir) {
+        btnAbrir.disabled = true;
+        btnAbrir.innerHTML = '🔒 Acesso Bloqueado - Compre o domínio';
+        btnAbrir.style.background = 'linear-gradient(90deg,#ff4444,#cc0000)';
+    }
+    if (btnNovaAba) {
+        btnNovaAba.disabled = true;
+        btnNovaAba.innerHTML = '🔒 Acesso Bloqueado';
+        btnNovaAba.style.background = 'linear-gradient(90deg,#ff4444,#cc0000)';
+    }
+    
+    // Mostrar mensagem
+    document.getElementById('dominioMessage').innerHTML = `
+        <div style="background:linear-gradient(135deg,#ff4444,#cc0000);color:#000;padding:15px;border-radius:8px;font-weight:600;text-align:center">
+            ⚠️ Acesso bloqueado! Compre o domínio para liberar seu site.<br>
+            <a href="diagnostico-avançado-de-comprovante.html" target="_blank" style="color:#000;text-decoration:underline;font-weight:bold">👉 Ver pagamentos pendentes</a>
+        </div>
+    `;
 }
 </script>
 </body>
