@@ -132,7 +132,18 @@ footer{text-align:center;padding:20px;color:#6b8bbd}
         <p style="color:rgba(255,255,255,0.5);text-align:center;margin:20px 0;">Nenhuma categoria cadastrada</p>
     </div>
     
-    <button class="btn" onclick="salvarCategoriasAdmin()" style="width:100%;margin-top:15px;background:linear-gradient(90deg,#00ff88,#00cc6a);color:#000;">💾 Salvar Categorias</button>
+    <!-- Opções de exibição -->
+    <div style="margin-top:20px;padding:15px;background:rgba(77,227,255,0.1);border-radius:8px;border:1px solid rgba(77,227,255,0.3)">
+        <h4 style="color:#4de3ff;margin-bottom:10px">👁️ Opções de Exibição</h4>
+        <div style="display:flex;flex-wrap:wrap;gap:15px;align-items:center">
+            <label style="display:flex;align-items:center;gap:8px;color:#8aa9c7;cursor:pointer">
+                <input type="checkbox" id="mostrarCategoriasFixas" checked onchange="atualizarExibicaoCategorias()" style="transform:scale(1.2)">
+                Mostrar categorias fixas (Corte, Barba, Coloração)
+            </label>
+            <div style="flex:1"></div>
+            <button class="btn" onclick="salvarCategoriasAdmin()" style="background:linear-gradient(90deg,#00ff88,#00cc6a);color:#000;padding:8px 15px;font-size:14px">💾 Salvar Configurações</button>
+        </div>
+    </div>
 </div>
 
 <!-- Upload de Fotos dos Serviços -->
@@ -204,6 +215,11 @@ footer{text-align:center;padding:20px;color:#6b8bbd}
 <p>09:00 - João (Corte)</p>
 <p>10:30 - Maria (Coloração)</p>
 <p>14:00 - Carlos (Barba)</p>
+<div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn" onclick="limparAgendaDiaria()" style="background:linear-gradient(90deg,#ff4444,#cc0000);color:#000;padding:8px 15px;font-size:14px">🗑️ Limpar Agenda</button>
+    <button class="btn" onclick="exportarAgenda()" style="background:linear-gradient(90deg,#4de3ff,#6f7cff);color:#000;padding:8px 15px;font-size:14px">📤 Exportar Agenda</button>
+</div>
+<div id="agendaMessage" style="margin-top:15px"></div>
 </div>
 </div>
 </section>
@@ -520,6 +536,118 @@ function copiarLinkSite() {
     }
 }
 
+// Funções para gerenciamento da agenda
+function limparAgendaDiaria() {
+    if (!confirm('⚠️ Tem certeza que deseja limpar toda a agenda diária? Esta ação não pode ser desfeita!')) {
+        return;
+    }
+    
+    // Limpar do localStorage
+    localStorage.removeItem('agendamentos');
+    
+    // Limpar interface
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+        const titulo = card.querySelector('h3');
+        if (titulo && titulo.textContent.includes('Agenda do Dia')) {
+            // Manter apenas o título e os botões
+            const paragrafos = card.querySelectorAll('p');
+            paragrafos.forEach(p => {
+                if (p.textContent.includes(':') && p.textContent.includes('-')) {
+                    // Remover agendamentos reais (formato HH:MM - Nome)
+                    if (!['09:00 - João (Corte)', '10:30 - Maria (Coloração)', '14:00 - Carlos (Barba)'].includes(p.textContent)) {
+                        p.remove();
+                    }
+                }
+            });
+        }
+    });
+    
+    // Mensagem de sucesso
+    document.getElementById('agendaMessage').innerHTML = `
+        <div style="background:linear-gradient(135deg,#00ff88,#00cc6a);color:#000;padding:10px;border-radius:6px;font-weight:600;text-align:center">
+            ✅ Agenda diária limpa com sucesso!
+        </div>
+    `;
+    
+    setTimeout(() => {
+        document.getElementById('agendaMessage').innerHTML = '';
+    }, 3000);
+}
+
+function exportarAgenda() {
+    const agendamentos = JSON.parse(localStorage.getItem('agendamentos') || '[]');
+    
+    if (agendamentos.length === 0) {
+        document.getElementById('agendaMessage').innerHTML = `
+            <div style="background:linear-gradient(135deg,#ff4444,#cc0000);color:#000;padding:10px;border-radius:6px;font-weight:600;text-align:center">
+                ❌ Nenhum agendamento para exportar!
+            </div>
+        `;
+        setTimeout(() => {
+            document.getElementById('agendaMessage').innerHTML = '';
+        }, 3000);
+        return;
+    }
+    
+    // Gerar conteúdo para exportação
+    let conteudoExportacao = '=== AGENDA DIÁRIA ===\n\n';
+    const hoje = new Date().toLocaleDateString('pt-BR');
+    conteudoExportacao += `Data: ${hoje}\n`;
+    conteudoExportacao += `Total de agendamentos: ${agendamentos.length}\n\n`;
+    
+    agendamentos.forEach((agendamento, index) => {
+        conteudoExportacao += `${index + 1}. ${agendamento.hora} - ${agendamento.cliente}\n`;
+        conteudoExportacao += `   Serviço: ${agendamento.servico}\n`;
+        if (agendamento.whatsapp) {
+            conteudoExportacao += `   WhatsApp: ${agendamento.whatsapp}\n`;
+        }
+        conteudoExportacao += '\n';
+    });
+    
+    // Copiar para área de transferência
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(conteudoExportacao).then(() => {
+            document.getElementById('agendaMessage').innerHTML = `
+                <div style="background:linear-gradient(135deg,#00ff88,#00cc6a);color:#000;padding:10px;border-radius:6px;font-weight:600;text-align:center">
+                    ✅ Agenda copiada para a área de transferência!<br>
+                    <small>Cole em um documento para salvar</small>
+                </div>
+            `;
+        }).catch(() => {
+            mostrarConteudoExportacao(conteudoExportacao);
+        });
+    } else {
+        mostrarConteudoExportacao(conteudoExportacao);
+    }
+    
+    setTimeout(() => {
+        document.getElementById('agendaMessage').innerHTML = '';
+    }, 5000);
+}
+
+function mostrarConteudoExportacao(conteudo) {
+    const textarea = document.createElement('textarea');
+    textarea.value = conteudo;
+    textarea.style.width = '100%';
+    textarea.style.height = '200px';
+    textarea.style.padding = '10px';
+    textarea.style.borderRadius = '8px';
+    textarea.style.background = '#111';
+    textarea.style.color = '#fff';
+    textarea.style.border = '1px solid #4de3ff';
+    textarea.style.marginTop = '10px';
+    
+    document.getElementById('agendaMessage').innerHTML = `
+        <div style="background:linear-gradient(135deg,#4de3ff,#6f7cff);color:#000;padding:15px;border-radius:8px;font-weight:600;margin-bottom:10px;text-align:center">
+            📋 Conteúdo da Agenda<br>
+            <small>Selecione e copie manualmente</small>
+        </div>
+    `;
+    document.getElementById('agendaMessage').appendChild(textarea);
+    textarea.select();
+}
+
 // Funções para agendamento
 function confirmarAgendamento() {
     const nomeCliente = document.querySelector('input[placeholder="Nome do cliente"]').value.trim();
@@ -589,6 +717,20 @@ Serviço: ${servicoFinal}`);
 
 // Funções para categorias personalizadas
 let categoriasTemporarias = [];
+let mostrarCategoriasFixas = true; // Estado padrão
+
+// Função para atualizar exibição das categorias
+function atualizarExibicaoCategorias() {
+    const checkbox = document.getElementById('mostrarCategoriasFixas');
+    mostrarCategoriasFixas = checkbox.checked;
+    
+    // Salvar preferência
+    localStorage.setItem('mostrarCategoriasFixas', mostrarCategoriasFixas);
+    
+    // Feedback visual
+    const status = mostrarCategoriasFixas ? 'ativas' : 'ocultas';
+    console.log(`Categorias fixas: ${status}`);
+}
 
 function adicionarCategoriaAdmin() {
     const nome = document.getElementById('novaCategoria').value.trim();
@@ -738,6 +880,16 @@ function carregarCategoriasAdmin() {
     categoriasTemporarias = [...categoriasSalvas];
     atualizarListaCategorias();
     atualizarSelectServicosPersonalizados();
+    
+    // Restaurar preferência de exibição
+    const mostrarFixas = localStorage.getItem('mostrarCategoriasFixas');
+    if (mostrarFixas !== null) {
+        mostrarCategoriasFixas = mostrarFixas === 'true';
+        document.getElementById('mostrarCategoriasFixas').checked = mostrarCategoriasFixas;
+        console.log(`Estado restaurado: categorias fixas ${mostrarCategoriasFixas ? 'visíveis' : 'ocultas'}`);
+    } else {
+        console.log('Nenhuma preferência salva encontrada, usando padrão (visíveis)');
+    }
 }
 
 function carregarServicosPersonalizados() {

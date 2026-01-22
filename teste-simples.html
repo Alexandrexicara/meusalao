@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teste Simples Serviços</title>
+    <style>
+        body { background: #000; color: white; font-family: Arial; padding: 20px; }
+        .service-card { 
+            background: #0a1a2f; 
+            padding: 20px; 
+            margin: 10px 0; 
+            border-radius: 10px; 
+            border: 1px solid #4de3ff;
+        }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Teste de Serviços Personalizados</h1>
+    
+    <button onclick="testarServicos()">Testar Carregamento de Serviços</button>
+    <button onclick="adicionarServicos()">Adicionar Serviços Teste</button>
+    <button onclick="verServicos()">Ver Serviços Salvos</button>
+    
+    <div id="debug"></div>
+    
+    <h2>Serviços Carregados:</h2>
+    <div class="services-grid" id="servicosGrid">
+        <!-- Serviços serão carregados aqui -->
+    </div>
+    
+    <script>
+        function adicionarServicos() {
+            const servicos = [
+                { nome: "nevado", preco: "R$ 100,00" },
+                { nome: "beby lisss", preco: "R$ 60,00" },
+                { nome: "Serviço Teste", preco: "R$ 50,00" }
+            ];
+            
+            localStorage.setItem('servicosPersonalizados', JSON.stringify(servicos));
+            document.getElementById('debug').innerHTML = '<p style="color:green">✓ Serviços adicionados ao localStorage!</p>';
+        }
+        
+        function verServicos() {
+            const servicos = JSON.parse(localStorage.getItem('servicosPersonalizados') || '[]');
+            document.getElementById('debug').innerHTML = `
+                <h3>Serviços no localStorage:</h3>
+                <pre>${JSON.stringify(servicos, null, 2)}</pre>
+            `;
+        }
+        
+        function testarServicos() {
+            const container = document.getElementById('servicosGrid');
+            const servicosPersonalizados = JSON.parse(localStorage.getItem('servicosPersonalizados') || '[]');
+            
+            document.getElementById('debug').innerHTML = `
+                <p>Container encontrado: ${!!container}</p>
+                <p>Serviços encontrados: ${servicosPersonalizados.length}</p>
+                <p>Dados: ${JSON.stringify(servicosPersonalizados)}</p>
+            `;
+            
+            let html = '';
+            servicosPersonalizados.forEach(servico => {
+                html += `
+                    <div class="service-card">
+                        <h3>${servico.nome}</h3>
+                        <p>Preço: ${servico.preco}</p>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        // Testar automaticamente ao carregar
+        window.addEventListener('load', function() {
+            testarServicos();
+        });
+    </script>
+</body>
+</html>

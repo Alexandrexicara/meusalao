@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teste Adicionar Serviços</title>
+</head>
+<body>
+    <h1>Adicionar Serviços de Teste</h1>
+    
+    <button onclick="adicionarServicosTeste()">Adicionar Serviços de Teste</button>
+    <button onclick="verLocalStorage()">Ver LocalStorage</button>
+    <button onclick="limparServicos()">Limpar Serviços</button>
+    
+    <div id="resultado"></div>
+    
+    <script>
+        function adicionarServicosTeste() {
+            const servicosTeste = [
+                { nome: "nevado", preco: "R$ 100,00" },
+                { nome: "beby lisss", preco: "R$ 60,00" },
+                { nome: "Serviço Teste", preco: "R$ 50,00" }
+            ];
+            
+            localStorage.setItem('servicosPersonalizados', JSON.stringify(servicosTeste));
+            document.getElementById('resultado').innerHTML = '<p style="color:green">✓ Serviços de teste adicionados!</p>';
+        }
+        
+        function verLocalStorage() {
+            const servicos = JSON.parse(localStorage.getItem('servicosPersonalizados') || '[]');
+            document.getElementById('resultado').innerHTML = `
+                <h3>Serviços no LocalStorage:</h3>
+                <pre>${JSON.stringify(servicos, null, 2)}</pre>
+            `;
+        }
+        
+        function limparServicos() {
+            localStorage.removeItem('servicosPersonalizados');
+            document.getElementById('resultado').innerHTML = '<p style="color:red">✓ Serviços removidos!</p>';
+        }
+    </script>
+</body>
+</html>

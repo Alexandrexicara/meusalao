@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug LocalStorage</title>
+</head>
+<body>
+    <h1>Debug Serviços Personalizados</h1>
+    <div id="debug"></div>
+    
+    <script>
+        // Verificar o que tem no localStorage
+        const servicos = JSON.parse(localStorage.getItem('servicosPersonalizados') || '[]');
+        const categorias = JSON.parse(localStorage.getItem('categoriasPersonalizadas') || '[]');
+        
+        document.getElementById('debug').innerHTML = `
+            <h2>Serviços Personalizados:</h2>
+            <pre>${JSON.stringify(servicos, null, 2)}</pre>
+            
+            <h2>Categorias Personalizadas:</h2>
+            <pre>${JSON.stringify(categorias, null, 2)}</pre>
+            
+            <h2>Todos os itens no localStorage:</h2>
+            <ul>
+                ${Object.keys(localStorage).map(key => `<li><strong>${key}:</strong> ${localStorage.getItem(key)}</li>`).join('')}
+            </ul>
+        `;
+    </script>
+</body>
+</html>
