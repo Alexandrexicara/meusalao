@@ -95,12 +95,41 @@
 <body>
     <header>
         <div class="logo-container">
-            <img src="" alt="Logo do Salão" id="logoSite">
+            <img src="" alt="Logo do Salão" id="logoSite" style="max-height: 80px;">
         </div>
         <h1 id="tituloSite">Meu Salão Profissional</h1>
         <p id="descricaoSite">Excelência em cuidados capilares</p>
         <p style="margin-top: 15px; color: #4de3ff;" id="horarioSite">Segunda a Sábado</p>
     </header>
+    
+    <!-- Container de Informações do Salão -->
+    <section style="background: linear-gradient(135deg, #0a1a2f, #111); padding: 25px; margin: 20px auto; max-width: 800px; border-radius: 15px; border: 1px solid rgba(77,227,255,0.3); box-shadow: 0 0 20px rgba(77,227,255,0.2);">
+        <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-around; text-align: center;">
+            
+            <!-- Nome do Salão -->
+            <div style="flex: 1; min-width: 200px;">
+                <div style="font-size: 36px; margin-bottom: 10px;">💈</div>
+                <h3 style="color: #4de3ff; margin-bottom: 8px;">Nome do Salão</h3>
+                <p id="nomeSalaoInfo" style="color: #fff; font-size: 18px; font-weight: 600; margin: 0;">Meu Salão Profissional</p>
+            </div>
+            
+            <!-- Endereço -->
+            <div style="flex: 1; min-width: 200px;">
+                <div style="font-size: 36px; margin-bottom: 10px;">📍</div>
+                <h3 style="color: #4de3ff; margin-bottom: 8px;">Endereço</h3>
+                <p id="enderecoInfo" style="color: #8aa9c7; font-size: 16px; margin: 0; line-height: 1.4;">Endereço não informado</p>
+                <button class="btn" onclick="abrirMapaInfo()" style="margin-top: 10px; padding: 8px 15px; font-size: 14px; background: linear-gradient(90deg,#4de3ff,#6f7cff); color: #000;">🗺️ Ver no Mapa</button>
+            </div>
+            
+            <!-- Horário -->
+            <div style="flex: 1; min-width: 200px;">
+                <div style="font-size: 36px; margin-bottom: 10px;">⏰</div>
+                <h3 style="color: #4de3ff; margin-bottom: 8px;">Horário</h3>
+                <p id="horarioInfo" style="color: #8aa9c7; font-size: 16px; margin: 0;">Segunda a Sábado</p>
+            </div>
+            
+        </div>
+    </section>
     
     <section>
         <div class="card">
@@ -185,7 +214,7 @@
             <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v3.47h-1.53c-1.241 0-1.49.628-1.49 1.518v2.973h2.859l-.411 3.47h-2.448v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
         </a>
         <a href="#" class="social-icon instagram" id="instagramLink" target="_blank" style="display:none">
-            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.49.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.689-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.689-.072 4.849-.072zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.69-.072 4.948-.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1112.324 0 6.162 6.162 0 01-12.324 0zM12 16a4 4 0 110-8 4 4 0 010 8zm4.965-10.405a1.44 1.44 0 112.881.001 1.44 1.44 0 01-2.881-.001z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.204-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.057-1.69-.072-4.948-.072zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.69-.072 4.948-.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1112.324 0 6.162 6.162 0 01-12.324 0zM12 16a4 4 0 110-8 4 4 0 010 8zm4.965-10.405a1.44 1.44 0 112.881.001 1.44 1.44 0 01-2.881-.001z"/></svg>
         </a>
         <a href="#" class="social-icon outra" id="outraRedeLink" target="_blank" style="display:none">
             <svg viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 00-2.163-2.723c.951.555 2.005.959 3.127 1.184a9.96 9.96 0 00-6.63-2.723 4.958 4.958 0 00-2.163 2.723A10 10 0 011.005 4.57a9.936 9.936 0 01-.624 2.238c0 2.617 1.03 5.119 2.863 6.981a9.945 9.945 0 005.839-1.984c1.833-1.862 2.863-4.364 2.863-6.981 0-.765-.084-1.511-.244-2.238a9.936 9.936 0 01.624-2.238z"/></svg>
@@ -336,6 +365,35 @@
             agendaContainer.insertBefore(novoItem, agendaContainer.firstChild);
         }
 
+        // Função para abrir mapa com o endereço (novo container)
+        function abrirMapaInfo() {
+            const dadosSite = JSON.parse(localStorage.getItem('dadosSite') || '{}');
+            const endereco = dadosSite.endereco;
+            
+            if (!endereco || endereco === 'Endereço não informado') {
+                alert('⚠️ Endereço não cadastrado!\nPor favor, informe o endereço completo no painel administrativo.');
+                return;
+            }
+            
+            // Codificar o endereço para URL
+            const enderecoCodificado = encodeURIComponent(endereco);
+            
+            // Abrir no Google Maps
+            const urlMaps = `https://www.google.com/maps/search/?api=1&query=${enderecoCodificado}`;
+            
+            // Tentar abrir em nova aba
+            const novaAba = window.open(urlMaps, '_blank');
+            
+            if (!novaAba) {
+                // Se popup blocker bloquear, mostrar alerta com instruções
+                alert(`📍 Como chegar:
+
+${endereco}
+
+Copie o endereço acima e cole no Google Maps para obter direções.`);
+            }
+        }
+
         // Função para abrir mapa com o endereço
         function abrirMapa() {
             const dadosSite = JSON.parse(localStorage.getItem('dadosSite') || '{}');
@@ -367,17 +425,59 @@ Copie o endereço acima e cole no Google Maps para obter direções.`);
 
         // Carregar dados do localStorage
         window.addEventListener('load', function() {
+            console.log('=== CARREGANDO DADOS DO SITE ===');
+            
             // Carregar dados básicos
             const dadosSite = JSON.parse(localStorage.getItem('dadosSite') || '{}');
-            document.getElementById('tituloSite').textContent = dadosSite.titulo || 'Meu Salão Profissional';
-            document.getElementById('descricaoSite').textContent = dadosSite.descricao || 'Excelência em cuidados capilares';
-            document.getElementById('horarioSite').textContent = dadosSite.horario || 'Segunda a Sábado';
-            document.getElementById('rodapeTitulo').textContent = dadosSite.titulo || 'Salão Digital';
+            console.log('Dados do site encontrados:', dadosSite);
             
-            // Carregar endereço
-            const enderecoElement = document.getElementById('enderecoSite');
-            if (enderecoElement && dadosSite.endereco) {
-                enderecoElement.textContent = dadosSite.endereco;
+            // Atualizar título
+            const tituloElement = document.getElementById('tituloSite');
+            if (tituloElement && dadosSite.titulo) {
+                tituloElement.textContent = dadosSite.titulo;
+                console.log('Título atualizado para:', dadosSite.titulo);
+            } else {
+                console.log('Título não encontrado ou elemento não existe');
+            }
+            
+            // Atualizar descrição
+            const descricaoElement = document.getElementById('descricaoSite');
+            if (descricaoElement && dadosSite.descricao) {
+                descricaoElement.textContent = dadosSite.descricao;
+                console.log('Descrição atualizada para:', dadosSite.descricao);
+            }
+            
+            // Atualizar horário
+            const horarioElement = document.getElementById('horarioSite');
+            if (horarioElement && dadosSite.horario) {
+                horarioElement.textContent = dadosSite.horario;
+                console.log('Horário atualizado para:', dadosSite.horario);
+            }
+            
+            // Atualizar rodapé
+            const rodapeElement = document.getElementById('rodapeTitulo');
+            if (rodapeElement && dadosSite.titulo) {
+                rodapeElement.textContent = dadosSite.titulo;
+                console.log('Rodapé atualizado para:', dadosSite.titulo);
+            }
+            
+            // Atualizar elementos do novo container
+            const nomeSalaoInfo = document.getElementById('nomeSalaoInfo');
+            if (nomeSalaoInfo && dadosSite.titulo) {
+                nomeSalaoInfo.textContent = dadosSite.titulo;
+                console.log('Nome do salão atualizado para:', dadosSite.titulo);
+            }
+            
+            const enderecoInfo = document.getElementById('enderecoInfo');
+            if (enderecoInfo && dadosSite.endereco) {
+                enderecoInfo.textContent = dadosSite.endereco;
+                console.log('Endereço info atualizado para:', dadosSite.endereco);
+            }
+            
+            const horarioInfo = document.getElementById('horarioInfo');
+            if (horarioInfo && dadosSite.horario) {
+                horarioInfo.textContent = dadosSite.horario;
+                console.log('Horário info atualizado para:', dadosSite.horario);
             }
             
             // Carregar logo

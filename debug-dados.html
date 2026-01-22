@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Dados do Site</title>
+</head>
+<body>
+    <h1>Debug Dados de Personalização</h1>
+    
+    <button onclick="verDadosSalvos()">Ver Dados Salvos</button>
+    <button onclick="limparDados()">Limpar Dados</button>
+    <button onclick="adicionarDadosTeste()">Adicionar Dados de Teste</button>
+    
+    <div id="resultado" style="margin-top: 20px; padding: 20px; background: #111; border-radius: 8px;"></div>
+    
+    <script>
+        function verDadosSalvos() {
+            const dadosSite = JSON.parse(localStorage.getItem('dadosSite') || '{}');
+            const servicos = JSON.parse(localStorage.getItem('servicosPersonalizados') || '[]');
+            const categorias = JSON.parse(localStorage.getItem('categoriasPersonalizadas') || '[]');
+            
+            document.getElementById('resultado').innerHTML = `
+                <h2>Dados do Site:</h2>
+                <pre>${JSON.stringify(dadosSite, null, 2)}</pre>
+                
+                <h2>Serviços Personalizados:</h2>
+                <pre>${JSON.stringify(servicos, null, 2)}</pre>
+                
+                <h2>Categorias Personalizadas:</h2>
+                <pre>${JSON.stringify(categorias, null, 2)}</pre>
+                
+                <h2>Todos os itens no localStorage:</h2>
+                <ul>
+                    ${Object.keys(localStorage).map(key => 
+                        `<li><strong>${key}:</strong> ${localStorage.getItem(key).substring(0, 100)}${localStorage.getItem(key).length > 100 ? '...' : ''}</li>`
+                    ).join('')}
+                </ul>
+            `;
+        }
+        
+        function limparDados() {
+            localStorage.removeItem('dadosSite');
+            document.getElementById('resultado').innerHTML = '<p style="color: red;">✓ Dados removidos!</p>';
+        }
+        
+        function adicionarDadosTeste() {
+            const dadosTeste = {
+                titulo: "Salão Profissional Teste",
+                descricao: "Excelência em cuidados capilares",
+                endereco: "Av. Paulista, 1000 - São Paulo/SP",
+                horario: "Segunda a Sábado das 9h às 18h"
+            };
+            
+            localStorage.setItem('dadosSite', JSON.stringify(dadosTeste));
+            document.getElementById('resultado').innerHTML = '<p style="color: green;">✓ Dados de teste adicionados!</p>';
+        }
+        
+        // Executar automaticamente ao carregar
+        window.addEventListener('load', verDadosSalvos);
+    </script>
+</body>
+</html>
