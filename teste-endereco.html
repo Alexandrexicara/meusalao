@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teste Endereço Manual</title>
+</head>
+<body style="background: #000; color: white; font-family: Arial; padding: 20px;">
+    <h1>Teste de Atualização de Endereço</h1>
+    
+    <div style="background: #0a1a2f; padding: 20px; border-radius: 10px; margin: 20px 0;">
+        <h2>Adicionar Dados Manualmente</h2>
+        <button onclick="adicionarDadosTeste()" style="background: #00ff88; color: #000; padding: 10px 20px; border: none; border-radius: 5px; margin: 5px;">➕ Adicionar Dados de Teste</button>
+        <button onclick="verDadosAtuais()" style="background: #4de3ff; color: #000; padding: 10px 20px; border: none; border-radius: 5px; margin: 5px;">👁️ Ver Dados Atuais</button>
+        <button onclick="limparDados()" style="background: #ff4444; color: #000; padding: 10px 20px; border: none; border-radius: 5px; margin: 5px;">🗑️ Limpar Dados</button>
+    </div>
+    
+    <div style="background: #0a1a2f; padding: 20px; border-radius: 10px; margin: 20px 0;">
+        <h2>Testar Exibição</h2>
+        <button onclick="testarExibicao()" style="background: #00ff88; color: #000; padding: 10px 20px; border: none; border-radius: 5px; margin: 5px;">🧪 Testar Exibição</button>
+        <button onclick="abrirSitePersonalizado()" style="background: #4de3ff; color: #000; padding: 10px 20px; border: none; border-radius: 5px; margin: 5px;">↗️ Abrir Site Personalizado</button>
+    </div>
+    
+    <div id="resultado" style="background: #111; padding: 20px; border-radius: 10px; margin: 20px 0; min-height: 200px;"></div>
+    
+    <script>
+        function adicionarDadosTeste() {
+            const dadosTeste = {
+                titulo: "Salão Profissional Teste",
+                descricao: "Excelência em cuidados capilares",
+                endereco: "Av. Paulista, 1000 - Bela Vista, São Paulo - SP, 01310-100",
+                horario: "Segunda a Sábado das 9h às 18h"
+            };
+            
+            localStorage.setItem('dadosSite', JSON.stringify(dadosTeste));
+            document.getElementById('resultado').innerHTML = `
+                <div style="color: #00ff88; padding: 15px; border-radius: 8px; background: rgba(0,255,136,0.1);">
+                    <h3>✅ Dados de Teste Adicionados!</h3>
+                    <pre>${JSON.stringify(dadosTeste, null, 2)}</pre>
+                </div>
+            `;
+        }
+        
+        function verDadosAtuais() {
+            const dadosSite = JSON.parse(localStorage.getItem('dadosSite') || '{}');
+            document.getElementById('resultado').innerHTML = `
+                <div style="color: #4de3ff; padding: 15px; border-radius: 8px; background: rgba(77,227,255,0.1);">
+                    <h3>📋 Dados Atuais no localStorage:</h3>
+                    <pre>${JSON.stringify(dadosSite, null, 2)}</pre>
+                </div>
+            `;
+        }
+        
+        function limparDados() {
+            localStorage.removeItem('dadosSite');
+            document.getElementById('resultado').innerHTML = `
+                <div style="color: #ff4444; padding: 15px; border-radius: 8px; background: rgba(255,68,68,0.1);">
+                    <h3>🗑️ Dados Removidos!</h3>
+                    <p>Todos os dados de personalização foram limpos.</p>
+                </div>
+            `;
+        }
+        
+        function testarExibicao() {
+            const dadosSite = JSON.parse(localStorage.getItem('dadosSite') || '{}');
+            
+            if (!dadosSite.endereco || dadosSite.endereco === 'Endereço não informado') {
+                document.getElementById('resultado').innerHTML = `
+                    <div style="color: #ffaa00; padding: 15px; border-radius: 8px; background: rgba(255,170,0,0.1);">
+                        <h3>⚠️ Endereço Não Encontrado!</h3>
+                        <p>Por favor, adicione dados de teste primeiro.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            document.getElementById('resultado').innerHTML = `
+                <div style="color: #00ff88; padding: 15px; border-radius: 8px; background: rgba(0,255,136,0.1);">
+                    <h3>✅ Teste de Exibição Concluído!</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px;">
+                        <div style="flex: 1; min-width: 200px; background: #0a1a2f; padding: 15px; border-radius: 8px;">
+                            <div style="font-size: 24px; margin-bottom: 10px;">💈</div>
+                            <h4 style="color: #4de3ff; margin: 0 0 10px 0;">Nome do Salão</h4>
+                            <p style="color: white; margin: 0; font-weight: bold;">${dadosSite.titulo || 'Não informado'}</p>
+                        </div>
+                        
+                        <div style="flex: 1; min-width: 200px; background: #0a1a2f; padding: 15px; border-radius: 8px;">
+                            <div style="font-size: 24px; margin-bottom: 10px;">📍</div>
+                            <h4 style="color: #4de3ff; margin: 0 0 10px 0;">Endereço</h4>
+                            <p style="color: #8aa9c7; margin: 0; line-height: 1.4;">${dadosSite.endereco || 'Não informado'}</p>
+                        </div>
+                        
+                        <div style="flex: 1; min-width: 200px; background: #0a1a2f; padding: 15px; border-radius: 8px;">
+                            <div style="font-size: 24px; margin-bottom: 10px;">⏰</div>
+                            <h4 style="color: #4de3ff; margin: 0 0 10px 0;">Horário</h4>
+                            <p style="color: #8aa9c7; margin: 0;">${dadosSite.horario || 'Não informado'}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function abrirSitePersonalizado() {
+            window.open('site-personalizado.html', '_blank');
+        }
+        
+        // Executar ao carregar
+        window.addEventListener('load', function() {
+            verDadosAtuais();
+        });
+    </script>
+</body>
+</html>

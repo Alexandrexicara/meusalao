@@ -166,7 +166,8 @@ footer{text-align:center;padding:20px;color:#6b8bbd}
     <div id="fotosMessage" style="margin-top:10px"></div>
 </div>
 
-<button class="btn" onclick="salvarPersonalizacao()">Salvar Personalização</button>
+<!-- Botão corrigido para salvar personalização -->
+<button class="btn" onclick="salvarPersonalizacaoCorrigida()">💾 Salvar Personalização</button>
 </div>
 
 <div class="card">
@@ -214,10 +215,11 @@ footer{text-align:center;padding:20px;color:#6b8bbd}
 
 <div class="card">
 <h3>Agenda do Dia</h3>
-<p>09:00 - João (Corte)</p>
-<p>10:30 - Maria (Coloração)</p>
-<p>14:00 - Carlos (Barba)</p>
+<div id="listaAgendamentos" style="margin-bottom:20px;max-height:300px;overflow-y:auto">
+    <p style="text-align:center;color:#8aa9c7">Nenhum agendamento registrado</p>
+</div>
 <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn" onclick="carregarAgendamentosAdmin()" style="background:linear-gradient(90deg,#00ff88,#00cc6a);color:#000;padding:8px 15px;font-size:14px">🔄 Atualizar</button>
     <button class="btn" onclick="limparAgendaDiaria()" style="background:linear-gradient(90deg,#ff4444,#cc0000);color:#000;padding:8px 15px;font-size:14px">🗑️ Limpar Agenda</button>
     <button class="btn" onclick="exportarAgenda()" style="background:linear-gradient(90deg,#4de3ff,#6f7cff);color:#000;padding:8px 15px;font-size:14px">📤 Exportar Agenda</button>
 </div>
@@ -270,14 +272,19 @@ footer{text-align:center;padding:20px;color:#6b8bbd}
         <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v3.47h-1.53c-1.241 0-1.49.628-1.49 1.518v2.973h2.859l-.411 3.47h-2.448v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
     </a>
     <a href="#" class="social-icon instagram" id="instagramLink" target="_blank" style="display:none">
-        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.204-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.059-1.644.073-4.949.073-3.259 0-3.668-.014-4.947-.072-4.354-.196-6.78-2.617-6.98-6.979-.059-1.28-.073-1.689-.073-4.948 0-3.259.014-3.668.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1112.324 0 6.162 6.162 0 01-12.324 0zM12 16a4 4 0 110-8 4 4 0 010 8zm4.965-10.405a1.44 1.44 0 112.881.001 1.44 1.44 0 01-2.881-.001z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.204-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.059-1.49.073-4.949.073-3.259 0-3.668-.014-4.947-.072-4.354-.196-6.78-2.617-6.98-6.979-.059-1.28-.073-1.689-.073-4.948 0-3.259.014-3.668.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1112.324 0 6.162 6.162 0 01-12.324 0zM12 16a4 4 0 110-8 4 4 0 010 8zm4.965-10.405a1.44 1.44 0 112.881.001 1.44 1.44 0 01-2.881-.001z"/></svg>
     </a>
     <a href="#" class="social-icon outra" id="outraRedeLink" target="_blank" style="display:none">
         <svg viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 00-2.163-2.723c.951.555 2.005.959 3.127 1.184a9.96 9.96 0 00-6.63-2.723 4.958 4.958 0 00-2.163 2.723A10 10 0 011.005 4.57a9.936 9.936 0 01-.624 2.238c0 2.617 1.03 5.119 2.863 6.981a9.945 9.945 0 005.839-1.984c1.833-1.862 2.863-4.364 2.863-6.981 0-.765-.084-1.511-.244-2.238a9.936 9.936 0 01.624-2.238z"/></svg>
     </a>
 </div>
 
+<!-- Botão de teste de emergência -->
+
+
 <script>
+
+
 // Array para acumular fotos da galeria
 let fotosSelecionadas = [];
 
@@ -300,6 +307,8 @@ function comprarDominio() {
 }
 
 function salvarPersonalizacao() {
+    console.log('=== FUNÇÃO SALVAR PERSONALIZAÇÃO CHAMADA ===');
+    
     const tituloInput = document.querySelector('input[placeholder="Título do site"]');
     const descricaoInput = document.querySelector('input[placeholder="Descrição do salão"]');
     const enderecoInput = document.querySelector('input[placeholder="Endereço completo do salão"]');
@@ -312,10 +321,16 @@ function salvarPersonalizacao() {
         horario: !!horarioInput
     });
     
-    const titulo = tituloInput ? tituloInput.value : '';
-    const descricao = descricaoInput ? descricaoInput.value : '';
-    const endereco = enderecoInput ? enderecoInput.value : '';
-    const horario = horarioInput ? horarioInput.value : '';
+    if (!tituloInput || !descricaoInput || !enderecoInput || !horarioInput) {
+        console.error('❌ Alguns inputs não foram encontrados!');
+        alert('❌ Erro: Não foi possível encontrar todos os campos de personalização!');
+        return;
+    }
+    
+    const titulo = tituloInput.value;
+    const descricao = descricaoInput.value;
+    const endereco = enderecoInput.value;
+    const horario = horarioInput.value;
     
     const dadosSite = {
         titulo: titulo || 'Meu Salão',
@@ -324,20 +339,91 @@ function salvarPersonalizacao() {
         horario: horario || 'Segunda a Sábado'
     };
     
-    console.log('Salvando dados:', dadosSite);
-    localStorage.setItem('dadosSite', JSON.stringify(dadosSite));
+    console.log('Dados a serem salvos:', dadosSite);
     
-    const btn = event.target;
-    const textoOriginal = btn.innerHTML;
-    btn.innerHTML = '✅ Personalização Salva!';
-    btn.style.background = 'linear-gradient(90deg,#00ff88,#00cc6a)';
-    btn.style.color = '#000';
+    try {
+        localStorage.setItem('dadosSite', JSON.stringify(dadosSite));
+        console.log('✅ Dados salvos com sucesso no localStorage!');
+        
+        // Verificar se realmente salvou
+        const dadosVerificados = JSON.parse(localStorage.getItem('dadosSite') || '{}');
+        console.log('Dados verificados após salvar:', dadosVerificados);
+        
+        const btn = event.target;
+        const textoOriginal = btn.innerHTML;
+        btn.innerHTML = '✅ Personalização Salva!';
+        btn.style.background = 'linear-gradient(90deg,#00ff88,#00cc6a)';
+        btn.style.color = '#000';
+        
+        setTimeout(() => {
+            btn.innerHTML = textoOriginal;
+            btn.style.background = '';
+            btn.style.color = '';
+        }, 2000);
+        
+    } catch (error) {
+        console.error('❌ Erro ao salvar dados:', error);
+        alert('❌ Erro ao salvar personalização: ' + error.message);
+    }
+}
+
+// Função corrigida de salvamento
+function salvarPersonalizacaoCorrigida() {
+    console.log('=== SALVAR PERSONALIZAÇÃO CORRIGIDA ===');
     
-    setTimeout(() => {
-        btn.innerHTML = textoOriginal;
-        btn.style.background = '';
-        btn.style.color = '';
-    }, 2000);
+    // Coletar dados diretamente dos inputs
+    const titulo = document.querySelector('input[placeholder="Título do site"]').value;
+    const descricao = document.querySelector('input[placeholder="Descrição do salão"]').value;
+    const endereco = document.querySelector('input[placeholder="Endereço completo do salão"]').value;
+    const horario = document.querySelector('input[placeholder="Horário de funcionamento"]').value;
+    
+    console.log('Dados coletados:', { titulo, descricao, endereco, horario });
+    
+    // Validar dados obrigatórios
+    if (!titulo || !endereco) {
+        alert('❌ Por favor, preencha pelo menos o Título e Endereço!');
+        return;
+    }
+    
+    const dadosSite = {
+        titulo: titulo.trim() || 'Meu Salão',
+        descricao: descricao.trim() || 'Salão Profissional',
+        endereco: endereco.trim() || 'Endereço não informado',
+        horario: horario.trim() || 'Segunda a Sábado'
+    };
+    
+    try {
+        // Salvar no localStorage
+        localStorage.setItem('dadosSite', JSON.stringify(dadosSite));
+        console.log('✅ Dados salvos com sucesso:', dadosSite);
+        
+        // Verificar salvamento
+        const verificados = JSON.parse(localStorage.getItem('dadosSite') || '{}');
+        console.log('✅ Dados verificados:', verificados);
+        
+        // Feedback visual
+        const btn = event.target;
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '✅ SALVO COM SUCESSO!';
+        btn.style.background = 'linear-gradient(90deg,#00ff88,#00cc6a)';
+        btn.style.color = '#000';
+        
+        // Alerta de confirmação
+        setTimeout(() => {
+            alert(`✅ Personalização Salva!\n\n` +
+                  `Título: ${verificados.titulo}\n` +
+                  `Endereço: ${verificados.endereco}\n\n` +
+                  `Clique em "Atualizar Preview" para ver as mudanças.`);
+                  
+            btn.innerHTML = originalText;
+            btn.style.background = '';
+            btn.style.color = '';
+        }, 500);
+        
+    } catch (error) {
+        console.error('❌ Erro ao salvar:', error);
+        alert('❌ Erro ao salvar: ' + error.message);
+    }
 }
 
 // Funções para upload de logo
@@ -570,11 +656,9 @@ function limparAgendaDiaria() {
             // Manter apenas o título e os botões
             const paragrafos = card.querySelectorAll('p');
             paragrafos.forEach(p => {
-                if (p.textContent.includes(':') && p.textContent.includes('-')) {
-                    // Remover agendamentos reais (formato HH:MM - Nome)
-                    if (!['09:00 - João (Corte)', '10:30 - Maria (Coloração)', '14:00 - Carlos (Barba)'].includes(p.textContent)) {
-                        p.remove();
-                    }
+                // Remover TODOS os agendamentos reais (qualquer formato HH:MM - Nome)
+                if (p.textContent.includes(':') && p.textContent.includes('-') && p.textContent.includes('(')) {
+                    p.remove();
                 }
             });
         }
@@ -614,55 +698,80 @@ function exportarAgenda() {
     conteudoExportacao += `Total de agendamentos: ${agendamentos.length}\n\n`;
     
     agendamentos.forEach((agendamento, index) => {
+        const dataFormatada = new Date(agendamento.data).toLocaleDateString('pt-BR');
         conteudoExportacao += `${index + 1}. ${agendamento.hora} - ${agendamento.cliente}\n`;
         conteudoExportacao += `   Serviço: ${agendamento.servico}\n`;
+        conteudoExportacao += `   Data: ${dataFormatada}\n`;
         if (agendamento.whatsapp) {
             conteudoExportacao += `   WhatsApp: ${agendamento.whatsapp}\n`;
         }
         conteudoExportacao += '\n';
     });
     
-    // Copiar para área de transferência
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(conteudoExportacao).then(() => {
-            document.getElementById('agendaMessage').innerHTML = `
-                <div style="background:linear-gradient(135deg,#00ff88,#00cc6a);color:#000;padding:10px;border-radius:6px;font-weight:600;text-align:center">
-                    ✅ Agenda copiada para a área de transferência!<br>
-                    <small>Cole em um documento para salvar</small>
-                </div>
-            `;
-        }).catch(() => {
-            mostrarConteudoExportacao(conteudoExportacao);
-        });
-    } else {
-        mostrarConteudoExportacao(conteudoExportacao);
-    }
-    
-    setTimeout(() => {
-        document.getElementById('agendaMessage').innerHTML = '';
-    }, 5000);
+    // Sempre mostrar o conteúdo para cópia
+    mostrarConteudoExportacao(conteudoExportacao);
 }
 
 function mostrarConteudoExportacao(conteudo) {
+    const container = document.getElementById('agendaMessage');
+    
+    container.innerHTML = `
+        <div style="background:linear-gradient(135deg,#4de3ff,#6f7cff);color:#000;padding:15px;border-radius:8px;font-weight:600;margin-bottom:10px;text-align:center">
+            📋 CONTEÚDO DA AGENDA<br>
+            <small style="font-weight:normal">Selecione todo o texto abaixo e copie (Ctrl+C)</small>
+        </div>
+    `;
+    
     const textarea = document.createElement('textarea');
     textarea.value = conteudo;
     textarea.style.width = '100%';
-    textarea.style.height = '200px';
-    textarea.style.padding = '10px';
+    textarea.style.height = '250px';
+    textarea.style.padding = '15px';
     textarea.style.borderRadius = '8px';
-    textarea.style.background = '#111';
+    textarea.style.background = '#0a1a2f';
     textarea.style.color = '#fff';
-    textarea.style.border = '1px solid #4de3ff';
-    textarea.style.marginTop = '10px';
+    textarea.style.border = '2px solid #4de3ff';
+    textarea.style.fontFamily = 'monospace';
+    textarea.style.fontSize = '14px';
+    textarea.style.resize = 'vertical';
     
-    document.getElementById('agendaMessage').innerHTML = `
-        <div style="background:linear-gradient(135deg,#4de3ff,#6f7cff);color:#000;padding:15px;border-radius:8px;font-weight:600;margin-bottom:10px;text-align:center">
-            📋 Conteúdo da Agenda<br>
-            <small>Selecione e copie manualmente</small>
-        </div>
-    `;
-    document.getElementById('agendaMessage').appendChild(textarea);
-    textarea.select();
+    container.appendChild(textarea);
+    
+    // Selecionar automaticamente o conteúdo
+    setTimeout(() => {
+        textarea.select();
+        textarea.setSelectionRange(0, 99999); // Para dispositivos móveis
+        
+        // Tentar copiar automaticamente
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(conteudo).then(() => {
+                const copyMessage = document.createElement('div');
+                copyMessage.innerHTML = `
+                    <div style="background:linear-gradient(135deg,#00ff88,#00cc6a);color:#000;padding:10px;border-radius:6px;font-weight:600;margin-top:10px;text-align:center">
+                        ✅ Conteúdo copiado automaticamente!<br>
+                        <small>Cole em um documento para salvar (Ctrl+V)</small>
+                    </div>
+                `;
+                container.appendChild(copyMessage);
+                
+                // Remover mensagem após 3 segundos
+                setTimeout(() => {
+                    if (copyMessage.parentNode) {
+                        copyMessage.parentNode.removeChild(copyMessage);
+                    }
+                }, 3000);
+            }).catch(() => {
+                // Se não conseguir copiar, mostra instruções
+                const instructionMessage = document.createElement('div');
+                instructionMessage.innerHTML = `
+                    <div style="background:linear-gradient(135deg,#ffaa00,#ff8800);color:#000;padding:10px;border-radius:6px;font-weight:600;margin-top:10px;text-align:center">
+                        ⚠️ Selecione todo o texto acima e pressione Ctrl+C para copiar
+                    </div>
+                `;
+                container.appendChild(instructionMessage);
+            });
+        }
+    }, 100);
 }
 
 // Funções para agendamento
@@ -966,6 +1075,58 @@ function carregarLogo() {
     }
 }
 
+// Função para carregar e mostrar agendamentos no admin
+function carregarAgendamentosAdmin() {
+    const agendamentos = JSON.parse(localStorage.getItem('agendamentos') || '[]');
+    const container = document.getElementById('listaAgendamentos');
+    
+    if (agendamentos.length === 0) {
+        container.innerHTML = '<p style="text-align:center;color:#8aa9c7">Nenhum agendamento registrado</p>';
+        return;
+    }
+    
+    // Ordenar por hora
+    agendamentos.sort((a, b) => a.hora.localeCompare(b.hora));
+    
+    let html = '';
+    agendamentos.forEach((agendamento, index) => {
+        const dataFormatada = new Date(agendamento.data).toLocaleDateString('pt-BR');
+        html += `
+            <div style="background:#0a1a2f;padding:12px;margin-bottom:10px;border-radius:8px;border-left:3px solid #4de3ff">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                    <div>
+                        <strong style="color:#4de3ff;font-size:16px">${agendamento.hora}</strong>
+                        <span style="color:#8aa9c7;margin:0 10px">•</span>
+                        <strong style="color:#fff">${agendamento.cliente}</strong>
+                        <div style="margin-top:5px;color:#8aa9c7">
+                            <span>✂️ ${agendamento.servico}</span>
+                            <span style="margin:0 10px">•</span>
+                            <span>📅 ${dataFormatada}</span>
+                        </div>
+                    </div>
+                    <div style="text-align:right">
+                        ${agendamento.whatsapp ? 
+                            `<a href="https://wa.me/${agendamento.whatsapp.replace(/\D/g, '')}" 
+                               target="_blank" 
+                               style="background:#25D366;color:white;padding:6px 12px;border-radius:20px;text-decoration:none;font-size:12px;display:inline-flex;align-items:center;gap:5px">
+                                📱 WhatsApp
+                            </a>` : 
+                            `<span style="color:#666;font-size:12px">Sem WhatsApp</span>`
+                        }
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+    
+    container.innerHTML = html;
+}
+
+// Carregar agendamentos ao iniciar a página
+window.addEventListener('load', function() {
+    carregarAgendamentosAdmin();
+});
+
 // Função para pagamento mensal
 function pagarMensalidade() {
     const chavePIX = 'santossilvac992@gemail.com';
@@ -997,7 +1158,21 @@ function pagarMensalidade() {
 
 function atualizarPreview() {
     const iframe = document.getElementById('siteFrame');
-    iframe.src = 'site-personalizado.html?timestamp=' + Date.now();
+    // Forçar recarregamento com timestamp único e limpar cache
+    const timestamp = Date.now();
+    iframe.src = 'site-personalizado.html?timestamp=' + timestamp + '&nocache=' + Math.random();
+    
+    // Feedback visual
+    const btn = event.target;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '🔄 Atualizando...';
+    btn.style.background = 'linear-gradient(90deg,#4de3ff,#6f7cff)';
+    
+    // Resetar botão após 2 segundos
+    setTimeout(() => {
+        btn.innerHTML = originalText;
+        btn.style.background = '';
+    }, 2000);
 }
 </script>
 </body>

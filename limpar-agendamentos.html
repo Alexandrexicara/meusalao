@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Limpar Agendamentos de Teste</title>
+</head>
+<body style="background: #000; color: white; font-family: Arial; padding: 20px;">
+    <h1>🔧 Limpeza de Agendamentos</h1>
+    
+    <div style="background: #0a1a2f; padding: 20px; border-radius: 10px; margin: 20px 0;">
+        <h2>Agendamentos Atuais:</h2>
+        <div id="listaAgendamentos" style="background: #111; padding: 15px; border-radius: 8px; margin: 15px 0;"></div>
+        
+        <button onclick="verAgendamentos()" style="background: #4de3ff; color: #000; padding: 10px 20px; border: none; border-radius: 5px; margin: 5px;">👁️ Ver Agendamentos</button>
+        <button onclick="limparTestes()" style="background: #ff4444; color: #000; padding: 10px 20px; border: none; border-radius: 5px; margin: 5px;">🗑️ Limpar Testes</button>
+        <button onclick="manterApenasReais()" style="background: #00ff88; color: #000; padding: 10px 20px; border: none; border-radius: 5px; margin: 5px;">✅ Manter Reais</button>
+    </div>
+    
+    <div id="resultado" style="background: #111; padding: 20px; border-radius: 10px; margin: 20px 0; min-height: 100px;"></div>
+    
+    <script>
+        function verAgendamentos() {
+            const agendamentos = JSON.parse(localStorage.getItem('agendamentos') || '[]');
+            
+            if (agendamentos.length === 0) {
+                document.getElementById('listaAgendamentos').innerHTML = '<p style="color: #8aa9c7; text-align: center;">Nenhum agendamento encontrado</p>';
+                return;
+            }
+            
+            let html = `<p style="color: #4de3ff; margin-bottom: 15px;">Total: ${agendamentos.length} agendamentos</p>`;
+            
+            agendamentos.forEach((agendamento, index) => {
+                const dataFormatada = new Date(agendamento.data).toLocaleDateString('pt-BR');
+                html += `
+                    <div style="background: #0a1a2f; padding: 10px; margin: 8px 0; border-radius: 5px; border-left: 3px solid #4de3ff;">
+                        <strong style="color: #fff;">#${index + 1}</strong>
+                        <span style="color: #4de3ff; margin: 0 10px;">${agendamento.hora}</span>
+                        <span style="color: #fff;">${agendamento.cliente}</span>
+                        <span style="color: #8aa9c7; margin: 0 10px;">(${agendamento.servico})</span>
+                        <div style="font-size: 12px; color: #666; margin-top: 5px;">
+                            Data: ${dataFormatada} | 
+                            ${agendamento.whatsapp ? '📱 WhatsApp: ' + agendamento.whatsapp : 'Sem WhatsApp'}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('listaAgendamentos').innerHTML = html;
+        }
+        
+        function limparTestes() {
+            const confirmacao = confirm('⚠️ TEM CERTEZA?\n\nEsta ação irá remover TODOS os agendamentos!\n\nClique OK para confirmar.');
+            
+            if (confirmacao) {
+                localStorage.removeItem('agendamentos');
+                document.getElementById('resultado').innerHTML = `
+                    <div style="color: #ff4444; padding: 15px; border-radius: 8px; background: rgba(255,68,68,0.1);">
+                        <h3>🗑️ Todos os agendamentos foram removidos!</h3>
+                        <p>LocalStorage limpo com sucesso.</p>
+                    </div>
+                `;
+                verAgendamentos();
+            }
+        }
+        
+        function manterApenasReais() {
+            const agendamentos = JSON.parse(localStorage.getItem('agendamentos') || '[]');
+            
+            if (agendamentos.length === 0) {
+                document.getElementById('resultado').innerHTML = `
+                    <div style="color: #ffaa00; padding: 15px; border-radius: 8px; background: rgba(255,170,0,0.1);">
+                        <h3>⚠️ Nenhum agendamento para filtrar!</h3>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Filtrar agendamentos reais (remover testes óbvios)
+            const agendamentosReais = agendamentos.filter(agendamento => {
+                const cliente = agendamento.cliente.toLowerCase();
+                const servico = agendamento.servico.toLowerCase();
+                
+                // Remover agendamentos de teste comuns
+                const ehTeste = (
+                    cliente.includes('santos') && cliente.includes('celio') ||
+                    cliente === 'ggegsg' ||
+                    cliente === 'efrwrrw' ||
+                    servico === 'masculino' && cliente.length < 5
+                );
+                
+                return !ehTeste;
+            });
+            
+            // Salvar apenas os agendamentos reais
+            localStorage.setItem('agendamentos', JSON.stringify(agendamentosReais));
+            
+            document.getElementById('resultado').innerHTML = `
+                <div style="color: #00ff88; padding: 15px; border-radius: 8px; background: rgba(0,255,136,0.1);">
+                    <h3>✅ Limpeza Concluída!</h3>
+                    <p>Agendamentos removidos: ${agendamentos.length - agendamentosReais.length}</p>
+                    <p>Agendamentos mantidos: ${agendamentosReais.length}</p>
+                </div>
+            `;
+            
+            verAgendamentos();
+        }
+        
+        // Executar ao carregar
+        window.addEventListener('load', verAgendamentos);
+    </script>
+</body>
+</html>
