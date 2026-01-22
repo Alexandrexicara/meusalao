@@ -1,0 +1,1224 @@
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnóstico Avançado de Comprovante - SextouSorte</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .container-diagnostico {
+      max-width: 800px;
+      margin: 30px auto;
+      background: rgb(230, 220, 220);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      color: #333;
+    }
+    
+    .container-diagnostico h1 {
+      color: #FFD700;
+      margin-bottom: 20px;
+    }
+    
+    .upload-area {
+      border: 2px dashed #666;
+      border-radius: 8px;
+      padding: 30px;
+      margin: 20px 0;
+      background: #1e1e1e;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .upload-area:hover {
+      border-color: #FFD700;
+      background: #2a2a2a;
+    }
+    
+    .upload-area i {
+      font-size: 48px;
+      color: #FFD700;
+      margin-bottom: 15px;
+      display: block;
+    }
+    
+    .upload-area p {
+      color: #fff;
+    }
+    
+    input[type="file"] {
+      display: none;
+    }
+    
+    .btn-upload {
+      background: #666;
+      color: #fff;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      display: inline-block;
+      margin: 15px 0;
+    }
+    
+    .btn-upload:hover {
+      background: #777;
+    }
+    
+    .btn-verificar {
+      background: #FFD700;
+      color: #000;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      margin: 20px 0;
+      display: none;
+    }
+    
+    .btn-verificar:hover {
+      background: #e6c200;
+    }
+    
+    #resultado {
+      margin-top: 25px;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      min-height: 20px;
+      text-align: left;
+      white-space: pre-wrap;
+      font-family: monospace;
+      max-height: 400px;
+      overflow-y: auto;
+      background: #f8f9fa;
+      color: #212529;
+      border: 1px solid #dee2e6;
+    }
+    
+    .sucesso {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .erro {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    .info {
+      background: #d1ecf1;
+      color: #0c5460;
+      border: 1px solid #bee5eb;
+    }
+    
+    .warning {
+      background: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeaa7;
+    }
+    
+    .exemplo-comprovante {
+      background: #e0e0e0;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px 0;
+      text-align: left;
+      font-family: monospace;
+      font-size: 14px;
+      color: #333;
+    }
+    
+    .exemplo-comprovante h3 {
+      color: #FFD700;
+      margin-top: 0;
+    }
+    
+    .passos-solucao {
+      text-align: left;
+      margin: 20px 0;
+      padding: 15px;
+      background: #e0e0e0;
+      border-radius: 8px;
+      color: #333;
+    }
+    
+    .passo {
+      margin-bottom: 10px;
+    }
+    
+    .numero-passo {
+      display: inline-block;
+      width: 25px;
+      height: 25px;
+      background: #FFD700;
+      color: #000;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 25px;
+      font-weight: bold;
+      margin-right: 10px;
+    }
+    
+    .destaque {
+      background: rgba(95, 94, 85, 0.1);
+      border-left: 4px solid #FFD700;
+      padding: 15px;
+      margin: 20px 0;
+      border-radius: 0 8px 8px 0;
+      text-align: left;
+    }
+    
+    textarea {
+      width: 100%;
+      height: 150px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #fff;
+      color: #333;
+      border: 1px solid #ccc;
+      font-family: monospace;
+      margin: 15px 0;
+    }
+    
+    .btn-analisar-texto {
+      background: #07b80d;
+      color: rgb(92, 80, 80);
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      display: inline-block;
+      margin: 10px 0;
+    }
+    
+    .btn-acesso {
+      display: none;
+      margin-top: 20px;
+      padding: 15px 30px;
+      background: #FFD700;
+      color: #000;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    
+    .btn-acesso:hover {
+      background: #e6c200;
+    }
+  </style>
+</head>
+<body>
+  <div class="container-diagnostico">
+    <h1>🔍 Diagnóstico Avançado de Comprovante</h1>
+    <p>Esta ferramenta ajuda a identificar problemas com comprovantes reais de pagamento.</p>
+    
+    <div class="destaque">
+      <p><strong>NOVO:</strong> Agora você pode colar o texto do seu comprovante diretamente na caixa abaixo, o que pode funcionar melhor com comprovantes reais!</p>
+    </div>
+    
+    <div style="background: rgba(52, 152, 219, 0.2); border-left: 4px solid #3498db; padding: 15px; margin: 20px 0; text-align: left; border-radius: 0 8px 8px 0;">
+      <strong>📸 Capturas de Tela Suportadas:</strong> Agora você pode enviar capturas de tela diretamente do seu celular ou computador. O sistema irá ler automaticamente o texto da imagem.
+    </div>
+    
+    <div style="background: rgba(46, 204, 113, 0.2); border-left: 4px solid lightgreen; padding: 15px; margin: 20px 0; text-align: left; border-radius: 0 8px 8px 0;">
+      <strong>🔗 Compartilhar Comprovante Facilmente</strong><br>
+      Se você já tem um código de compartilhamento, use-o abaixo. Caso contrário, gere um novo código:<br>
+      <button id="btnGerarCodigo" class="btn-upload" style="margin-top: 10px; background: #4CAF50;">Gerar Código para Compartilhamento</button>
+      <div id="codigoCompartilhamento" style="margin-top: 10px; display: none;">
+        <p>Seu código único: <strong id="codigoUnico"></strong></p>
+        <button id="btnCopiarCodigo" class="btn-upload" style="margin: 5px; background: #2196F3;">Copiar Código</button>
+        <button id="btnCompartilharWhatsApp" class="btn-upload" style="margin: 5px; background: #25D366;">Compartilhar via WhatsApp</button>
+        <p>Após realizar o pagamento, salve este código e compartilhe-o com nosso suporte pelo WhatsApp.</p>
+      </div>
+    </div>
+    
+    <h3>📝 Colar Texto do Comprovante</h3>
+    <textarea id="textoComprovante" placeholder="Cole aqui o texto completo do seu comprovante de pagamento..."></textarea>
+    <button class="btn-analisar-texto" onclick="analisarTextoComprovante()">Analisar Texto Colado</button>
+    
+    <h3>📁 Ou Upload de Arquivo</h3>
+    <div class="upload-area" id="uploadArea">
+      <i>📁</i>
+      <p>Clique ou arraste um comprovante para esta área</p>
+      <p class="small">(Formatos aceitos: .txt, .json, .pdf, .jpg, .jpeg, .png)</p>
+    </div>
+    
+    <input type="file" id="uploadComprovante" accept=".txt,.json,.pdf,.jpg,.jpeg,.png">
+    <button class="btn-upload" id="btnSelecionar">Selecionar Comprovante</button>
+    <button class="btn-verificar" id="btnVerificar">Diagnosticar Comprovante</button>
+    
+    <div class="exemplo-comprovante">
+      <h3>💰 Valores dos Serviços (Preços Oficiais):</h3>
+      <pre>
+
+
+� SITE SALÃO:      R$ 10,00 por mês (manutenção)
+🌐 DOMÍNIO PRÓPRIO:  R$ 50,00 (único)
+
+� COMBINAÇÕES AUTORIZADAS:
+
+      </pre>
+      
+      <h3>Exemplo de comprovante ACEITO ():</h3>
+      <pre>{
+  "valor": "",
+  "data": "2025-09-06",
+  "chave_pix": "santossilvac992@gemail.com",
+  "codigo_banco": "260",
+  "riscas_compradas": 5,
+  "sorteio_id": "diaria",
+  "numeros": ["1234", "5678", "9012", "3456", "7890"]
+}</pre>
+      
+      <h3>Exemplo de comprovante ACEITO (manutenção site):</h3>
+      <pre>{
+  "valor": "10.00",
+  "data": "2025-09-06",
+  "chave_pix": "santossilvac992@gemail.com",
+  "codigo_banco": "260",
+  "servico": "manutencao_site",
+  "descricao": "Manutenção mensal do site"
+}</pre>
+      
+      <h3>Exemplo de comprovante ACEITO (domínio próprio):</h3>
+      <pre>{
+  "valor": "50.00",
+  "data": "2025-09-06",
+  "chave_pix": "santossilvac992@gemail.com",
+  "codigo_banco": "260",
+  "servico": "dominio_proprio",
+  "descricao": "Compra de domínio próprio"
+}</pre>
+      
+      <h3>Exemplo de texto de comprovante ACEITO:</h3>
+      <pre>Transferência PIX
+Valor: R$ 10,00
+Data: 06/09/2025
+Chave: santossilvac992@gemail.com
+Banco: NuBank (260)
+Descrição: Manutenção mensal do site - Salão Digital</pre>
+      
+      <h3>Exemplo de texto de comprovante ACEITO (domínio):</h3>
+      <pre>Transferência PIX
+Valor: R$ 50,00
+Data: 06/09/2025
+Chave: santossilvac992@gemail.com
+Banco: NuBank (260)
+Descrição: Compra de domínio próprio - Salão Digital</pre>
+    </div>
+    
+    <div id="resultado"></div>
+    <button class="btn-acesso" id="btnAcesso" style="display: none;">Continuar para Acesso Liberado</button>
+    
+    <div class="passos-solucao">
+      <h3>Passos para resolver problemas:</h3>
+      <div class="passo">
+        <span class="numero-passo">1</span>
+        <span>Certifique-se de que o comprovante contém a data de hoje</span>
+      </div>
+      <div class="passo">
+        <span class="numero-passo">2</span>
+        <span>Verifique se o valor corresponde aos serviços ( R$ 10,00 para manutenção, R$ 50,00 para domínio)</span>
+      </div>
+      <div class="passo">
+        <span class="numero-passo">3</span>
+        <span>Confirme que a chave PIX é: santossilvac992@gemail.com</span>
+      </div>
+      <div class="passo">
+        <span class="numero-passo">4</span>
+        <span>Verifique o código do banco (ex: 260 para NuBank)</span>
+      </div>
+      <div class="passo">
+        <span class="numero-passo">5</span>
+        <span>Se estiver colando texto, copie todo o conteúdo do comprovante</span>
+      </div>
+      
+      <h3>Dicas para Capturas de Tela:</h3>
+      <div class="passo">
+        <span class="numero-passo">✓</span>
+        <span>Certifique-se de que todo o comprovante está visível na imagem</span>
+      </div>
+      <div class="passo">
+        <span class="numero-passo">✓</span>
+        <span>Evite reflexos e sombras que possam dificultar a leitura</span>
+      </div>
+      <div class="passo">
+        <span class="numero-passo">✓</span>
+        <span>Use boa iluminação ao tirar a foto</span>
+      </div>
+      <div class="passo">
+        <span class="numero-passo">✓</span>
+        <span>O sistema funciona com fotos tiradas diretamente do celular</span>
+      </div>
+    </div>
+  </div>
+  <script src="js/access-restrictions.js"></script>
+  <script src="nomes-comprados.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Referências aos elementos
+      const uploadArea = document.getElementById('uploadArea');
+      const uploadInput = document.getElementById('uploadComprovante');
+      const btnSelecionar = document.getElementById('btnSelecionar');
+      const btnVerificar = document.getElementById('btnVerificar');
+      const resultado = document.getElementById('resultado');
+      const textoComprovante = document.getElementById('textoComprovante');
+      
+      // Função para gerar código de compartilhamento
+      const btnGerarCodigo = document.getElementById('btnGerarCodigo');
+      if (btnGerarCodigo) {
+        btnGerarCodigo.addEventListener('click', function() {
+          // Gerar código único baseado no timestamp e dados aleatórios
+          const timestamp = Date.now().toString(36);
+          const randomPart = Math.random().toString(36).substr(2, 5);
+          const codigoUnico = `TVM-${timestamp}-${randomPart}`.toUpperCase();
+          
+          // Salvar o código no localStorage
+          const compartilhamentoData = {
+            codigo: codigoUnico,
+            createdAt: new Date().toISOString(),
+            status: 'aguardando-diagnostico'
+          };
+          
+          localStorage.setItem(`tvmundi-compartilhamento-${codigoUnico}`, JSON.stringify(compartilhamentoData));
+          
+          // Mostrar o código para o usuário
+          document.getElementById('codigoUnico').textContent = codigoUnico;
+          document.getElementById('codigoCompartilhamento').style.display = 'block';
+          
+          // Copiar o código automaticamente para a área de transferência
+          navigator.clipboard.writeText(codigoUnico).then(() => {
+            alert('Código copiado para a área de transferência! Você pode colá-lo no WhatsApp quando compartilhar seu comprovante.');
+          }).catch(err => {
+            console.error('Erro ao copiar código: ', err);
+          });
+        });
+      }
+      
+      // Função para copiar código manualmente
+      const btnCopiarCodigo = document.getElementById('btnCopiarCodigo');
+      if (btnCopiarCodigo) {
+        btnCopiarCodigo.addEventListener('click', function() {
+          const codigo = document.getElementById('codigoUnico').textContent;
+          if (codigo) {
+            navigator.clipboard.writeText(codigo).then(() => {
+              alert('Código copiado para a área de transferência!');
+            }).catch(err => {
+              console.error('Erro ao copiar código: ', err);
+              // Fallback para seleção e cópia manual
+              const range = document.createRange();
+              range.selectNode(document.getElementById('codigoUnico'));
+              window.getSelection().removeAllRanges();
+              window.getSelection().addRange(range);
+              document.execCommand('copy');
+              window.getSelection().removeAllRanges();
+              alert('Código copiado! Agora você pode colá-lo no WhatsApp.');
+            });
+          }
+        });
+      }
+      
+      // Função para compartilhar via WhatsApp
+      const btnCompartilharWhatsApp = document.getElementById('btnCompartilharWhatsApp');
+      if (btnCompartilharWhatsApp) {
+        btnCompartilharWhatsApp.addEventListener('click', function() {
+          const codigo = document.getElementById('codigoUnico').textContent;
+          if (codigo) {
+            // Mensagem pré-formatada para o WhatsApp
+            const mensagem = `Olá, estou enviando meu comprovante de pagamento PIX para diagnóstico. Meu código de referência é: ${codigo}`;
+            const numeroWhatsApp = '5538988283331'; // Número do suporte
+            
+            // Abrir WhatsApp Web com a mensagem pré-preenchida
+            const urlWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
+            window.open(urlWhatsApp, '_blank');
+          }
+        });
+      }
+      
+      // Eventos
+      uploadArea.addEventListener('click', () => uploadInput.click());
+      btnSelecionar.addEventListener('click', () => uploadInput.click());
+      uploadInput.addEventListener('change', handleFileSelect);
+      btnVerificar.addEventListener('click', diagnosticarComprovante);
+      
+      // Prevenir comportamento padrão para drag and drop
+      uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.style.borderColor = '#FFD700';
+        uploadArea.style.backgroundColor = '#333';
+      });
+      
+      uploadArea.addEventListener('dragleave', () => {
+        uploadArea.style.borderColor = '#444';
+        uploadArea.style.backgroundColor = '#2a2a2a';
+      });
+      
+      uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.style.borderColor = '#444';
+        uploadArea.style.backgroundColor = '#2a2a2a';
+        
+        if (e.dataTransfer.files.length) {
+          uploadInput.files = e.dataTransfer.files;
+          handleFileSelect();
+        }
+      });
+      
+      function handleFileSelect() {
+        const arquivo = uploadInput.files[0];
+        if (arquivo) {
+          btnVerificar.style.display = 'inline-block';
+          mostrarResultado(`Arquivo selecionado: ${arquivo.name} (${arquivo.type || 'tipo desconhecido'})`, 'info');
+        }
+      }
+      
+      function analisarTextoComprovante() {
+        const texto = textoComprovante.value.trim();
+        if (!texto) {
+          mostrarResultado('Por favor, cole o texto do comprovante na caixa acima.', 'erro');
+          return;
+        }
+        
+        mostrarResultado('Analisando texto do comprovante...', 'info');
+        
+        try {
+          // Tentar parsear como JSON primeiro
+          let conteudo;
+          try {
+            conteudo = JSON.parse(texto);
+          } catch (e) {
+            // Se não for JSON, tratar como texto
+            conteudo = texto;
+          }
+          
+          // Mostrar conteúdo bruto
+          mostrarResultado(`
+Diagnóstico completo do texto colado:
+
+Conteúdo do texto:
+${typeof conteudo === 'object' ? JSON.stringify(conteudo, null, 2) : conteudo}
+          `, 'info');
+          
+          // Análise detalhada
+          analisarComprovante(conteudo);
+          
+        } catch (error) {
+          console.error('Erro ao analisar texto do comprovante:', error);
+          mostrarResultado(`❌ Erro ao processar o texto do comprovante: ${error.message}`, 'erro');
+        }
+      }
+      
+      async function diagnosticarComprovante() {
+        const arquivo = uploadInput.files[0];
+        mostrarResultado('Analisando comprovante...', 'info');
+        
+        if (!arquivo) {
+          mostrarResultado('Por favor, selecione um comprovante.', 'erro');
+          return;
+        }
+        
+        try {
+          // Mostrar informações do arquivo
+          const infoArquivo = `
+Informações do arquivo:
+- Nome: ${arquivo.name}
+- Tamanho: ${arquivo.size} bytes
+- Tipo: ${arquivo.type || 'não especificado'}
+          `;
+          console.log(infoArquivo);
+          
+          // Ler conteúdo do arquivo
+          const conteudo = await lerArquivo(arquivo);
+          
+          // Mostrar conteúdo bruto
+          mostrarResultado(`
+Diagnóstico completo:
+${infoArquivo}
+
+Conteúdo do arquivo:
+${typeof conteudo === 'object' ? JSON.stringify(conteudo, null, 2) : conteudo}
+          `, 'info');
+          
+          // Análise detalhada
+          analisarComprovante(conteudo);
+          
+        } catch (error) {
+          console.error('Erro ao diagnosticar comprovante:', error);
+          mostrarResultado(`❌ Erro ao processar o comprovante: ${error.message}`, 'erro');
+        }
+      }
+      
+      async function lerArquivo(arquivo) {
+        return new Promise(async (resolve, reject) => {
+          const leitor = new FileReader();
+          
+          // Verificar se é uma imagem
+          const isImage = arquivo.type.startsWith('image/');
+          
+          if (isImage) {
+            // Para imagens, usar OCR para extrair texto
+            try {
+              mostrarResultado('Processando imagem com OCR... Isso pode levar alguns segundos.', 'info');
+              
+              // Usar Tesseract.js para OCR
+              const worker = await Tesseract.createWorker('por'); // Português
+              await worker.load();
+              await worker.loadLanguage('por');
+              await worker.initialize('por');
+              
+              const { data: { text } } = await worker.recognize(arquivo);
+              await worker.terminate();
+              
+              console.log('[DiagnosticarComprovante] Texto extraído da imagem:', text);
+              resolve(text);
+            } catch (ocrError) {
+              console.error('[DiagnosticarComprovante] Erro no OCR:', ocrError);
+              // Fallback: tentar ler como texto
+              leitor.onload = (e) => resolve(e.target.result);
+              leitor.onerror = () => reject(new Error('Erro ao ler o arquivo'));
+              leitor.readAsText(arquivo);
+            }
+          } else if (arquivo.type === 'application/json' || arquivo.name.endsWith('.json')) {
+            leitor.onload = (e) => {
+              try {
+                const json = JSON.parse(e.target.result);
+                resolve(json);
+              } catch (err) {
+                resolve(e.target.result); // Retornar como texto se não for JSON válido
+              }
+            };
+            leitor.readAsText(arquivo);
+          } else {
+            // Para outros tipos de arquivo, ler como texto
+            leitor.onload = (e) => resolve(e.target.result);
+            leitor.onerror = () => reject(new Error('Erro ao ler o arquivo'));
+            leitor.readAsText(arquivo);
+          }
+        });
+      }
+      
+      function analisarComprovante(conteudo) {
+        const chaveAutorizada = "santossilvac992@gemail.com";
+        const nomeBeneficiarioAutorizado = "Celio Santos Silva";
+        
+        // Preços dos serviços do site
+        const precosServicos = {
+          'manutencao_site': 10.00,
+          'dominio_proprio': 50.00
+        };
+        
+        // Gerar valores autorizados para serviços do site
+        const valoresAutorizados = gerarValoresAutorizados(precosServicos);
+        
+        const codigosBancoValidos = ["260", "001", "033", "104", "237", "341", "077", "212", "336", "756"]; // Principais bancos brasileiros
+        
+        // Função para gerar valores autorizados baseados nos serviços do site
+        function gerarValoresAutorizados(precos) {
+          const valores = new Set();
+          
+          // Adicionar valores individuais dos serviços
+          Object.values(precos).forEach(preco => {
+            valores.add(preco.toFixed(2).replace('.', ','));
+            valores.add(preco.toFixed(2));
+          });
+          
+          // Adicionar valores especiais mais comuns
+          valores.add("10,00");
+          valores.add("10.00");
+          valores.add("50,00");
+          valores.add("50.00");
+          
+          return Array.from(valores);
+        }
+        
+        // Obter data e hora atual no formato DD/MM/AAAA HH:MM
+        const agora = new Date();
+        const ano = agora.getFullYear();
+        const mes = String(agora.getMonth() + 1).padStart(2, '0');
+        const dia = String(agora.getDate()).padStart(2, '0');
+        const hora = String(agora.getHours()).padStart(2, '0');
+        const minuto = String(agora.getMinutes()).padStart(2, '0');
+        const dataHojeDMY = `${dia}/${mes}/${ano}`;
+        const dataHojeDMYShort = `${parseInt(dia)}/${mes}/${ano}`; // Sem zero à esquerda
+        const dataHoraHoje = `${dia}/${mes}/${ano} ${hora}:${minuto}`;
+        
+        // Também verificar formato AAAA-MM-DD
+        const dataHojeYMD = `${ano}-${mes}-${dia}`;
+        
+        let diagnostico = "\n\n🔍 ANÁLISE DETALHADA:\n";
+        
+        // Verificar se é um objeto JSON
+        if (typeof conteudo === 'object' && conteudo !== null) {
+          diagnostico += "✓ Formato: JSON válido\n";
+          
+          // Verificar data e hora (formato AAAA-MM-DD ou com hora)
+          if (conteudo.data === dataHojeYMD || conteudo.data?.includes(dataHojeYMD)) {
+            diagnostico += "✓ Data: CORRETA (hoje)\n";
+          } else {
+            diagnostico += `❌ Data: INCORRETA\n  Esperado: ${dataHojeYMD} ou ${dataHoraHoje}\n  Encontrado: ${conteudo.data || 'não encontrado'}\n`;
+          }
+          
+          // Verificar valor
+          if (valoresAutorizados.includes(conteudo.valor)) {
+            diagnostico += `✓ Valor: CORRETO (${conteudo.valor})\n`;
+          } else {
+            diagnostico += `❌ Valor: INCORRETO\n  Esperado: ${valoresAutorizados.join(' ou ')}\n  Encontrado: ${conteudo.valor || 'não encontrado'}\n`;
+          }
+          
+          // Verificar chave PIX
+          if (conteudo.chave_pix === chaveAutorizada || conteudo.chave === chaveAutorizada) {
+            diagnostico += "✓ Chave PIX: CORRETA\n";
+          } else {
+            diagnostico += `❌ Chave PIX: INCORRETA\n  Esperado: ${chaveAutorizada}\n  Encontrado: ${conteudo.chave_pix || conteudo.chave || 'não encontrado'}\n`;
+          }
+          
+          // Verificar código do banco (opcional)
+          if (conteudo.codigo_banco && codigosBancoValidos.includes(conteudo.codigo_banco)) {
+            diagnostico += `✓ Código Banco: VÁLIDO (${conteudo.codigo_banco})\n`;
+          } else if (conteudo.codigo_banco) {
+            diagnostico += `⚠️ Código Banco: DESCONHECIDO (${conteudo.codigo_banco})\n`;
+          } else {
+            diagnostico += "ℹ️ Código Banco: Não informado (opcional)\n";
+          }
+          
+          // Verificar informações de riscas/rifas
+          if (conteudo.riscas_compradas || conteudo.numeros || conteudo.sorteio_id) {
+            diagnostico += "🎫 Informações de Rifa: Encontradas\n";
+            
+            if (conteudo.riscas_compradas) {
+              diagnostico += `  - Riscas compradas: ${conteudo.riscas_compradas}\n`;
+            }
+            
+            if (conteudo.sorteio_id) {
+              diagnostico += `  - Sorteio: ${conteudo.sorteio_id}\n`;
+            }
+            
+            if (conteudo.numeros && Array.isArray(conteudo.numeros)) {
+              diagnostico += `  - Números: ${conteudo.numeros.join(', ')}\n`;
+            }
+          } else {
+            diagnostico += "ℹ️ Informações de Rifa: Não encontradas (opcional)\n";
+          }
+        } else {
+          // Para conteúdo textual
+          const conteudoStr = conteudo.toString();
+          diagnostico += "✓ Formato: Texto\n";
+          
+          // Verificar nome do beneficiário (múltiplas variações)
+          const variacoesNome = [
+            nomeBeneficiarioAutorizado,
+            "Celio Santos Silva",
+            "Celio Silva",
+            "Célio Santos Silva",
+            "Célio Silva"
+          ];
+          
+          let nomeEncontrado = false;
+          for (let variacao of variacoesNome) {
+            if (conteudoStr.includes(variacao)) {
+              diagnostico += `✓ Nome Beneficiário: Encontrado (${variacao})\n`;
+              nomeEncontrado = true;
+              break;
+            }
+          }
+          
+          if (!nomeEncontrado) {
+            diagnostico += `❌ Nome Beneficiário: NÃO ENCONTRADO\n  Esperado: ${nomeBeneficiarioAutorizado}\n`;
+          }
+          
+          // Verificar data e hora (formatos DD/MM/AAAA, D/MM/AAAA e AAAA-MM-DD, com ou sem hora)
+          // Usar hora real atual como parâmetro para validação
+          const horaReal = agora.getHours();
+          const minutoReal = agora.getMinutes();
+          const segundoReal = agora.getSeconds();
+          const horaRealFormatada = `${horaReal.toString().padStart(2, '0')}:${minutoReal.toString().padStart(2, '0')}:${segundoReal.toString().padStart(2, '0')}`;
+          
+          // Tentar encontrar data no texto do comprovante (apenas data atual)
+          const dataMatch = conteudoStr.match(/(\d{1,2})\/(\d{2})\/(\d{4})/);
+          let dataEncontrada = null;
+          let dataValida = false;
+          
+          if (dataMatch) {
+            const diaEncontrado = parseInt(dataMatch[1]);
+            const mesEncontrado = parseInt(dataMatch[2]);
+            const anoEncontrado = parseInt(dataMatch[3]);
+            
+            // Verificar se é EXATAMENTE a data atual (dia, mês e ano)
+            if (diaEncontrado === parseInt(dia) && mesEncontrado === parseInt(mes) && anoEncontrado === ano) {
+              dataValida = true;
+              dataEncontrada = `${diaEncontrado}/${mes}/${ano}`;
+            }
+          }
+          
+          // Tentar encontrar hora no texto do comprovante (vários formatos)
+          const horaMatch = conteudoStr.match(/(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?/);
+          let horaEncontrada = null;
+          let minutoEncontrado = null;
+          let segundoEncontrado = null;
+          let horaCorrigida = null;
+          let minutoCorrigido = null;
+          let segundoCorrigido = null;
+          
+          if (horaMatch) {
+            horaEncontrada = parseInt(horaMatch[1]);
+            minutoEncontrado = parseInt(horaMatch[2]);
+            segundoEncontrado = horaMatch[3] ? parseInt(horaMatch[3]) : null;
+            
+            // Corrigir possíveis erros de OCR
+            if (horaEncontrada > 23) {
+              // Se hora > 23, provavelmente é erro de OCR
+              if (horaEncontrada >= 30 && horaEncontrada <= 39) {
+                horaCorrigida = horaEncontrada - 20; // 34 -> 14, 39 -> 19
+              } else if (horaEncontrada >= 40 && horaEncontrada <= 49) {
+                horaCorrigida = horaEncontrada - 30; // 46 -> 16
+              } else {
+                horaCorrigida = horaEncontrada % 24; // Para qualquer outro caso, usar módulo 24
+              }
+            } else {
+              horaCorrigida = horaEncontrada;
+            }
+            
+            // Corrigir minutos
+            if (minutoEncontrado < 10 && horaMatch[2].length === 1) {
+              minutoCorrigido = minutoEncontrado * 10 + 3; // 2 -> 23, 3 -> 33
+            } else if (minutoEncontrado > 59) {
+              minutoCorrigido = minutoEncontrado - 40; // 67 -> 27
+            } else {
+              minutoCorrigido = minutoEncontrado;
+            }
+            
+            // Corrigir segundos
+            if (segundoEncontrado !== null) {
+              if (segundoEncontrado < 10 && horaMatch[3].length === 1) {
+                segundoCorrigido = segundoEncontrado * 10 + 6; // 2 -> 26
+              } else if (segundoEncontrado > 59) {
+                segundoCorrigido = segundoEncontrado - 40;
+              } else {
+                segundoCorrigido = segundoEncontrado;
+              }
+            } else {
+              segundoCorrigido = 0; // Se não encontrou segundos, usar 0
+            }
+          }
+          
+          // Verificar se encontrou data válida
+          if (dataValida) {
+            diagnostico += `✓ Data: Encontrada (${dataEncontrada})\n`;
+          } else {
+            diagnostico += `❌ Data: NÃO ENCONTRADA ou INVÁLIDA\n  Esperado: Apenas data de hoje (${dataHojeDMY})\n  Encontrado: ${dataEncontrada || 'não encontrado'}\n`;
+          }
+          
+          // Verificar se encontrou hora e mostrar informações detalhadas
+          if (horaMatch) {
+            const horaFormatada = `${horaCorrigida.toString().padStart(2, '0')}:${minutoCorrigido.toString().padStart(2, '0')}:${segundoCorrigido.toString().padStart(2, '0')}`;
+            diagnostico += `✓ Hora: Encontrada (${horaMatch[0]})\n`;
+            diagnostico += `  - Corrigida para: ${horaFormatada}\n`;
+            diagnostico += `  - Hora real atual: ${horaRealFormatada}\n`;
+            
+            // Verificar se a hora corrigida é razoável (dentro de 24 horas)
+            const dataComprovante = new Date(`${ano}-${mes}-${dataMatch ? dataMatch[1] : dia} ${horaFormatada}`);
+            const dataAtual = new Date();
+            const diferencaHoras = Math.abs(dataAtual - dataComprovante) / (1000 * 60 * 60);
+            
+            if (diferencaHoras <= 24) {
+              diagnostico += `  - ✓ Hora válida (dentro de 24 horas)\n`;
+            } else {
+              diagnostico += `  - ⚠️ Hora fora do intervalo esperado (${diferencaHoras.toFixed(1)} horas de diferença)\n`;
+            }
+          } else {
+            diagnostico += `ℹ️ Hora: Não encontrada (opcional) - Hora atual: ${horaRealFormatada}\n`;
+          }
+          
+          // Verificar valores (múltiplas variações)
+          let valorEncontrado = false;
+          for (let valor of valoresAutorizados) {
+            if (conteudoStr.includes(valor)) {
+              diagnostico += `✓ Valor: Encontrado (${valor})\n`;
+              valorEncontrado = true;
+              break;
+            }
+          }
+          
+          if (!valorEncontrado) {
+            diagnostico += `❌ Valor: NÃO ENCONTRADO\n  Esperado: ${valoresAutorizados.join(' ou ')}\n`;
+          }
+          
+          // Verificar chave PIX (incluindo variações com caracteres especiais)
+          const variacoesChave = [
+            chaveAutorizada,
+            "santossilvac992(Ogmail.com",
+            "santossilvac992@gmail.com",
+            "santossilvac992"
+          ];
+          
+          let chaveEncontrada = false;
+          for (let variacao of variacoesChave) {
+            if (conteudoStr.includes(variacao)) {
+              diagnostico += `✓ Chave PIX: Encontrada (${variacao})\n`;
+              chaveEncontrada = true;
+              break;
+            }
+          }
+          
+          if (!chaveEncontrada) {
+            diagnostico += `❌ Chave PIX: NÃO ENCONTRADA\n  Esperado: ${chaveAutorizada}\n`;
+          }
+          
+          // Verificar código do banco
+          let codigoBancoEncontrado = false;
+          for (let codigo of codigosBancoValidos) {
+            if (conteudoStr.includes(codigo)) {
+              diagnostico += `✓ Código Banco: Encontrado (${codigo})\n`;
+              codigoBancoEncontrado = true;
+              break;
+            }
+          }
+          
+          if (!codigoBancoEncontrado) {
+            diagnostico += "ℹ️ Código Banco: Não encontrado (opcional)\n";
+          }
+          
+          // Verificar informações de riscas/rifas em texto
+          const rifaKeywords = ['riscas', 'risca', 'rifas', 'rifa', 'sorteio', 'números', 'numeros', 'bilhete', 'bilhetes'];
+          let rifaInfoEncontrada = false;
+          
+          for (let keyword of rifaKeywords) {
+            if (conteudoStr.toLowerCase().includes(keyword)) {
+              rifaInfoEncontrada = true;
+              break;
+            }
+          }
+          
+          if (rifaInfoEncontrada) {
+            diagnostico += "🎫 Informações de Rifa: Encontradas no texto\n";
+            
+            // Tentar extrair números de riscas
+            const numerosMatch = conteudoStr.match(/\d{4,}/g);
+            if (numerosMatch && numerosMatch.length > 0) {
+              diagnostico += `  - Possíveis números: ${numerosMatch.slice(0, 5).join(', ')}\n`;
+            }
+            
+            // Tentar extrair quantidade de riscas
+            const quantidadeMatch = conteudoStr.match(/(\d+)\s*(riscas|risca|rifas|rifa|bilhete|bilhetes)/i);
+            if (quantidadeMatch) {
+              diagnostico += `  - Quantidade mencionada: ${quantidadeMatch[1]}\n`;
+            }
+          } else {
+            diagnostico += "ℹ️ Informações de Rifa: Não encontradas (opcional)\n";
+          }
+        }
+        
+        // Extrair código de transação PIX para evitar duplicatas (feito antes do diagnóstico)
+        let codigoTransacao = null;
+        if (typeof conteudo === 'object' && conteudo !== null) {
+          codigoTransacao = conteudo.codigo_transacao || conteudo.transactionId || conteudo.id || null;
+        } else {
+          const conteudoStr = conteudo.toString();
+          // Procurar por diferentes padrões de código de transação PIX
+          // Padrão 1: TxID/ID/Código seguido pelo código
+          const transacaoMatch1 = conteudoStr.match(/(TxID|ID|Código|Cod)[:\s]*([A-Za-z0-9]{20,})/i);
+          // Padrão 2: Códigos que começam com E (como E0B561701202601191436F3EYXRX8QST)
+          const transacaoMatch2 = conteudoStr.match(/(E\d{13}[A-Z0-9]{14,})/);
+          // Padrão 3: Qualquer sequência alfanumérica longa (mínimo 25 caracteres)
+          const transacaoMatch3 = conteudoStr.match(/([A-Z0-9]{25,})/);
+          
+          if (transacaoMatch1) {
+            codigoTransacao = transacaoMatch1[2];
+          } else if (transacaoMatch2) {
+            codigoTransacao = transacaoMatch2[1];
+          } else if (transacaoMatch3) {
+            codigoTransacao = transacaoMatch3[1];
+          }
+        }
+        
+        // Adicionar diagnóstico ao resultado
+        resultado.innerHTML += diagnostico;
+        
+        // Mostrar código de transação encontrado (se houver)
+        if (codigoTransacao) {
+          resultado.innerHTML += `\n🔍 **Código da Transação PIX:** ${codigoTransacao}\n`;
+        }
+        
+        // Verificação final
+        const todasCondicoes = diagnostico.includes("✓ Data") && 
+                              diagnostico.includes("✓ Valor") &&
+                              diagnostico.includes("✓ Chave PIX");
+        
+        // Verificar se esta transação já foi processada
+        let transacaoDuplicada = false;
+        if (codigoTransacao) {
+          const pagamentosConfirmados = localStorage.getItem('tvmundi-confirmed-payments');
+          if (pagamentosConfirmados) {
+            const pagamentos = JSON.parse(pagamentosConfirmados);
+            for (let id in pagamentos) {
+              if (pagamentos[id].conteudo && 
+                  (pagamentos[id].conteudo.codigo_transacao === codigoTransacao || 
+                   pagamentos[id].conteudo.transactionId === codigoTransacao ||
+                   JSON.stringify(pagamentos[id].conteudo).includes(codigoTransacao))) {
+                transacaoDuplicada = true;
+                break;
+              }
+            }
+          }
+        }
+        
+        if (todasCondicoes && !transacaoDuplicada) {
+          resultado.innerHTML += "\n🎉 RESULTADO FINAL: Comprovante ACEITO! Você pode prosseguir com a validação normal.\n";
+          resultado.className = 'sucesso';
+          
+          // Mostrar instruções para pagamento manual
+          resultado.innerHTML += `
+📋 **INSTRUÇÕES PARA PAGAMENTO**
+
+💰 **Valores Aceitos:**
+• Manutenção do site: R$ 10,00/mês
+• Domínio próprio: R$ 50,00 (único)
+
+📧 **Chave PIX:** santossilvac992@gemail.com
+👤 **Beneficiário:** Celio Santos Silva
+
+🔔 **COMO PAGAR:**
+1️⃣ Abra o app do seu banco
+2️⃣ Escolha transferência PIX
+3️⃣ Cole a chave: santossilvac992@gemail.com
+4️⃣ Digite o valor correto (R$ 10,00 ou R$ 50,00)
+5️⃣ Confirme a transferência
+6️⃣ Salve o comprovante
+
+📸 **APÓS VALIDAÇÃO:**
+• Volte aqui e cole o texto do comprovante
+• Ou tire uma foto clara do comprovante
+• Envie para nosso WhatsApp: (38) 98828-3331
+• Aguarde a liberação automática do acesso
+
+⏰ **PRAZO DE ATIVAÇÃO:**
+• Manutenção: Até 24 horas após confirmação
+• Domínio: Até 24 horas após confirmação
+          `;
+          
+          // Salvar confirmação de pagamento no localStorage
+          salvarConfirmacaoPagamento(conteudo);
+        } else if (transacaoDuplicada) {
+          resultado.innerHTML += "\n❌ RESULTADO FINAL: Comprovante REJEITADO - Transação DUPLICADA!\n";
+          resultado.innerHTML += `⚠️ Esta transação (${codigoTransacao}) já foi processada anteriormente.\n`;
+          resultado.innerHTML += "💡 Cada comprovante só pode ser usado uma vez. Por favor, utilize um comprovante diferente.\n";
+          resultado.className = 'erro';
+        } else {
+          resultado.innerHTML += "\n❌ RESULTADO FINAL: Comprovante REJEITADO. Verifique os itens acima e tente novamente.\n";
+          resultado.className = 'erro';
+        }
+      }
+      
+      function salvarConfirmacaoPagamento(conteudo) {
+        try {
+          // Obter pagamentos confirmados existentes ou criar novo objeto
+          let confirmedPayments = {};
+          const stored = localStorage.getItem('tvmundi-confirmed-payments');
+          if (stored) {
+            confirmedPayments = JSON.parse(stored);
+          }
+          
+          // Determinar o valor do pagamento
+          let valor = "";
+          if (typeof conteudo === 'object' && conteudo !== null) {
+            valor = conteudo.valor || "";
+          } else {
+            const conteudoStr = conteudo.toString();
+            const valoresAutorizados = ["1,00", "1.00", "5,00", "5.00", "10,00", "10.00", "20,00", "20.00", "30,00", "30.00"];
+            for (let v of valoresAutorizados) {
+              if (conteudoStr.includes(v)) {
+                valor = v;
+                break;
+              }
+            }
+          }
+          
+          // Determina a duração do plano com base no valor
+          let planDuration = 365; // Padrão: 1 ano (plano limitado R$30)
+          let valorNumerico = valor.replace(',', '.');
+          
+          if (valorNumerico === '1.00' || valorNumerico === '1,00' || valorNumerico === '1') {
+            planDuration = 7; // 1 semana para R$ 1,00 (plano diário)
+          } else if (valorNumerico === '5.00' || valorNumerico === '5,00' || valorNumerico === '5') {
+            planDuration = 30; // 1 mês para R$ 5,00 (plano semanal)
+          } else if (valorNumerico === '10.00' || valorNumerico === '10,00' || valorNumerico === '10') {
+            planDuration = 90; // 3 meses para R$ 10,00 (plano quinzenal)
+          } else if (valorNumerico === '20.00' || valorNumerico === '20,00' || valorNumerico === '20') {
+            planDuration = 180; // 6 meses para R$ 20,00 (plano mensal)
+          } else if (valorNumerico === '30.00' || valorNumerico === '30,00' || valorNumerico === '30') {
+            planDuration = 365; // 1 ano para R$ 30,00 (plano limitado)
+          } else if (valorNumerico === '50.00' || valorNumerico === '50,00' || valorNumerico === '50') {
+            planDuration = 730; // 2 anos para R$ 50,00 (plano família)
+          }
+          
+          // Gerar ID de transação único
+          const transactionId = 'TVM' + Date.now() + Math.random().toString(36).substr(2, 5);
+          
+          // Criar objeto de dados do pagamento
+          const paymentData = {
+            transactionId: transactionId,
+            valor: valor,
+            data: new Date().toISOString(),
+            conteudo: conteudo,
+            planDuration: planDuration,
+            status: 'confirmed'
+          };
+          
+          // Extrair data e hora do comprovante para registro
+          function extrairDataHoraCompra(conteudo) {
+            try {
+              if (typeof conteudo === 'object' && conteudo !== null) {
+                // Para JSON, tentar usar a data do comprovante
+                if (conteudo.data) {
+                  const dataObj = new Date(conteudo.data);
+                  return dataObj.toLocaleString('pt-BR', { 
+                    day: '2-digit', 
+                    month: '2-digit', 
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                  });
+                }
+              } else {
+                // Para texto, tentar encontrar data no conteúdo
+                const conteudoStr = JSON.stringify(conteudo);
+                const dataMatch = conteudoStr.match(/(\d{2})\/(\d{2})\/(\d{4})/);
+                if (dataMatch) {
+                  const [, dia, mes, ano] = dataMatch;
+                  const dataObj = new Date(`${ano}-${mes}-${dia}`);
+                  return dataObj.toLocaleString('pt-BR', { 
+                    day: '2-digit', 
+                    month: '2-digit', 
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                  });
+                }
+              }
+            } catch (error) {
+              console.error('Erro ao extrair data/hora:', error);
+              return new Date().toLocaleString('pt-BR', { 
+                day: '2-digit', 
+                month: '2-digit', 
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+              });
+            }
+            // Fallback para data atual
+            return new Date().toLocaleString('pt-BR', { 
+              day: '2-digit', 
+              month: '2-digit', 
+              year: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+          }
+          
+          // Adicionar ao objeto de pagamentos confirmados
+          confirmedPayments[transactionId] = paymentData;
+          
+          // Salvar no localStorage
+          localStorage.setItem('tvmundi-confirmed-payments', JSON.stringify(confirmedPayments));
+          
+          console.log('[DiagnosticarComprovante] Pagamento salvo com sucesso:', paymentData);
+          
+          // Gerar userId único
+          const userId = 'user_' + Date.now() + '_' + Math.random().toString(36).substring(2);
+          
+          // Salvar dados do usuário no localStorage
+          const currentUserData = {
+            userId: userId,
+            paymentId: transactionId,
+            accessGranted: true,
+            accessGrantedAt: Date.now(),
+            purchaseData: {
+              rifaType: conteudo.sorteio_id || 'diaria',
+              nome: conteudo.nome || 'Usuário',
+              dataCompra: extrairDataHoraCompra(conteudo),
+              horaCompra: new Date(extrairDataHoraCompra(conteudo)).toLocaleTimeString('pt-BR'),
+              valorPago: valor,
+              status: 'confirmado'
+            }
+          };
+          localStorage.setItem('tvmundi-current-user', JSON.stringify(currentUserData));
+          
+          // Atualizar o objeto de pagamento com o userId
+          paymentData.userId = userId;
+          confirmedPayments[transactionId] = paymentData;
+          localStorage.setItem('tvmundi-confirmed-payments', JSON.stringify(confirmedPayments));
+          
+          // Exibir botão de continuação
+          const btnAcesso = document.getElementById('btnAcesso');
+          if (btnAcesso) {
+            // Determinar tipo de rifa com base no valor
+            let tipoRifa = "Diária";
+            if (valorNumerico === '5.00' || valorNumerico === '5,00' || valorNumerico === '5') {
+              tipoRifa = "Semanal";
+            } else if (valorNumerico === '10.00' || valorNumerico === '10,00' || valorNumerico === '10') {
+              tipoRifa = "Quinzenal";
+            } else if (valorNumerico === '20.00' || valorNumerico === '20,00' || valorNumerico === '20') {
+              tipoRifa = "Mensal";
+            } else if (valorNumerico === '30.00' || valorNumerico === '30,00' || valorNumerico === '30') {
+              tipoRifa = "Anual";
+            }
+            
+            // Adicionar mensagem de aprovação ao resultado
+            resultado.innerHTML += `\n\n🎉 **APROVADO!** Seu comprovante foi validado com sucesso!\n`;
+            resultado.innerHTML += `📋 **Rifa Comprada:** ${tipoRifa} (R$ ${valor})\n`;
+            resultado.innerHTML += `🆔 **Código da Transação:** ${transactionId}\n`;
+            resultado.innerHTML += `⏰ **Data/Hora:** ${new Date().toLocaleString('pt-BR')}\n\n`;
+            resultado.innerHTML += `👇 **Clique no botão abaixo para acessar:**\n`;
+            
+            btnAcesso.style.display = 'inline-block';
+            btnAcesso.textContent = `✅ ACESSAR RIFA ${tipoRifa.toUpperCase()} - APROVADO`;
+            btnAcesso.setAttribute('data-transaction-id', transactionId);
+            btnAcesso.setAttribute('data-user-id', userId);
+            
+            // Adicionar evento de clique ao botão de continuação
+            btnAcesso.onclick = () => {
+              // Redirecionar para a página de nomes comprados em vez da página inexistente
+              window.location.href = `nomes-comprados.html?transacao_id=${transactionId}&user=${userId}`;
+            };
+          }
+          
+        } catch (error) {
+          console.error('[DiagnosticarComprovante] Erro ao salvar pagamento:', error);
+          resultado.innerHTML += "\n❌ Erro ao salvar confirmação de pagamento. Tente novamente.\n";
+          resultado.className = 'erro';
+        }
+      }
+      
+      function mostrarResultado(mensagem, tipo) {
+        resultado.innerHTML = mensagem;
+        resultado.className = tipo;
+      }
+    });
+  </script>
+</body>
+</html>

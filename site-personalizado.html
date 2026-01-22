@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Salão - Site Oficial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background: radial-gradient(circle, #0a1a2f, #000); color: #fff; }
+        header { background: linear-gradient(135deg, #0a1a2f, #000); padding: 60px 20px; text-align: center; }
+        header h1 { font-size: 3.5rem; color: #4de3ff; letter-spacing: 2px; margin-bottom: 15px; }
+        header p { color: #8aa9c7; font-size: 1.2rem; }
+        .logo-container { margin: 20px auto; max-width: 300px; }
+        .logo-container img { max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 30px rgba(77,227,255,0.4); }
+        section { padding: 50px 20px; max-width: 1200px; margin: 0 auto; }
+        .card { background: rgba(5, 11, 20, 0.8); border-radius: 20px; padding: 30px; box-shadow: 0 0 30px rgba(77,227,255,0.2); margin-bottom: 30px; border: 1px solid rgba(77,227,255,0.1); }
+        .btn { background: linear-gradient(90deg, #4de3ff, #6f7cff); border: none; color: #000; padding: 12px 20px; border-radius: 30px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(77,227,255,0.3); }
+        input, select { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 2px solid #4de3ff; background: #0a1a2f; color: #fff; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin: 30px 0; }
+        .service-card { background: rgba(10, 26, 47, 0.6); border-radius: 15px; padding: 20px; text-align: center; border: 1px solid rgba(77,227,255,0.2); transition: all 0.3s ease; }
+        .service-card:hover { transform: translateY(-5px); border-color: #4de3ff; }
+        .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; margin: 30px 0; }
+        .gallery-item { border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.3); height: 200px; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+        .gallery-item:hover img { transform: scale(1.05); }
+        .social-links { display: flex; justify-content: center; gap: 20px; margin: 30px 0; flex-wrap: wrap; }
+        .social-link { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 15px rgba(0,0,0,0.3); transition: all 0.3s ease; }
+        .social-link.whatsapp { background: #25D366; }
+        .social-link.facebook { background: #1877F2; }
+        .social-link.instagram { background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D); }
+        .social-link:hover { transform: scale(1.1) rotate(10deg); }
+        footer { text-align: center; padding: 30px; color: #6b8bbd; background: rgba(0,0,0,0.5); }
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            .services-grid, .gallery { grid-template-columns: 1fr; }
+        }
+        
+        /* Estilos para ícones flutuantes */
+        .social-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            animation: rotate360 4s linear infinite;
+        }
+        
+        .social-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+        
+        .social-icon.whatsapp { background: #25D366; animation-delay: 0s; }
+        .social-icon.facebook { background: #1877F2; animation-delay: 1s; }
+        .social-icon.instagram { 
+            background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+            animation-delay: 2s; 
+        }
+        .social-icon.outra { background: #1DA1F2; animation-delay: 3s; }
+        
+        .social-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: white;
+        }
+        
+        .social-icon.whatsapp svg {
+            width: 26px;
+            height: 26px;
+            margin-top: 2px;
+        }
+        
+        @keyframes rotate360 {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="" alt="Logo do Salão" id="logoSite">
+        </div>
+        <h1 id="tituloSite">Meu Salão Profissional</h1>
+        <p id="descricaoSite">Excelência em cuidados capilares</p>
+        <p style="margin-top: 15px; color: #4de3ff;" id="horarioSite">Segunda a Sábado</p>
+    </header>
+    
+    <section>
+        <div class="card">
+            <h2 style="color: #4de3ff; text-align: center; margin-bottom: 25px;">✂️ Nossos Serviços</h2>
+            <div class="services-grid" id="servicosGrid">
+                <div class="service-card">
+                    <h3>Corte Masculino</h3>
+                    <p style="margin: 15px 0; color: #8aa9c7;">Estilo e precisão para o homem moderno</p>
+                    <button class="btn">Agendar</button>
+                </div>
+                <div class="service-card">
+                    <h3>Corte Feminino</h3>
+                    <p style="margin: 15px 0; color: #8aa9c7;">Transformação completa para mulheres</p>
+                    <button class="btn">Agendar</button>
+                </div>
+                <div class="service-card">
+                    <h3>Barba & Bigode</h3>
+                    <p style="margin: 15px 0; color: #8aa9c7;">Acabamento perfeito para o estilo masculino</p>
+                    <button class="btn">Agendar</button>
+                </div>
+                <div class="service-card">
+                    <h3>Coloração</h3>
+                    <p style="margin: 15px 0; color: #8aa9c7;">Renove seu visual com cores vibrantes</p>
+                    <button class="btn">Agendar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="card">
+            <h3>Agendar Corte</h3>
+            <input type="text" placeholder="Nome do cliente">
+            <input type="tel" id="whatsappClientePublico" placeholder="WhatsApp do cliente (opcional)">
+            <input type="date">
+            <input type="time">
+            <select onchange="toggleOutrosPublico(this)">
+                <option>Corte</option>
+                <option>Barba</option>
+                <option>Coloração</option>
+                <option>Outros</option>
+            </select>
+            
+            <div id="outrosContainerPublico" style="display:none;margin-top:15px;padding:15px;background:#0a1a2f;border-radius:8px;margin-bottom:15px">
+                <label style="display:block;margin-bottom:10px;color:#8aa9c7;font-weight:bold">Serviços Personalizados:</label>
+                <select id="servicosPersonalizadosPublico" style="width:100%;margin-bottom:10px;background:#111;color:#fff;border:1px solid #4de3ff">
+                    <option value="">Selecione um serviço...</option>
+                </select>
+            </div>
+            <button class="btn" onclick="confirmarAgendamentoPublico()" style="width:100%;margin:15px 0;">Confirmar</button>
+        </div>
+
+        <div class="card">
+            <h3>Agenda do Dia</h3>
+            <div id="agendaPublica">
+                <p><strong>04:47</strong> - santos <em>(Masculino)</em> <a href="#" style="color:#25D366;margin-left:10px;text-decoration:none;font-weight:bold">📱 WhatsApp</a></p>
+                <p><strong>07:59</strong> - celio santos <em>(Masculino)</em> <a href="#" style="color:#25D366;margin-left:10px;text-decoration:none;font-weight:bold">📱 WhatsApp</a></p>
+                <p><strong>06:47</strong> - celio santos <em>(Masculino)</em></p>
+                <p><strong>03:55</strong> - ggegsg <em>(Masculino)</em></p>
+                <p><strong>05:05</strong> - efrwrrw <em>(Masculino)</em></p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="galeriaCard" style="display: none;">
+        <div class="card">
+            <h2 style="color: #4de3ff; text-align: center; margin-bottom: 25px;">📸 Nossos Trabalhos</h2>
+            <div class="gallery" id="galeriaFotos">
+                <!-- Fotos serão carregadas dinamicamente -->
+            </div>
+        </div>
+    </section>
+
+    
+    <button class="btn" onclick="voltarAdmin()" style="position:fixed;top:20px;left:20px;z-index:1000;background:linear-gradient(90deg,#ff4444,#cc0000);color:#000;width:auto;margin:0;font-size:14px;">← Voltar para Admin</button>
+    
+    <!-- Ícones Flutuantes Giratórios -->
+    <div class="social-float" id="socialFloat">
+        <a href="#" class="social-icon whatsapp" id="whatsappLink" target="_blank" style="display:none">
+            <svg viewBox="0 0 24 24" width="28" height="28">
+                <path fill="white" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.068-.67.091-.198.198-.497.616-.765 1.084-.268.468-.539.836-.539.836-.358.223-.665.223-.665.223-.149 0-.299-.075-.448-.223-.149-.149-.299-.373-.448-.596-.149-.223-.299-.521-.448-.895-.149-.374-.299-.843-.448-1.417-.149-.573-.299-1.291-.448-2.163 0-1.713.665-3.28 1.713-4.472 1.048-1.192 2.759-1.713 4.472-1.713 1.713 0 3.424.521 4.472 1.713 1.048 1.192 1.713 2.759 1.713 4.472 0 .872-.149 1.589-.448 2.163-.149.574-.299 1.291-.448 2.163-.149.374-.299.596-.448.895-.149.223-.299.447-.448.596-.149.149-.299.223-.448.223-.149 0-.299-.075-.448-.223-.149-.149-.299-.373-.448-.596-.149-.223-.299-.521-.448-.895-.149-.374-.299-.843-.448-1.417-.149-.573-.299-1.291-.448-2.163z"/>
+                <path fill="white" d="M12 2C6.477 2 2 6.477 2 12c0 1.866.515 3.62 1.42 5.14L2 22l4.86-1.42c1.52.905 3.274 1.42 5.14 1.42 5.523 0 10-4.477 10-10S17.523 2 12 2zm5.41 13.41c-.198.198-.497.332-.836.332-.339 0-.638-.134-.836-.332l-1.18-1.18c-.198-.198-.332-.497-.332-.836 0-.339.134-.638.332-.836.198-.198.497-.332.836-.332.339 0 .638.134.836.332l1.18 1.18c.198.198.332.497.332.836 0 .339-.134.638-.332.836z"/>
+            </svg>
+        </a>
+        <a href="#" class="social-icon facebook" id="facebookLink" target="_blank" style="display:none">
+            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v3.47h-1.53c-1.241 0-1.49.628-1.49 1.518v2.973h2.859l-.411 3.47h-2.448v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="#" class="social-icon instagram" id="instagramLink" target="_blank" style="display:none">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.689-.072 4.849-.072zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1112.324 0 6.162 6.162 0 01-12.324 0zM12 16a4 4 0 110-8 4 4 0 010 8zm4.965-10.405a1.44 1.44 0 112.881.001 1.44 1.44 0 01-2.881-.001z"/></svg>
+        </a>
+        <a href="#" class="social-icon outra" id="outraRedeLink" target="_blank" style="display:none">
+            <svg viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 00-2.163-2.723c.951.555 2.005.959 3.127 1.184a9.96 9.96 0 00-6.63-2.723 4.958 4.958 0 00-2.163 2.723A10 10 0 011.005 4.57a9.936 9.936 0 01-.624 2.238c0 2.617 1.03 5.119 2.863 6.981a9.945 9.945 0 005.839-1.984c1.833-1.862 2.863-4.364 2.863-6.981 0-.765-.084-1.511-.244-2.238a9.936 9.936 0 01.624-2.238z"/></svg>
+        </a>
+    </div>
+    
+    <footer>
+        <p>© 2026 <span id="rodapeTitulo">Salão Digital</span> - Todos os direitos reservados</p>
+        <p style="margin-top: 10px; font-size: 0.9rem;">Desenvolvido com ❤️ pela Plataforma Salão Digital</p>
+    </footer>
+
+    <script>
+        // Função para mostrar/esconder campo Outros no site público
+        function toggleOutrosPublico(selectElement) {
+            const outrosContainer = document.getElementById('outrosContainerPublico');
+            if (selectElement.value === 'Outros') {
+                outrosContainer.style.display = 'block';
+            } else {
+                outrosContainer.style.display = 'none';
+            }
+        }
+        // Função para carregar serviços personalizados no site público
+        function carregarServicosPersonalizadosPublico() {
+            const servicos = JSON.parse(localStorage.getItem('servicosPersonalizados') || '[]');
+            const select = document.getElementById('servicosPersonalizadosPublico');
+            
+            // Limpar opções exceto a primeira
+            select.innerHTML = '<option value="">Selecione um serviço...</option>';
+            
+            // Adicionar serviços salvos
+            servicos.forEach(servico => {
+                const option = document.createElement('option');
+                option.value = servico.nome;
+                option.textContent = `${servico.nome} - ${servico.preco}`;
+                select.appendChild(option);
+            });
+        }
+
+        function confirmarAgendamentoPublico() {
+            const whatsappCliente = document.getElementById('whatsappClientePublico').value.trim();
+            const data = document.querySelector('input[type="date"]').value;
+            const hora = document.querySelector('input[type="time"]').value;
+            const servicoSelect = document.querySelector('select');
+            const servico = servicoSelect ? servicoSelect.value : '';
+
+            if (!nomeCliente || !data || !hora || !servico) {
+                alert('⚠️ Preencha todos os campos obrigatórios!');
+                return;
+            }
+
+            // Verificar se é "Outros" e serviço personalizado foi selecionado
+            let servicoFinal = servico;
+            if (servico === 'Outros') {
+                const servicoPersonalizado = document.getElementById('servicosPersonalizadosPublico');
+                if (servicoPersonalizado && servicoPersonalizado.value) {
+                    servicoFinal = servicoPersonalizado.value;
+                } else {
+                    alert('⚠️ Selecione um serviço personalizado!');
+                    return;
+                }
+            }
+
+            // Criar objeto do agendamento
+            const agendamento = {
+                cliente: nomeCliente,
+                whatsapp: whatsappCliente,
+                data: data,
+                hora: hora,
+                servico: servicoFinal,
+                timestamp: new Date().toISOString()
+            };
+
+            // Salvar no localStorage
+            let agendamentos = JSON.parse(localStorage.getItem('agendamentos') || '[]');
+            agendamentos.push(agendamento);
+            localStorage.setItem('agendamentos', JSON.stringify(agendamentos));
+
+            // Atualizar agenda pública
+            atualizarAgendaPublica(agendamento);
+
+            // Limpar campos
+            document.querySelector('input[placeholder="Nome do cliente"]').value = '';
+            document.getElementById('whatsappClientePublico').value = '';
+            document.querySelector('input[type="date"]').value = '';
+            document.querySelector('input[type="time"]').value = '';
+            if (servicoSelect) servicoSelect.selectedIndex = 0;
+            
+            // Esconder container de "Outros" se estiver visível
+            const outrosContainer = document.getElementById('outrosContainerPublico');
+            if (outrosContainer) outrosContainer.style.display = 'none';
+
+            alert('✅ Agendamento confirmado!\n\nCliente: ' + nomeCliente + '\nData: ' + new Date(data).toLocaleDateString('pt-BR') + '\nHora: ' + hora + '\nServiço: ' + servicoFinal);
+        }
+
+        // Função para atualizar agenda pública
+        function atualizarAgendaPublica(novoAgendamento) {
+            const agendaContainer = document.getElementById('agendaPublica');
+            const novoItem = document.createElement('p');
+            
+            let conteudoItem = `<strong>${novoAgendamento.hora}</strong> - ${novoAgendamento.cliente} <em>(${novoAgendamento.servico})</em>`;
+            
+            if (novoAgendamento.whatsapp) {
+                const whatsappFormatado = novoAgendamento.whatsapp.replace(/\D/g, '');
+                conteudoItem += ` <a href="https://wa.me/55${whatsappFormatado}" target="_blank" style="color:#25D366;margin-left:10px;text-decoration:none;font-weight:bold">📱 WhatsApp</a>`;
+            }
+            
+            novoItem.innerHTML = conteudoItem;
+            agendaContainer.insertBefore(novoItem, agendaContainer.firstChild);
+        }
+
+        // Carregar dados do localStorage
+        window.addEventListener('load', function() {
+            // Carregar dados básicos
+            const dadosSite = JSON.parse(localStorage.getItem('dadosSite') || '{}');
+            document.getElementById('tituloSite').textContent = dadosSite.titulo || 'Meu Salão Profissional';
+            document.getElementById('descricaoSite').textContent = dadosSite.descricao || 'Excelência em cuidados capilares';
+            document.getElementById('horarioSite').textContent = dadosSite.horario || 'Segunda a Sábado';
+            document.getElementById('rodapeTitulo').textContent = dadosSite.titulo || 'Salão Digital';
+            
+            // Carregar logo
+            const logoSalao = localStorage.getItem('logoSalao');
+            if (logoSalao) {
+                document.getElementById('logoSite').src = logoSalao;
+            } else {
+                document.querySelector('.logo-container').style.display = 'none';
+            }
+            
+            // Carregar serviços personalizados
+            const categoriasPersonalizadas = JSON.parse(localStorage.getItem('categoriasPersonalizadas') || '[]');
+            const servicosGrid = document.getElementById('servicosGrid');
+            
+            // Adicionar categorias personalizadas aos serviços
+            categoriasPersonalizadas.forEach(categoria => {
+                servicosGrid.innerHTML += `
+                    <div class="service-card">
+                        <h3>${categoria.nome}</h3>
+                        <p style="margin: 15px 0; color: #8aa9c7;">Serviço especializado</p>
+                        <p style="color: #4de3ff; font-weight: bold;">${categoria.preco}</p>
+                        <button class="btn">Agendar</button>
+                    </div>
+                `;
+            });
+            
+            // Carregar galeria de fotos
+            const fotosServicos = JSON.parse(localStorage.getItem('fotosServicos') || '[]');
+            if (fotosServicos.length > 0) {
+                const galeriaCard = document.getElementById('galeriaCard');
+                const galeriaFotos = document.getElementById('galeriaFotos');
+                
+                fotosServicos.forEach(foto => {
+                    galeriaFotos.innerHTML += `
+                        <div class="gallery-item">
+                            <img src="${foto}" alt="Trabalho do salão">
+                        </div>
+                    `;
+                });
+                
+                galeriaCard.style.display = 'block';
+            }
+            
+            // Carregar links sociais
+            const redesSociais = JSON.parse(localStorage.getItem('redesSociais') || '{}');
+            const redesExistentes = Object.values(redesSociais).filter(val => val);
+            
+            if (redesExistentes.length > 0) {
+                // Atualizar apenas os ícones flutuantes
+                if (redesSociais.whatsapp) {
+                    document.getElementById('whatsappLink').href = `https://wa.me/${redesSociais.whatsapp}`;
+                    document.getElementById('whatsappLink').style.display = 'flex';
+                }
+                if (redesSociais.facebook) {
+                    document.getElementById('facebookLink').href = `https://facebook.com/${redesSociais.facebook}`;
+                    document.getElementById('facebookLink').style.display = 'flex';
+                }
+                if (redesSociais.instagram) {
+                    document.getElementById('instagramLink').href = `https://instagram.com/${redesSociais.instagram.replace('@', '')}`;
+                    document.getElementById('instagramLink').style.display = 'flex';
+                }
+                if (redesSociais.outraRede) {
+                    document.getElementById('outraRedeLink').href = `https://twitter.com/${redesSociais.outraRede}`;
+                    document.getElementById('outraRedeLink').style.display = 'flex';
+                }
+            }
+
+            // Carregar agendamentos salvos
+            const agendamentosSalvos = JSON.parse(localStorage.getItem('agendamentos') || '[]');
+            if (agendamentosSalvos.length > 0) {
+                const agendaPublica = document.getElementById('agendaPublica');
+                agendaPublica.innerHTML = '';
+                
+                agendamentosSalvos.forEach(agendamento => {
+                    const novoItem = document.createElement('p');
+                    let conteudoItem = `<strong>${agendamento.hora}</strong> - ${agendamento.cliente} <em>(${agendamento.servico})</em>`;
+                    
+                    if (agendamento.whatsapp) {
+                        const whatsappFormatado = agendamento.whatsapp.replace(/\D/g, '');
+                        conteudoItem += ` <a href="https://wa.me/55${whatsappFormatado}" target="_blank" style="color:#25D366;margin-left:10px;text-decoration:none;font-weight:bold">📱 WhatsApp</a>`;
+                    }
+                    
+                    novoItem.innerHTML = conteudoItem;
+                    agendaPublica.appendChild(novoItem);
+                });
+            }
+            
+            // Carregar serviços personalizados
+            carregarServicosPersonalizadosPublico();
+        });
+
+        // Função para voltar ao painel admin
+        function voltarAdmin() {
+            // Tentar abrir o index.html em uma nova janela
+            window.open('../index.html', '_blank');
+        }
+    </script>
+</body>
+</html>
