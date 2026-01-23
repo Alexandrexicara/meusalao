@@ -102,6 +102,28 @@ footer{text-align:center;padding:20px;color:#6b8bbd}
 </div>
 
 <div class="card">
+    <h2>🔐 Identificação do Administrador</h2>
+    
+    <!-- Sistema de identificação automática -->
+    <div style="background: linear-gradient(135deg, #4de3ff, #6f7cff); padding: 20px; border-radius: 12px; margin-bottom: 20px; text-align: center;">
+        <h3 style="color: #000; margin-top: 0;">👤 Reconhecimento Automático</h3>
+        <p style="color: #333; margin: 10px 0;">O sistema identifica automaticamente o administrador cadastrado:</p>
+        
+        <div id="infoAdmin" style="background: rgba(0,0,0,0.1); padding: 15px; border-radius: 8px; margin: 15px 0; text-align: left;">
+            <div id="dadosAdmin">
+                <p><strong>Nome:</strong> <span id="nomeAdmin">Não cadastrado</span></p>
+                <p><strong>Email:</strong> <span id="emailAdmin">Não cadastrado</span></p>
+                <p><strong>Telefone:</strong> <span id="telefoneAdmin">Não cadastrado</span></p>
+            </div>
+        </div>
+        
+        <button class="btn" onclick="identificarAdminAutomaticamente()" style="background: linear-gradient(90deg, #00ff88, #00cc6a); color: #000; padding: 12px 25px; font-weight: bold;">
+            🔍 IDENTIFICAR ADMINISTRADOR
+        </button>
+        
+        <div id="mensagemIdentificacao" style="margin-top: 15px; min-height: 20px;"></div>
+    </div>
+    
     <h2>🔧 Ferramentas de Administração</h2>
     
     <!-- Botão para forçar liberação de acesso -->
@@ -1370,6 +1392,128 @@ function habilitarFuncionalidadesPagas() {
     }
     
     console.log('✅ Todas funcionalidades pagas desbloqueadas com sucesso!');
+}
+
+// Função para identificar administrador automaticamente
+document.addEventListener('DOMContentLoaded', function() {
+    // Carregar dados do admin ao iniciar
+    carregarDadosAdmin();
+    
+    // Verificar se já existe identificação salva
+    const adminIdentificado = localStorage.getItem('adminIdentificado');
+    if (adminIdentificado) {
+        mostrarMensagemIdentificacao('✅ Administrador já identificado!', 'sucesso');
+        // Restaurar acesso automaticamente
+        restaurarAcessoAdmin();
+    }
+});
+
+function identificarAdminAutomaticamente() {
+    console.log('🔍 Iniciando identificação automática do administrador...');
+    
+    // Verificar dados básicos do salão
+    const dadosSite = JSON.parse(localStorage.getItem('dadosSite') || '{}');
+    
+    if (Object.keys(dadosSite).length > 0) {
+        // Já existe configuração, considerar como admin identificado
+        localStorage.setItem('adminIdentificado', 'true');
+        localStorage.setItem('dataUltimoAcesso', new Date().toISOString());
+        
+        mostrarMensagemIdentificacao('✅ Administrador identificado com sucesso! Acesso restaurado.', 'sucesso');
+        
+        // Restaurar acesso completo
+        restaurarAcessoAdmin();
+        
+        // Atualizar dados na tela
+        carregarDadosAdmin();
+        
+    } else {
+        // Primeiro acesso - solicitar dados básicos
+        solicitarDadosAdmin();
+    }
+}
+
+function carregarDadosAdmin() {
+    const dadosSite = JSON.parse(localStorage.getItem('dadosSite') || '{}');
+    
+    // Atualizar informações na tela
+    document.getElementById('nomeAdmin').textContent = dadosSite.titulo || 'Não cadastrado';
+    document.getElementById('emailAdmin').textContent = 'admin@salaodigital.local';
+    document.getElementById('telefoneAdmin').textContent = '(11) 99999-9999';
+}
+
+function solicitarDadosAdmin() {
+    const nome = prompt('_qual seu nome completo?');
+    const email = prompt('Qual seu email?');
+    const telefone = prompt('Qual seu telefone?');
+    
+    if (nome && email && telefone) {
+        // Salvar dados básicos
+        const dadosAdmin = {
+            nome: nome,
+            email: email,
+            telefone: telefone,
+            dataCadastro: new Date().toISOString()
+        };
+        
+        localStorage.setItem('dadosAdmin', JSON.stringify(dadosAdmin));
+        localStorage.setItem('adminIdentificado', 'true');
+        
+        // Criar configuração mínima do site
+        const dadosSite = {
+            titulo: nome + ' - Salão Profissional',
+            descricao: 'Salão de beleza profissional',
+            endereco: 'Endereço não informado',
+            horario: 'Segunda a Sábado'
+        };
+        
+        localStorage.setItem('dadosSite', JSON.stringify(dadosSite));
+        
+        mostrarMensagemIdentificacao('✅ Administrador cadastrado com sucesso! Acesso liberado.', 'sucesso');
+        
+        // Restaurar acesso
+        restaurarAcessoAdmin();
+        carregarDadosAdmin();
+        
+    } else {
+        mostrarMensagemIdentificacao('❌ Cadastro incompleto. Tente novamente.', 'erro');
+    }
+}
+
+function restaurarAcessoAdmin() {
+    console.log('🔓 Restaurando acesso do administrador...');
+    
+    // Forçar todas permissões
+    localStorage.setItem('acessoSiteLiberado', 'true');
+    localStorage.setItem('sitePersonalizadoAprovado', 'true');
+    localStorage.setItem('acessoPermanenteLiberado', 'true');
+    
+    // Habilitar todas funcionalidades
+    habilitarFuncionalidadesPagas();
+    
+    console.log('✅ Acesso do administrador restaurado!');
+}
+
+function mostrarMensagemIdentificacao(mensagem, tipo) {
+    const mensagemDiv = document.getElementById('mensagemIdentificacao');
+    if (mensagemDiv) {
+        const cores = {
+            sucesso: 'linear-gradient(135deg,#00ff88,#00cc6a)',
+            erro: 'linear-gradient(135deg,#ff4444,#cc0000)',
+            info: 'linear-gradient(135deg,#4de3ff,#6f7cff)'
+        };
+        
+        mensagemDiv.innerHTML = `
+            <div style="background:${cores[tipo] || cores.info};color:#000;padding:15px;border-radius:8px;font-weight:600;text-align:center">
+                ${mensagem}
+            </div>
+        `;
+        
+        // Remover mensagem após 5 segundos
+        setTimeout(() => {
+            if (mensagemDiv) mensagemDiv.innerHTML = '';
+        }, 5000);
+    }
 }
 
 // Função para forçar liberação total de acesso
