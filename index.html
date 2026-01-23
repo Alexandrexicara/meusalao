@@ -102,27 +102,71 @@ footer{text-align:center;padding:20px;color:#6b8bbd}
 </div>
 
 <div class="card">
-    <h2>🔐 Identificação do Administrador</h2>
+    <h2>🔐 Login do Administrador</h2>
     
-    <!-- Sistema de identificação automática -->
-    <div style="background: linear-gradient(135deg, #4de3ff, #6f7cff); padding: 20px; border-radius: 12px; margin-bottom: 20px; text-align: center;">
-        <h3 style="color: #000; margin-top: 0;">👤 Reconhecimento Automático</h3>
-        <p style="color: #333; margin: 10px 0;">O sistema identifica automaticamente o administrador cadastrado:</p>
+    <!-- Formulário de Login -->
+    <div id="loginSection" style="background: linear-gradient(135deg, #0a1a2f, #000); padding: 30px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #4de3ff;">
+        <h3 style="color: #4de3ff; text-align: center; margin-bottom: 25px;">🔒 Área Administrativa</h3>
         
-        <div id="infoAdmin" style="background: rgba(0,0,0,0.1); padding: 15px; border-radius: 8px; margin: 15px 0; text-align: left;">
-            <div id="dadosAdmin">
-                <p><strong>Nome:</strong> <span id="nomeAdmin">Não cadastrado</span></p>
-                <p><strong>Email:</strong> <span id="emailAdmin">Não cadastrado</span></p>
-                <p><strong>Telefone:</strong> <span id="telefoneAdmin">Não cadastrado</span></p>
+        <div id="loginForm">
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; color: #8aa9c7; margin-bottom: 8px; font-weight: 600;">📧 Email:</label>
+                <input type="email" id="loginEmail" placeholder="seu@email.com" style="width: 100%; padding: 12px; border-radius: 8px; border: 2px solid #4de3ff; background: #111; color: #fff; font-size: 16px;">
+            </div>
+            
+            <div style="margin-bottom: 25px;">
+                <label style="display: block; color: #8aa9c7; margin-bottom: 8px; font-weight: 600;">🔑 Senha:</label>
+                <input type="password" id="loginSenha" placeholder="Digite sua senha" style="width: 100%; padding: 12px; border-radius: 8px; border: 2px solid #4de3ff; background: #111; color: #fff; font-size: 16px;">
+            </div>
+            
+            <button class="btn" onclick="realizarLogin()" style="width: 100%; background: linear-gradient(90deg, #00ff88, #00cc6a); color: #000; padding: 14px; font-weight: bold; font-size: 16px;">
+                🔐 ENTRAR NO PAINEL
+            </button>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn" onclick="mostrarCadastroLogin()" style="background: transparent; border: 1px solid #4de3ff; color: #4de3ff; padding: 8px 15px; font-size: 14px;">
+                    ➕ Primeiro Acesso? Cadastre-se
+                </button>
             </div>
         </div>
         
-        <button class="btn" onclick="identificarAdminAutomaticamente()" style="background: linear-gradient(90deg, #00ff88, #00cc6a); color: #000; padding: 12px 25px; font-weight: bold;">
-            🔍 IDENTIFICAR ADMINISTRADOR
-        </button>
+        <div id="cadastroForm" style="display: none;">
+            <h4 style="color: #4de3ff; margin-bottom: 20px;">📝 Cadastro de Administrador</h4>
+            
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; color: #8aa9c7; margin-bottom: 8px;">👤 Nome Completo:</label>
+                <input type="text" id="cadastroNome" placeholder="Seu nome completo" style="width: 100%; padding: 12px; border-radius: 8px; border: 2px solid #4de3ff; background: #111; color: #fff;">
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; color: #8aa9c7; margin-bottom: 8px;">📧 Email:</label>
+                <input type="email" id="cadastroEmail" placeholder="seu@email.com" style="width: 100%; padding: 12px; border-radius: 8px; border: 2px solid #4de3ff; background: #111; color: #fff;">
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; color: #8aa9c7; margin-bottom: 8px;">🔑 Senha:</label>
+                <input type="password" id="cadastroSenha" placeholder="Crie uma senha" style="width: 100%; padding: 12px; border-radius: 8px; border: 2px solid #4de3ff; background: #111; color: #fff;">
+            </div>
+            
+            <div style="display: flex; gap: 10px;">
+                <button class="btn" onclick="realizarCadastro()" style="flex: 1; background: linear-gradient(90deg, #00ff88, #00cc6a); color: #000; padding: 12px;">
+                    ✅ CADASTRAR
+                </button>
+                <button class="btn" onclick="voltarLogin()" style="flex: 1; background: #666; color: #fff; padding: 12px;">
+                    ← VOLTAR
+                </button>
+            </div>
+        </div>
         
-        <div id="mensagemIdentificacao" style="margin-top: 15px; min-height: 20px;"></div>
+        <div id="mensagemLogin" style="margin-top: 20px; min-height: 20px;"></div>
     </div>
+    
+    <!-- Painel Admin (inicialmente oculto) -->
+    <div id="painelAdmin" style="display: none;">
+        <div style="background: linear-gradient(135deg, #00ff88, #00cc6a); padding: 15px; border-radius: 10px; margin-bottom: 20px; text-align: center;">
+            <h3 style="color: #000; margin: 0;">✅ Bem-vindo, Administrador!</h3>
+            <p style="color: #333; margin: 5px 0 0 0;">Acesso liberado a todas funcionalidades</p>
+        </div>
     
     <h2>🔧 Ferramentas de Administração</h2>
     
@@ -1394,6 +1438,165 @@ function habilitarFuncionalidadesPagas() {
     console.log('✅ Todas funcionalidades pagas desbloqueadas com sucesso!');
 }
 
+// Funções de Login e Autenticação
+
+// Verificar login ao carregar a página
+document.addEventListener('DOMContentLoaded', function() {
+    verificarLoginExistente();
+});
+
+function verificarLoginExistente() {
+    const usuarioLogado = localStorage.getItem('usuarioLogado');
+    const dadosUsuario = JSON.parse(localStorage.getItem('dadosUsuario') || '{}');
+    
+    if (usuarioLogado && dadosUsuario.email) {
+        // Usuário já está logado
+        mostrarPainelAdmin();
+        mostrarMensagemLogin('✅ Bem-vindo de volta, ' + (dadosUsuario.nome || 'Administrador') + '!', 'sucesso');
+    } else {
+        // Mostrar formulário de login
+        mostrarFormularioLogin();
+    }
+}
+
+function realizarLogin() {
+    const email = document.getElementById('loginEmail').value.trim();
+    const senha = document.getElementById('loginSenha').value;
+    
+    // Validar campos
+    if (!email || !senha) {
+        mostrarMensagemLogin('❌ Preencha todos os campos!', 'erro');
+        return;
+    }
+    
+    // Verificar credenciais (usuário admin padrão)
+    const usuariosCadastrados = JSON.parse(localStorage.getItem('usuariosCadastrados') || '[]');
+    const usuarioEncontrado = usuariosCadastrados.find(u => u.email === email && u.senha === senha);
+    
+    // Verificar credenciais padrão
+    const credenciaisPadrao = (email === 'admin@salaodigital.com' && senha === 'salao123');
+    
+    if (usuarioEncontrado || credenciaisPadrao) {
+        // Login bem-sucedido
+        const dadosUsuario = usuarioEncontrado || {
+            email: email,
+            nome: 'Administrador',
+            dataLogin: new Date().toISOString()
+        };
+        
+        // Salvar estado de login
+        localStorage.setItem('usuarioLogado', 'true');
+        localStorage.setItem('dadosUsuario', JSON.stringify(dadosUsuario));
+        localStorage.setItem('ultimoLogin', new Date().toISOString());
+        
+        mostrarMensagemLogin('✅ Login realizado com sucesso!', 'sucesso');
+        
+        // Mostrar painel admin após pequeno delay
+        setTimeout(() => {
+            mostrarPainelAdmin();
+        }, 1000);
+        
+    } else {
+        mostrarMensagemLogin('❌ Email ou senha incorretos!', 'erro');
+    }
+}
+
+function realizarCadastro() {
+    const nome = document.getElementById('cadastroNome').value.trim();
+    const email = document.getElementById('cadastroEmail').value.trim();
+    const senha = document.getElementById('cadastroSenha').value;
+    
+    // Validar campos
+    if (!nome || !email || !senha) {
+        mostrarMensagemLogin('❌ Preencha todos os campos!', 'erro');
+        return;
+    }
+    
+    // Validar formato de email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        mostrarMensagemLogin('❌ Email inválido!', 'erro');
+        return;
+    }
+    
+    // Verificar se email já existe
+    const usuariosCadastrados = JSON.parse(localStorage.getItem('usuariosCadastrados') || '[]');
+    if (usuariosCadastrados.some(u => u.email === email)) {
+        mostrarMensagemLogin('❌ Este email já está cadastrado!', 'erro');
+        return;
+    }
+    
+    // Criar novo usuário
+    const novoUsuario = {
+        nome: nome,
+        email: email,
+        senha: senha,
+        dataCadastro: new Date().toISOString()
+    };
+    
+    usuariosCadastrados.push(novoUsuario);
+    localStorage.setItem('usuariosCadastrados', JSON.stringify(usuariosCadastrados));
+    
+    mostrarMensagemLogin('✅ Cadastro realizado com sucesso! Faça login.', 'sucesso');
+    
+    // Voltar para login após pequeno delay
+    setTimeout(() => {
+        voltarLogin();
+    }, 2000);
+}
+
+function mostrarFormularioLogin() {
+    document.getElementById('loginSection').style.display = 'block';
+    document.getElementById('painelAdmin').style.display = 'none';
+}
+
+function mostrarPainelAdmin() {
+    document.getElementById('loginSection').style.display = 'none';
+    document.getElementById('painelAdmin').style.display = 'block';
+    
+    // Restaurar acesso completo
+    restaurarAcessoAdmin();
+}
+
+function mostrarCadastroLogin() {
+    document.getElementById('loginForm').style.display = 'none';
+    document.getElementById('cadastroForm').style.display = 'block';
+}
+
+function voltarLogin() {
+    document.getElementById('loginForm').style.display = 'block';
+    document.getElementById('cadastroForm').style.display = 'none';
+    
+    // Limpar campos
+    document.getElementById('cadastroNome').value = '';
+    document.getElementById('cadastroEmail').value = '';
+    document.getElementById('cadastroSenha').value = '';
+}
+
+function mostrarMensagemLogin(mensagem, tipo) {
+    const mensagemDiv = document.getElementById('mensagemLogin');
+    if (mensagemDiv) {
+        const cores = {
+            sucesso: 'linear-gradient(135deg,#00ff88,#00cc6a)',
+            erro: 'linear-gradient(135deg,#ff4444,#cc0000)',
+            info: 'linear-gradient(135deg,#4de3ff,#6f7cff)'
+        };
+        
+        mensagemDiv.innerHTML = `
+            <div style="background:${cores[tipo] || cores.info};color:#000;padding:15px;border-radius:8px;font-weight:600;text-align:center">
+                ${mensagem}
+            </div>
+        `;
+        
+        // Remover mensagem após 5 segundos (exceto mensagens de sucesso do login)
+        if (tipo !== 'sucesso' || !mensagem.includes('Bem-vindo')) {
+            setTimeout(() => {
+                if (mensagemDiv) mensagemDiv.innerHTML = '';
+            }, 5000);
+        }
+    }
+}
+
 // Função para identificar administrador automaticamente
 document.addEventListener('DOMContentLoaded', function() {
     // Carregar dados do admin ao iniciar
@@ -1408,113 +1611,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-function identificarAdminAutomaticamente() {
-    console.log('🔍 Iniciando identificação automática do administrador...');
-    
-    // Verificar dados básicos do salão
-    const dadosSite = JSON.parse(localStorage.getItem('dadosSite') || '{}');
-    
-    if (Object.keys(dadosSite).length > 0) {
-        // Já existe configuração, considerar como admin identificado
-        localStorage.setItem('adminIdentificado', 'true');
-        localStorage.setItem('dataUltimoAcesso', new Date().toISOString());
-        
-        mostrarMensagemIdentificacao('✅ Administrador identificado com sucesso! Acesso restaurado.', 'sucesso');
-        
-        // Restaurar acesso completo
-        restaurarAcessoAdmin();
-        
-        // Atualizar dados na tela
-        carregarDadosAdmin();
-        
-    } else {
-        // Primeiro acesso - solicitar dados básicos
-        solicitarDadosAdmin();
-    }
-}
-
-function carregarDadosAdmin() {
-    const dadosSite = JSON.parse(localStorage.getItem('dadosSite') || '{}');
-    
-    // Atualizar informações na tela
-    document.getElementById('nomeAdmin').textContent = dadosSite.titulo || 'Não cadastrado';
-    document.getElementById('emailAdmin').textContent = 'admin@salaodigital.local';
-    document.getElementById('telefoneAdmin').textContent = '(11) 99999-9999';
-}
-
-function solicitarDadosAdmin() {
-    const nome = prompt('_qual seu nome completo?');
-    const email = prompt('Qual seu email?');
-    const telefone = prompt('Qual seu telefone?');
-    
-    if (nome && email && telefone) {
-        // Salvar dados básicos
-        const dadosAdmin = {
-            nome: nome,
-            email: email,
-            telefone: telefone,
-            dataCadastro: new Date().toISOString()
-        };
-        
-        localStorage.setItem('dadosAdmin', JSON.stringify(dadosAdmin));
-        localStorage.setItem('adminIdentificado', 'true');
-        
-        // Criar configuração mínima do site
-        const dadosSite = {
-            titulo: nome + ' - Salão Profissional',
-            descricao: 'Salão de beleza profissional',
-            endereco: 'Endereço não informado',
-            horario: 'Segunda a Sábado'
-        };
-        
-        localStorage.setItem('dadosSite', JSON.stringify(dadosSite));
-        
-        mostrarMensagemIdentificacao('✅ Administrador cadastrado com sucesso! Acesso liberado.', 'sucesso');
-        
-        // Restaurar acesso
-        restaurarAcessoAdmin();
-        carregarDadosAdmin();
-        
-    } else {
-        mostrarMensagemIdentificacao('❌ Cadastro incompleto. Tente novamente.', 'erro');
-    }
-}
-
-function restaurarAcessoAdmin() {
-    console.log('🔓 Restaurando acesso do administrador...');
-    
-    // Forçar todas permissões
-    localStorage.setItem('acessoSiteLiberado', 'true');
-    localStorage.setItem('sitePersonalizadoAprovado', 'true');
-    localStorage.setItem('acessoPermanenteLiberado', 'true');
-    
-    // Habilitar todas funcionalidades
-    habilitarFuncionalidadesPagas();
-    
-    console.log('✅ Acesso do administrador restaurado!');
-}
-
-function mostrarMensagemIdentificacao(mensagem, tipo) {
-    const mensagemDiv = document.getElementById('mensagemIdentificacao');
-    if (mensagemDiv) {
-        const cores = {
-            sucesso: 'linear-gradient(135deg,#00ff88,#00cc6a)',
-            erro: 'linear-gradient(135deg,#ff4444,#cc0000)',
-            info: 'linear-gradient(135deg,#4de3ff,#6f7cff)'
-        };
-        
-        mensagemDiv.innerHTML = `
-            <div style="background:${cores[tipo] || cores.info};color:#000;padding:15px;border-radius:8px;font-weight:600;text-align:center">
-                ${mensagem}
-            </div>
-        `;
-        
-        // Remover mensagem após 5 segundos
-        setTimeout(() => {
-            if (mensagemDiv) mensagemDiv.innerHTML = '';
-        }, 5000);
-    }
-}
 
 // Função para forçar liberação total de acesso
 function forcarLiberacaoAcesso() {
