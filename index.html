@@ -1243,13 +1243,87 @@ function verificarAcessoSite() {
     const pagamentos = JSON.parse(localStorage.getItem('pagamentosConfirmados') || '[]');
     const dominioPago = pagamentos.some(p => p.tipo === 'dominio' && p.status === 'confirmado');
     
-    return dominioPago;
+    // Também verificar se foi liberado pelo diagnóstico avançado
+    const acessoLiberado = localStorage.getItem('acessoSiteLiberado') === 'true';
+    const sitePersonalizadoAprovado = localStorage.getItem('sitePersonalizadoAprovado') === 'true';
+    
+    return dominioPago || acessoLiberado || sitePersonalizadoAprovado;
 }
 
 // Função para liberar acesso ao site
 function liberarAcessoSite() {
     localStorage.setItem('acessoSiteLiberado', 'true');
     console.log('✅ Acesso ao site liberado!');
+}
+
+// Função para habilitar todas funcionalidades após pagamento
+function habilitarFuncionalidadesPagas() {
+    console.log('🔓 Desbloqueando todas funcionalidades pagas...');
+    
+    // 1. Habilitar botões de acesso ao site
+    const btnAbrir = document.getElementById('btnAbrirSite');
+    const btnNovaAba = document.getElementById('btnNovaAba');
+    
+    if (btnAbrir) {
+        btnAbrir.disabled = false;
+        btnAbrir.innerHTML = '🚀 Abrir Meu Site Personalizado';
+        btnAbrir.style.background = 'linear-gradient(90deg,#00ff88,#00cc6a)';
+        btnAbrir.style.cursor = 'pointer';
+    }
+    if (btnNovaAba) {
+        btnNovaAba.disabled = false;
+        btnNovaAba.innerHTML = '↗️ Abrir em Nova Aba';
+        btnNovaAba.style.background = 'linear-gradient(90deg,#4de3ff,#6f7cff)';
+        btnNovaAba.style.cursor = 'pointer';
+    }
+    
+    // 2. Habilitar preview do site
+    const sitePreview = document.getElementById('sitePreview');
+    if (sitePreview) {
+        sitePreview.style.display = 'block';
+        const iframe = document.getElementById('siteFrame');
+        if (iframe) {
+            iframe.src = 'site-personalizado.html';
+        }
+    }
+    
+    // 3. Habilitar botão de copiar link
+    const btnCopiarLink = document.querySelector('button[onclick="copiarLinkSite()"]');
+    if (btnCopiarLink) {
+        btnCopiarLink.disabled = false;
+        btnCopiarLink.style.opacity = '1';
+        btnCopiarLink.style.cursor = 'pointer';
+        btnCopiarLink.innerHTML = '🔗 Copiar Link do Site';
+    }
+    
+    // 4. Habilitar botão de baixar site
+    const btnBaixar = document.querySelector('button[onclick="baixarSiteZip()"]');
+    if (btnBaixar) {
+        btnBaixar.disabled = false;
+        btnBaixar.style.opacity = '1';
+        btnBaixar.style.cursor = 'pointer';
+    }
+    
+    // 5. Remover mensagem de bloqueio
+    const dominioMessage = document.getElementById('dominioMessage');
+    if (dominioMessage) {
+        dominioMessage.innerHTML = `
+            <div style="background:linear-gradient(135deg,#00ff88,#00cc6a);color:#000;padding:15px;border-radius:8px;font-weight:600;text-align:center">
+                ✅ Acesso liberado! Todas funcionalidades desbloqueadas.<br>
+                <small>Seu site personalizado está pronto para uso!</small>
+            </div>
+        `;
+    }
+    
+    // 6. Habilitar exportação de agenda
+    const btnExportar = document.querySelector('button[onclick="exportarAgenda()"]');
+    if (btnExportar) {
+        btnExportar.disabled = false;
+        btnExportar.style.opacity = '1';
+        btnExportar.style.cursor = 'pointer';
+    }
+    
+    console.log('✅ Todas funcionalidades pagas desbloqueadas com sucesso!');
 }
 
 // Verificar acesso ao carregar
@@ -1259,18 +1333,8 @@ window.addEventListener('load', function() {
     
     if (verificarAcessoSite()) {
         liberarAcessoSite();
-        // Habilitar botões de acesso ao site
-        const btnAbrir = document.getElementById('btnAbrirSite');
-        const btnNovaAba = document.getElementById('btnNovaAba');
-        
-        if (btnAbrir) {
-            btnAbrir.disabled = false;
-            btnAbrir.innerHTML = '🚀 Abrir Meu Site Personalizado';
-        }
-        if (btnNovaAba) {
-            btnNovaAba.disabled = false;
-            btnNovaAba.innerHTML = '↗️ Abrir em Nova Aba';
-        }
+        // Habilitar todas as funcionalidades após pagamento
+        habilitarFuncionalidadesPagas();
     } else {
         // Bloquear acesso
         bloquearAcessoSite();
