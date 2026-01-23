@@ -230,6 +230,26 @@
     </footer>
 
     <script>
+        // Listener para sincronização de acesso entre contextos
+        window.addEventListener('message', function(event) {
+            if (event.data && event.data.tipo === 'sincronizar-acesso') {
+                console.log('📥 Recebendo sincronização de acesso:', event.data);
+                
+                // Atualizar localStorage com os dados recebidos
+                if (event.data.acessoSiteLiberado) {
+                    localStorage.setItem('acessoSiteLiberado', event.data.acessoSiteLiberado);
+                }
+                if (event.data.sitePersonalizadoAprovado) {
+                    localStorage.setItem('sitePersonalizadoAprovado', event.data.sitePersonalizadoAprovado);
+                }
+                if (event.data.acessoPermanenteLiberado) {
+                    localStorage.setItem('acessoPermanenteLiberado', event.data.acessoPermanenteLiberado);
+                }
+                
+                console.log('✅ Acesso sincronizado no contexto do site-personalizado');
+            }
+        });
+        
         // Função para mostrar/esconder campo Outros no site público
         function toggleOutrosPublico(selectElement) {
             const outrosContainer = document.getElementById('outrosContainerPublico');

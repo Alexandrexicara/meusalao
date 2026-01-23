@@ -1382,6 +1382,15 @@ ${typeof conteudo === 'object' ? JSON.stringify(conteudo, null, 2) : conteudo}
           // Liberar acesso ao site personalizado após aprovação
           localStorage.setItem('acessoSiteLiberado', 'true');
           localStorage.setItem('sitePersonalizadoAprovado', 'true');
+          localStorage.setItem('acessoPermanenteLiberado', 'true'); // Backup adicional
+          
+          // Verificar se foi salvo corretamente
+          console.log('🔐 Flags de acesso salvas:', {
+            acessoSiteLiberado: localStorage.getItem('acessoSiteLiberado'),
+            sitePersonalizadoAprovado: localStorage.getItem('sitePersonalizadoAprovado'),
+            acessoPermanenteLiberado: localStorage.getItem('acessoPermanenteLiberado')
+          });
+          
           console.log('✅ Acesso ao site personalizado liberado após aprovação do comprovante');
           
           console.log('✅ Pagamento confirmado:', pagamento);

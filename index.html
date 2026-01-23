@@ -102,7 +102,19 @@ footer{text-align:center;padding:20px;color:#6b8bbd}
 </div>
 
 <div class="card">
-<h2>Personalização do Site</h2>
+    <h2>🔧 Ferramentas de Administração</h2>
+    
+    <!-- Botão para forçar liberação de acesso -->
+    <div style="background: linear-gradient(135deg, #ffaa00, #ff8800); padding: 20px; border-radius: 12px; margin-bottom: 20px; text-align: center;">
+        <h3 style="color: #000; margin-top: 0;">🔓 Liberação de Acesso</h3>
+        <p style="color: #333; margin: 10px 0;">Se o sistema não estiver liberando acesso automaticamente, use este botão:</p>
+        <button class="btn" onclick="forcarLiberacaoAcesso()" style="background: linear-gradient(90deg, #00ff88, #00cc6a); color: #000; padding: 12px 25px; font-weight: bold;">
+            🔓 FORÇAR LIBERAÇÃO TOTAL
+        </button>
+        <div id="mensagemForcarAcesso" style="margin-top: 15px; min-height: 20px;"></div>
+    </div>
+    
+    <h2>Personalização do Site</h2>
 <input placeholder="Título do site">
 <input placeholder="Descrição do salão">
 <input placeholder="Endereço completo do salão">
@@ -1144,6 +1156,18 @@ function carregarAgendamentosAdmin() {
 // Carregar agendamentos ao iniciar a página
 window.addEventListener('load', function() {
     carregarAgendamentosAdmin();
+    
+    // Inicializar sistema de pagamentos
+    inicializarControlePagamentos();
+    
+    if (verificarAcessoSite()) {
+        liberarAcessoSite();
+        // Habilitar todas as funcionalidades após pagamento
+        habilitarFuncionalidadesPagas();
+    } else {
+        // Bloquear acesso
+        bloquearAcessoSite();
+    }
 });
 
 // Função para pagamento mensal
@@ -1243,22 +1267,44 @@ function verificarAcessoSite() {
     const pagamentos = JSON.parse(localStorage.getItem('pagamentosConfirmados') || '[]');
     const dominioPago = pagamentos.some(p => p.tipo === 'dominio' && p.status === 'confirmado');
     
-    // Também verificar se foi liberado pelo diagnóstico avançado
+    // Verificar acesso liberado pelo diagnóstico avançado
     const acessoLiberado = localStorage.getItem('acessoSiteLiberado') === 'true';
     const sitePersonalizadoAprovado = localStorage.getItem('sitePersonalizadoAprovado') === 'true';
     
-    return dominioPago || acessoLiberado || sitePersonalizadoAprovado;
+    // Backup adicional para garantir acesso permanente
+    const acessoPermanente = localStorage.getItem('acessoPermanenteLiberado') === 'true';
+    
+    const acessoValido = dominioPago || acessoLiberado || sitePersonalizadoAprovado || acessoPermanente;
+    
+    // Debug detalhado do localStorage
+    console.log('🔍 DEBUG LOCALSTORAGE:', {
+        'localStorage.acessoSiteLiberado': localStorage.getItem('acessoSiteLiberado'),
+        'localStorage.sitePersonalizadoAprovado': localStorage.getItem('sitePersonalizadoAprovado'),
+        'localStorage.acessoPermanenteLiberado': localStorage.getItem('acessoPermanenteLiberado'),
+        'localStorage.pagamentosConfirmados': localStorage.getItem('pagamentosConfirmados'),
+        dominioPago,
+        acessoLiberado,
+        sitePersonalizadoAprovado,
+        acessoPermanente,
+        acessoValido
+    });
+    
+    return acessoValido;
 }
 
 // Função para liberar acesso ao site
 function liberarAcessoSite() {
     localStorage.setItem('acessoSiteLiberado', 'true');
-    console.log('✅ Acesso ao site liberado!');
+    localStorage.setItem('acessoPermanenteLiberado', 'true'); // Backup adicional
+    console.log('✅ Acesso ao site liberado permanentemente!');
 }
 
 // Função para habilitar todas funcionalidades após pagamento
 function habilitarFuncionalidadesPagas() {
     console.log('🔓 Desbloqueando todas funcionalidades pagas...');
+    
+    // Forçar sincronização de acesso entre contextos
+    sincronizarAcessoEntreContextos();
     
     // 1. Habilitar botões de acesso ao site
     const btnAbrir = document.getElementById('btnAbrirSite');
@@ -1326,20 +1372,84 @@ function habilitarFuncionalidadesPagas() {
     console.log('✅ Todas funcionalidades pagas desbloqueadas com sucesso!');
 }
 
-// Verificar acesso ao carregar
-window.addEventListener('load', function() {
-    // Inicializar sistema de pagamentos
-    inicializarControlePagamentos();
+// Função para forçar liberação total de acesso
+function forcarLiberacaoAcesso() {
+    console.log('🔓 Forçando liberação total de acesso...');
     
-    if (verificarAcessoSite()) {
-        liberarAcessoSite();
-        // Habilitar todas as funcionalidades após pagamento
-        habilitarFuncionalidadesPagas();
-    } else {
-        // Bloquear acesso
-        bloquearAcessoSite();
+    // Forçar todas as flags de acesso como true em todos contextos
+    localStorage.setItem('acessoSiteLiberado', 'true');
+    localStorage.setItem('sitePersonalizadoAprovado', 'true');
+    localStorage.setItem('acessoPermanenteLiberado', 'true');
+    
+    // Criar objeto de sincronização
+    const dadosSincronizacao = {
+        tipo: 'sincronizar-acesso',
+        acessoSiteLiberado: 'true',
+        sitePersonalizadoAprovado: 'true',
+        acessoPermanenteLiberado: 'true'
+    };
+    
+    // Enviar para todos os iframes
+    const iframes = document.getElementsByTagName('iframe');
+    for (let iframe of iframes) {
+        try {
+            iframe.contentWindow.postMessage(dadosSincronizacao, '*');
+        } catch (e) {
+            console.warn('Não foi possível enviar mensagem para iframe:', e);
+        }
     }
-});
+    
+    // Habilitar todas funcionalidades
+    habilitarFuncionalidadesPagas();
+    
+    // Mostrar mensagem de sucesso
+    const mensagemDiv = document.getElementById('mensagemForcarAcesso');
+    if (mensagemDiv) {
+        mensagemDiv.innerHTML = `
+            <div style="background:linear-gradient(135deg,#00ff88,#00cc6a);color:#000;padding:15px;border-radius:8px;font-weight:600;text-align:center">
+                ✅ ACESSO LIBERADO COM SUCESSO!<br>
+                <small>Todas funcionalidades foram desbloqueadas permanentemente.</small>
+            </div>
+        `;
+        
+        // Remover mensagem após 5 segundos
+        setTimeout(() => {
+            if (mensagemDiv) mensagemDiv.innerHTML = '';
+        }, 5000);
+    }
+    
+    console.log('✅ Liberação forçada concluída!');
+}
+
+// Função para sincronizar acesso entre diferentes contextos de localStorage
+function sincronizarAcessoEntreContextos() {
+    // Forçar todas as flags de acesso como true
+    localStorage.setItem('acessoSiteLiberado', 'true');
+    localStorage.setItem('sitePersonalizadoAprovado', 'true');
+    localStorage.setItem('acessoPermanenteLiberado', 'true');
+    
+    // Criar objeto de sincronização
+    const dadosSincronizacao = {
+        tipo: 'sincronizar-acesso',
+        acessoSiteLiberado: 'true',
+        sitePersonalizadoAprovado: 'true',
+        acessoPermanenteLiberado: 'true'
+    };
+    
+    // Enviar para todos os iframes
+    const iframes = document.getElementsByTagName('iframe');
+    for (let iframe of iframes) {
+        try {
+            iframe.contentWindow.postMessage(dadosSincronizacao, '*');
+        } catch (e) {
+            console.warn('Não foi possível enviar mensagem para iframe:', e);
+        }
+    }
+    
+    console.log('🔄 Sincronização de acesso enviada para todos contextos');
+}
+
+
 
 function inicializarControlePagamentos() {
     // Garantir que as estruturas existam
