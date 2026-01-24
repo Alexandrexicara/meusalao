@@ -548,9 +548,18 @@ Copie o endereço acima e cole no Google Maps para obter direções.`);
             
             // Carregar logo
             const logoSalao = localStorage.getItem('logoSalao');
+            console.log('Logo encontrado no localStorage:', !!logoSalao);
             if (logoSalao) {
-                document.getElementById('logoSite').src = logoSalao;
+                console.log('Tamanho do logo:', logoSalao.length, 'caracteres');
+                const logoElement = document.getElementById('logoSite');
+                if (logoElement) {
+                    logoElement.src = logoSalao;
+                    console.log('Logo atribuído ao elemento');
+                } else {
+                    console.error('Elemento #logoSite não encontrado!');
+                }
             } else {
+                console.log('Nenhum logo encontrado');
                 document.querySelector('.logo-container').style.display = 'none';
             }
             
@@ -572,19 +581,32 @@ Copie o endereço acima e cole no Google Maps para obter direções.`);
             
             // Carregar galeria de fotos
             const fotosServicos = JSON.parse(localStorage.getItem('fotosServicos') || '[]');
+            console.log('Fotos encontradas no localStorage:', fotosServicos.length);
+            console.log('Fotos:', fotosServicos);
+            
             if (fotosServicos.length > 0) {
                 const galeriaCard = document.getElementById('galeriaCard');
                 const galeriaFotos = document.getElementById('galeriaFotos');
                 
-                fotosServicos.forEach(foto => {
-                    galeriaFotos.innerHTML += `
-                        <div class="gallery-item">
-                            <img src="${foto}" alt="Trabalho do salão">
-                        </div>
-                    `;
-                });
+                console.log('Elementos encontrados - Card:', !!galeriaCard, 'Fotos:', !!galeriaFotos);
                 
-                galeriaCard.style.display = 'block';
+                if (galeriaCard && galeriaFotos) {
+                    fotosServicos.forEach((foto, index) => {
+                        console.log(`Adicionando foto ${index + 1}:`, foto);
+                        galeriaFotos.innerHTML += `
+                            <div class="gallery-item">
+                                <img src="${foto}" alt="Trabalho do salão" onerror="console.error('Erro ao carregar imagem:', '${foto}')">
+                            </div>
+                        `;
+                    });
+                    
+                    galeriaCard.style.display = 'block';
+                    console.log('Galeria ativada com', fotosServicos.length, 'fotos');
+                } else {
+                    console.error('Elementos da galeria não encontrados!');
+                }
+            } else {
+                console.log('Nenhuma foto encontrada para exibir');
             }
             
             // Carregar links sociais
@@ -638,14 +660,26 @@ Copie o endereço acima e cole no Google Maps para obter direções.`);
                 carregarTodosServicos();
             }, 100);
             
-            // REMOVIDO TEMPORARIAMENTE: Carregar serviços personalizados
-            // carregarServicosPersonalizadosPublico();
+            // Carregar serviços personalizados
+            carregarServicosPersonalizadosPublico();
             
             // Atualizar select de agendamento conforme configuração
             atualizarSelectAgendamento();
         });
 
 
+
+        // Função auxiliar para obter ícone por categoria
+        function getIconePorCategoria(nome) {
+            const nomeLower = nome.toLowerCase();
+            if (nomeLower.includes('corte')) return '✂️';
+            if (nomeLower.includes('barba') || nomeLower.includes('bigode')) return '🧔';
+            if (nomeLower.includes('color') || nomeLower.includes('tinge')) return '🎨';
+            if (nomeLower.includes('alis') || nomeLower.includes('progress')) return '💆';
+            if (nomeLower.includes('selagem')) return '🧖';
+            if (nomeLower.includes('hidrata')) return '💧';
+            return '✨'; // Ícone padrão
+        }
 
         // Função para carregar todos os serviços (fixos + personalizados) respeitando configuração do admin
         function carregarTodosServicos() {
@@ -660,34 +694,69 @@ Copie o endereço acima e cole no Google Maps para obter direções.`);
                 return;
             }
             
-            // Verificar se deve mostrar categorias fixas
-            const mostrarFixas = localStorage.getItem('mostrarCategoriasFixas') !== 'false';
-            console.log('Mostrar categorias fixas:', mostrarFixas);
+            // Obter dados do site (incluindo categorias fixas)
+            const dadosSite = JSON.parse(localStorage.getItem('dadosSite') || '{}');
             
-            // Serviços fixos padrão (só mostrar se configurado)
-            const servicosFixos = mostrarFixas ? [
-                { 
-                    nome: 'Corte Masculino', 
-                    descricao: 'Estilo e precisão para o homem moderno',
-                    icone: '✂️'
-                },
-                { 
-                    nome: 'Corte Feminino', 
-                    descricao: 'Transformação completa para mulheres',
-                    icone: '💇‍♀️'
-                },
-                { 
-                    nome: 'Barba & Bigode', 
-                    descricao: 'Acabamento perfeito para o estilo masculino',
-                    icone: '🧔'
-                },
-                { 
-                    nome: 'Coloração', 
-                    descricao: 'Renove seu visual com cores vibrantes',
-                    icone: '🎨'
+            // Verificar se deve mostrar categorias fixas
+            // Prioridade: dadosSite > localStorage > padrão (true)
+            let mostrarFixas = true; // Valor padrão
+            
+            // Primeiro verificar dadosSite
+            if (typeof dadosSite.mostrarCategoriasFixas === 'boolean') {
+                mostrarFixas = dadosSite.mostrarCategoriasFixas;
+                console.log('Mostrar categorias fixas (dadosSite):', mostrarFixas);
+            } 
+            // Se não tiver no dadosSite, verificar localStorage
+            else {
+                const mostrarFixasStorage = localStorage.getItem('mostrarCategoriasFixas');
+                if (mostrarFixasStorage !== null) {
+                    mostrarFixas = mostrarFixasStorage === 'true';
+                    console.log('Mostrar categorias fixas (localStorage):', mostrarFixas);
+                } else {
+                    console.log('Mostrar categorias fixas (padrão):', mostrarFixas);
                 }
-            ] : [];
-            console.log('Serviços fixos:', servicosFixos);
+            }
+            
+            // Serviços fixos padrão (usar dados salvos ou padrão)
+            let servicosFixos = [];
+            
+            // SÓ criar serviços fixos se mostrarFixas for TRUE
+            if (mostrarFixas) {
+                if (dadosSite.categoriasFixas && dadosSite.categoriasFixas.length > 0) {
+                    // Usar categorias fixas salvas
+                    servicosFixos = dadosSite.categoriasFixas.map(cat => ({
+                        nome: cat.nome,
+                        descricao: cat.descricao || `Serviço de ${cat.nome.toLowerCase()}`,
+                        preco: cat.preco,
+                        icone: getIconePorCategoria(cat.nome)
+                    }));
+                } else {
+                    // Usar padrão se não houver dados salvos
+                    servicosFixos = [
+                        { 
+                            nome: 'Corte', 
+                            descricao: 'Corte moderno e clássico',
+                            preco: 'R$ 35,00',
+                            icone: '✂️'
+                        },
+                        { 
+                            nome: 'Barba', 
+                            descricao: 'Barba tradicional e designer',
+                            preco: 'R$ 25,00',
+                            icone: '🧔'
+                        },
+                        { 
+                            nome: 'Coloração', 
+                            descricao: 'Coloração completa',
+                            preco: 'R$ 80,00',
+                            icone: '🎨'
+                        }
+                    ];
+                }
+                console.log('Serviços fixos CRIADOS:', servicosFixos);
+            } else {
+                console.log('Serviços fixos OCULTOS - mostrarFixas = false');
+            }
             
             // Obter serviços personalizados do localStorage
             // TENTAR AMBAS AS CHAVES POSSÍVEIS
