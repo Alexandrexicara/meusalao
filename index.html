@@ -1620,7 +1620,46 @@ Clique em "OK" para ser redirecionado ao Diagnóstico Avançado.`);
             window.location.href = 'diagnostico-avançado-de-comprovante.html';
         }
         
-        // Garantir que o preview esteja sempre visível
+        // Verificar acesso pago ao carregar
+        function verificarAcessoPago() {
+            const pagamentoConfirmado = localStorage.getItem('pagamentoConfirmado') === 'true';
+            const acessoPermanente = localStorage.getItem('acessoPermanenteLiberado') === 'true';
+            const adminLiberado = localStorage.getItem('adminLiberado') === 'true';
+            
+            if (pagamentoConfirmado || acessoPermanente || adminLiberado) {
+                console.log('✅ ADMIN LIBERADO - ativando todos privilégios');
+                habilitarFuncionalidadesPagas();
+                mostrarPainelAdminCompleto();
+                ativarModoAdmin();
+            } else {
+                console.log('⚠️ ADMIN não liberado - funcionalidades limitadas');
+            }
+        }
+        
+        // Ativar modo admin completo
+        function ativarModoAdmin() {
+            console.log('👑 MODO ADMIN ATIVADO');
+            
+            // Forçar visibilidade de todos elementos admin
+            const elementosAdmin = [
+                'btnAbrirSite',
+                'sitePreview',
+                'personalizacaoMessage',
+                'previewContainer',
+                'previewTitle'
+            ];
+            
+            elementosAdmin.forEach(id => {
+                const elemento = document.getElementById(id);
+                if (elemento) {
+                    elemento.style.display = 'block';
+                    elemento.style.visibility = 'visible';
+                }
+            });
+            
+            // Garantir que o preview funcione
+            setTimeout(garantirPreviewVisivel, 100);
+        }
         function garantirPreviewVisivel() {
             const sitePreview = document.getElementById('sitePreview');
             if (sitePreview) {
@@ -1631,7 +1670,31 @@ Clique em "OK" para ser redirecionado ao Diagnóstico Avançado.`);
         
         // Ativar preview ao carregar a página
         window.addEventListener('load', function() {
+            verificarAcessoPago();
             setTimeout(garantirPreviewVisivel, 500);
+        });
+        
+        // Listener para mensagens de liberação admin
+        window.addEventListener('message', function(event) {
+            if (event.data && event.data.tipo === 'sincronizar-acesso-admin') {
+                console.log('👑 RECEBENDO LIBERAÇÃO ADMIN VIA POSTMESSAGE...');
+                
+                // Salvar todas flags recebidas
+                Object.keys(event.data).forEach(key => {
+                    if (key !== 'tipo') {
+                        localStorage.setItem(key, event.data[key]);
+                        console.log(`💾 Salvo no localStorage: ${key} = ${event.data[key]}`);
+                    }
+                });
+                
+                // Ativar modo admin completo imediatamente
+                setTimeout(() => {
+                    ativarModoAdmin();
+                    habilitarFuncionalidadesPagas();
+                    mostrarPainelAdminCompleto();
+                    console.log('✅ ADMIN LIBERADO VIA POSTMESSAGE - TODOS PRIVILÉGIOS ATIVADOS');
+                }, 100);
+            }
         });
         
         // Função para abrir vídeo de instrução
