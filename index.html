@@ -169,9 +169,31 @@
 </head>
 <body>
     <div class="container">
-        <header>
-            <h1>💈 Salão Digital</h1>
-            <p>Sistema Profissional de Gerenciamento de Salões</p>
+        <header style="text-align:center;padding:30px;background:linear-gradient(135deg,#0a1a2f,#111);border-bottom:2px solid #4de3ff">
+            <!-- Logo Fixo -->
+            <div style="margin-bottom:20px">
+                <img src="" alt="Logo Programador Future" id="logoFuture" style="max-height:100px;max-width:300px;border-radius:10px;box-shadow:0 5px 15px rgba(77,227,255,0.3)">
+            </div>
+            
+            <h1 style="color:#4de3ff;margin:20px 0;font-size:2.8rem;text-shadow:0 0 10px rgba(77,227,255,0.5)">💈 Salão Digital</h1>
+            <p style="color:#8aa9c7;font-size:1.2rem;margin:15px 0">Sistema Profissional de Gerenciamento de Salões</p>
+            
+            <!-- Informações do Criador -->
+            <div style="margin:25px 0;padding:15px;background:rgba(77,227,255,0.1);border-radius:10px;border:1px solid rgba(77,227,255,0.3);display:inline-block">
+                <p style="color:#4de3ff;margin:0;font-weight:bold">👨‍💻 Desenvolvido por: <span style="color:#00ff88">Programador Future Criams </span></p>
+                <p style="color:#8aa9c7;margin:5px 0 0 0">Criamos qualquer sistema sob demanda</p>
+            </div>
+            
+            <!-- Botões de Ação -->
+            <div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:25px">
+                <a href="https://wa.me/5538988283318" target="_blank" class="btn" style="background:linear-gradient(90deg,#25D366,#128C7E);color:white;padding:12px 25px;text-decoration:none;display:flex;align-items:center;gap:8px;border-radius:8px;font-weight:bold;box-shadow:0 4px 15px rgba(37,211,102,0.3)">
+                    📱 WhatsApp Dúvidas
+                </a>
+                
+                <a href="https://futurecriams.com" target="_blank" class="btn" style="background:linear-gradient(90deg,#4de3ff,#6f7cff);color:#000;padding:12px 25px;text-decoration:none;display:flex;align-items:center;gap:8px;border-radius:8px;font-weight:bold;box-shadow:0 4px 15px rgba(77,227,255,0.3)">
+                    🌐 Nosso Site Principal
+                </a>
+            </div>
         </header>
 
         <section>
@@ -1751,7 +1773,35 @@ Copie manualmente a chave acima e envie o comprovante via Diagnóstico Avançado
                 atualizarIconesFlutuantes(redesSalvas);
             }
             
-            // Carregar dados completos do salão
+            // Carregar logo fixo do Programador Future
+            const logoFuture = document.getElementById('logoFuture');
+            if (logoFuture) {
+                // Usar logo da pasta img com nome correto
+                logoFuture.src = 'img/logofuture.png';
+                logoFuture.onload = function() {
+                    console.log('✅ Logo local carregado com sucesso!');
+                };
+                logoFuture.onerror = function() {
+                    console.log('⚠️ Logo não encontrada - usando logo SVG temporário');
+                    // Logo SVG temporário enquanto não encontra o arquivo
+                    const logoSVG = `
+                    <svg xmlns="http://www.w3.org/2000/svg" width="300" height="100" viewBox="0 0 300 100">
+                        <defs>
+                            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#4de3ff;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#6f7cff;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="300" height="100" rx="15" ry="15" fill="url(#grad1)" stroke="#00ff88" stroke-width="3"/>
+                        <text x="50" y="65" font-family="monospace" font-size="40" fill="#000" font-weight="bold">&lt;/&gt;</text>
+                        <text x="110" y="45" font-family="Arial" font-size="18" fill="#000" font-weight="bold">PROGRAMADOR</text>
+                        <text x="110" y="70" font-family="Arial" font-size="16" fill="#000" font-weight="bold">FUTURE CRIAMS</text>
+                        <circle cx="270" cy="30" r="8" fill="#00ff88"/>
+                        <circle cx="270" cy="70" r="8" fill="#00ff88"/>
+                    </svg>`;
+                    this.src = `data:image/svg+xml;base64,${btoa(logoSVG)}`;
+                };
+            }
             const dadosCompletos = JSON.parse(localStorage.getItem('dadosCompletosSalao') || '{}');
             if (Object.keys(dadosCompletos).length > 0) {
                 document.getElementById('nomeFantasia').value = dadosCompletos.nomeFantasia || '';
