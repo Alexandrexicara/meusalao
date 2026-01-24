@@ -250,7 +250,37 @@
             }
         });
         
-        // Função para mostrar/esconder campo Outros no site público
+        // Função para abrir mapa com endereço
+        function abrirMapa() {
+            console.log('=== FUNÇÃO ABRIR MAPA ===');
+            const endereco = document.getElementById('enderecoSite').textContent;
+            console.log('Endereço encontrado:', endereco);
+            
+            if (endereco && endereco !== 'Endereço não informado') {
+                const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(endereco)}`;
+                console.log('Abrindo mapa com URL:', url);
+                window.open(url, '_blank');
+            } else {
+                console.log('❌ Endereço não informado!');
+                alert('❌ Endereço não informado!\n\nAdicione o endereço nas configurações do seu salão.');
+            }
+        }
+        
+        // Função para abrir mapa da seção de informações
+        function abrirMapaInfo() {
+            console.log('=== FUNÇÃO ABRIR MAPA INFO ===');
+            const endereco = document.getElementById('enderecoInfo').textContent;
+            console.log('Endereço encontrado:', endereco);
+            
+            if (endereco && endereco !== 'Endereço não informado') {
+                const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(endereco)}`;
+                console.log('Abrindo mapa com URL:', url);
+                window.open(url, '_blank');
+            } else {
+                console.log('❌ Endereço não informado!');
+                alert('❌ Endereço não informado!\n\nAdicione o endereço nas configurações do seu salão.');
+            }
+        }
         function toggleOutrosPublico(selectElement) {
             const outrosContainer = document.getElementById('outrosContainerPublico');
             if (selectElement.value === 'Outros') {
@@ -581,8 +611,9 @@ Copie o endereço acima e cole no Google Maps para obter direções.`);
             
             // Carregar galeria de fotos
             const fotosServicos = JSON.parse(localStorage.getItem('fotosServicos') || '[]');
+            console.log('=== DEBUG GALERIA DE FOTOS ===');
             console.log('Fotos encontradas no localStorage:', fotosServicos.length);
-            console.log('Fotos:', fotosServicos);
+            console.log('Array de fotos:', fotosServicos);
             
             if (fotosServicos.length > 0) {
                 const galeriaCard = document.getElementById('galeriaCard');
@@ -591,22 +622,35 @@ Copie o endereço acima e cole no Google Maps para obter direções.`);
                 console.log('Elementos encontrados - Card:', !!galeriaCard, 'Fotos:', !!galeriaFotos);
                 
                 if (galeriaCard && galeriaFotos) {
+                    // Limpar conteúdo existente
+                    galeriaFotos.innerHTML = '';
+                    
                     fotosServicos.forEach((foto, index) => {
                         console.log(`Adicionando foto ${index + 1}:`, foto);
-                        galeriaFotos.innerHTML += `
-                            <div class="gallery-item">
-                                <img src="${foto}" alt="Trabalho do salão" onerror="console.error('Erro ao carregar imagem:', '${foto}')">
-                            </div>
+                        
+                        const galleryItem = document.createElement('div');
+                        galleryItem.className = 'gallery-item';
+                        galleryItem.innerHTML = `
+                            <img src="${foto}" alt="Trabalho do salão ${index + 1}" 
+                                 onerror="console.error('Erro ao carregar imagem:', '${foto}')" 
+                                 onload="console.log('Imagem carregada com sucesso:', '${foto}')">
                         `;
+                        
+                        galeriaFotos.appendChild(galleryItem);
                     });
                     
+                    // Mostrar a seção da galeria
                     galeriaCard.style.display = 'block';
-                    console.log('Galeria ativada com', fotosServicos.length, 'fotos');
+                    console.log('✅ Galeria ativada com', fotosServicos.length, 'fotos');
+                    console.log('✅ Seção galeriaCard agora visível');
                 } else {
-                    console.error('Elementos da galeria não encontrados!');
+                    console.error('❌ Elementos da galeria não encontrados!');
+                    console.error('galeriaCard:', galeriaCard);
+                    console.error('galeriaFotos:', galeriaFotos);
                 }
             } else {
-                console.log('Nenhuma foto encontrada para exibir');
+                console.log('ℹ️ Nenhuma foto encontrada para exibir');
+                console.log('Verifique se fotos foram salvas no localStorage com chave: fotosServicos');
             }
             
             // Carregar links sociais

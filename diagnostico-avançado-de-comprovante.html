@@ -1453,6 +1453,73 @@ ${typeof conteudo === 'object' ? JSON.stringify(conteudo, null, 2) : conteudo}
       window.addEventListener('load', function() {
         integrarVerificacaoPagamento();
       });
+      
+      // Função para liberar acesso total após aprovação
+      function liberarAcessoTotal() {
+        console.log('🔓 Liberando acesso total...');
+        
+        // Forçar todas as flags de acesso como true
+        localStorage.setItem('acessoSiteLiberado', 'true');
+        localStorage.setItem('sitePersonalizadoAprovado', 'true');
+        localStorage.setItem('acessoPermanenteLiberado', 'true');
+        
+        // Enviar mensagem para outros contextos (como index.html)
+        if (window.opener) {
+          window.opener.postMessage({
+            tipo: 'sincronizar-acesso',
+            acessoSiteLiberado: 'true'
+          }, '*');
+        }
+        
+        // Mostrar mensagem de sucesso
+        const resultadoDiv = document.getElementById('resultadoPagamento');
+        if (resultadoDiv) {
+          resultadoDiv.innerHTML += `
+            <div style="background: rgba(0, 255, 136, 0.2); border: 1px solid #00ff88; padding: 15px; border-radius: 10px; margin-top: 15px; text-align: center;">
+              <h4 style="color: #00ff88; margin: 0;">✅ ACESSO LIBERADO COM SUCESSO!</h4>
+              <p style="color: #8aa9c7; margin: 10px 0 0 0;">Você será redirecionado para o painel administrativo...</p>
+            </div>
+          `;
+        }
+        
+        // Redirecionar para index.html após 2 segundos
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 2000);
+      }
+      
+      // Monitorar mudanças no resultado para adicionar botão automaticamente
+      const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+          if (mutation.type === 'childList') {
+            const resultadoDiv = document.getElementById('resultadoPagamento');
+            if (resultadoDiv && resultadoDiv.innerHTML.includes('✅ COMPROVANTE APROVADO')) {
+              // Adicionar botão de liberação após 1 segundo
+              setTimeout(() => {
+                if (!document.querySelector('[onclick="liberarAcessoTotal()"]')) {
+                  resultadoDiv.innerHTML += `
+                    <div style="background: linear-gradient(135deg, #ffaa00, #ff8800); padding: 20px; border-radius: 12px; margin-top: 20px; text-align: center;">
+                      <h3 style="color: #000; margin-top: 0;">🔐 ACESSO LIBERADO</h3>
+                      <p style="color: #333; margin: 10px 0;">Comprovante aprovado! Clique abaixo para acessar o painel administrativo:</p>
+                      <button class="btn" onclick="liberarAcessoTotal()" style="background: linear-gradient(90deg, #00ff88, #00cc6a); color: #000; padding: 15px 30px; font-weight: bold; font-size: 18px; border: none; border-radius: 10px; cursor: pointer; margin-top: 15px;">
+                        🚀 ACESSAR PAINEL ADMINISTRATIVO
+                      </button>
+                    </div>
+                  `;
+                }
+              }, 1000);
+            }
+          }
+        });
+      });
+      
+      // Iniciar observador
+      window.addEventListener('load', function() {
+        const resultadoDiv = document.getElementById('resultadoPagamento');
+        if (resultadoDiv) {
+          observer.observe(resultadoDiv, { childList: true, subtree: true });
+        }
+      });
     });
   </script>
 </body>

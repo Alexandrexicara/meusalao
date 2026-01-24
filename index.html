@@ -212,6 +212,14 @@
                     📝 Cadastrar Profissional
                 </button>
                 
+                <div style="text-align:center;margin:20px 0">
+                    <span style="color:#8aa9c7;margin:0 10px">ou</span>
+                </div>
+                
+                <a href="login.html" class="btn" style="width: 100%; background: linear-gradient(90deg, #4de3ff, #6f7cff); color: #000; padding: 15px; font-size: 18px; font-weight: bold; text-decoration: none; display: block; text-align: center;">
+                    🔐 Já tenho conta - Fazer Login
+                </a>
+                
                 <div id="mensagemCadastro" style="margin-top: 20px; min-height: 20px;"></div>
             </div>
         </section>
@@ -260,24 +268,136 @@
 
         <section>
             <div class="card">
-                <h2>🔧 Ferramentas de Administração</h2>
-                
-                <!-- Botão para forçar liberação de acesso -->
-                <div style="background: linear-gradient(135deg, #ffaa00, #ff8800); padding: 20px; border-radius: 12px; margin-bottom: 20px; text-align: center;">
-                    <h3 style="color: #000; margin-top: 0;">🔓 Liberação de Acesso</h3>
-                    <p style="color: #333; margin: 10px 0;">Se o sistema não estiver liberando acesso automaticamente, use este botão:</p>
-                    <button class="btn" onclick="forcarLiberacaoAcesso()" style="background: linear-gradient(90deg, #00ff88, #00cc6a); color: #000; padding: 12px 25px; font-weight: bold;">
-                        🔓 FORÇAR LIBERAÇÃO TOTAL
-                    </button>
-                    <div id="mensagemForcarAcesso" style="margin-top: 15px; min-height: 20px;"></div>
-                </div>
-                
                 <h2>🎨 Personalização do Site</h2>
                 
-                <input placeholder="Título do site" id="tituloSite">
-                <input placeholder="Descrição do salão" id="descricaoSalao">
-                <input placeholder="Endereço completo do salão" id="enderecoSalao">
-                <input placeholder="Horário de funcionamento" id="horarioSalao">
+                <!-- Dados Profissionais do Salão -->
+                <div style="background:rgba(77,227,255,0.1);padding:20px;border-radius:10px;margin-bottom:20px;border:1px solid rgba(77,227,255,0.3)">
+                    <h3 style="color:#4de3ff;margin-top:0;margin-bottom:15px">💈 Dados Profissionais</h3>
+                    
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:15px">
+                        <div>
+                            <label style="display:block;margin-bottom:8px;color:#8aa9c7;font-weight:bold">Nome Fantasia *</label>
+                            <input type="text" id="nomeFantasia" placeholder="Ex: Salão Baby Style" style="width:100%;background:#111;color:#fff;border:1px solid #4de3ff;padding:12px;border-radius:8px">
+                        </div>
+                        <div>
+                            <label style="display:block;margin-bottom:8px;color:#8aa9c7;font-weight:bold">Razão Social</label>
+                            <input type="text" id="razaoSocial" placeholder="Ex: Baby Style Ltda" style="width:100%;background:#111;color:#fff;border:1px solid #4de3ff;padding:12px;border-radius:8px">
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom:15px">
+                        <label style="display:block;margin-bottom:8px;color:#8aa9c7;font-weight:bold">Descrição Profissional *</label>
+                        <textarea id="descricaoProfissional" placeholder="Ex: Excelência em cuidados capilares com técnicas modernas e produtos de qualidade premium" style="width:100%;height:80px;background:#111;color:#fff;border:1px solid #4de3ff;padding:12px;border-radius:8px;resize:vertical"></textarea>
+                    </div>
+                </div>
+                
+                <!-- Endereço Completo com CEP -->
+                <div style="background:rgba(77,227,255,0.1);padding:20px;border-radius:10px;margin-bottom:20px;border:1px solid rgba(77,227,255,0.3)">
+                    <h3 style="color:#4de3ff;margin-top:0;margin-bottom:15px">📍 Endereço Completo</h3>
+                    
+                    <div style="display:grid;grid-template-columns:2fr 1fr;gap:15px;margin-bottom:15px">
+                        <div>
+                            <label style="display:block;margin-bottom:8px;color:#8aa9c7;font-weight:bold">Logradouro *</label>
+                            <input type="text" id="logradouro" placeholder="Ex: Rua Felisberto Martins" style="width:100%;background:#111;color:#fff;border:1px solid #4de3ff;padding:12px;border-radius:8px">
+                        </div>
+                        <div>
+                            <label style="display:block;margin-bottom:8px;color:#8aa9c7;font-weight:bold">Número *</label>
+                            <input type="text" id="numero" placeholder="Ex: 70" style="width:100%;background:#111;color:#fff;border:1px solid #4de3ff;padding:12px;border-radius:8px">
+                        </div>
+                    </div>
+                    
+                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin-bottom:15px">
+                        <div>
+                            <label style="display:block;margin-bottom:8px;color:#8aa9c7;font-weight:bold">Complemento</label>
+                            <input type="text" id="complemento" placeholder="Ex: Sala 2, Bloco A" style="width:100%;background:#111;color:#fff;border:1px solid #4de3ff;padding:12px;border-radius:8px">
+                        </div>
+                        <div>
+                            <label style="display:block;margin-bottom:8px;color:#8aa9c7;font-weight:bold">Bairro *</label>
+                            <input type="text" id="bairro" placeholder="Ex: Village 2" style="width:100%;background:#111;color:#fff;border:1px solid #4de3ff;padding:12px;border-radius:8px">
+                        </div>
+                        <div>
+                            <label style="display:block;margin-bottom:8px;color:#8aa9c7;font-weight:bold">CEP *</label>
+                            <input type="text" id="cep" placeholder="Ex: 39400-000" maxlength="9" style="width:100%;background:#111;color:#fff;border:1px solid #4de3ff;padding:12px;border-radius:8px" oninput="formatarCEP(this)">
+                        </div>
+                    </div>
+                    
+                    <div style="display:grid;grid-template-columns:2fr 1fr;gap:15px">
+                        <div>
+                            <label style="display:block;margin-bottom:8px;color:#8aa9c7;font-weight:bold">Cidade *</label>
+                            <input type="text" id="cidade" placeholder="Ex: Montes Claros" style="width:100%;background:#111;color:#fff;border:1px solid #4de3ff;padding:12px;border-radius:8px">
+                        </div>
+                        <div>
+                            <label style="display:block;margin-bottom:8px;color:#8aa9c7;font-weight:bold">Estado *</label>
+                            <select id="estado" style="width:100%;background:#111;color:#fff;border:1px solid #4de3ff;padding:12px;border-radius:8px">
+                                <option value="">Selecione...</option>
+                                <option value="AC">Acre</option>
+                                <option value="AL">Alagoas</option>
+                                <option value="AP">Amapá</option>
+                                <option value="AM">Amazonas</option>
+                                <option value="BA">Bahia</option>
+                                <option value="CE">Ceará</option>
+                                <option value="DF">Distrito Federal</option>
+                                <option value="ES">Espírito Santo</option>
+                                <option value="GO">Goiás</option>
+                                <option value="MA">Maranhão</option>
+                                <option value="MT">Mato Grosso</option>
+                                <option value="MS">Mato Grosso do Sul</option>
+                                <option value="MG" selected>Minas Gerais</option>
+                                <option value="PA">Pará</option>
+                                <option value="PB">Paraíba</option>
+                                <option value="PR">Paraná</option>
+                                <option value="PE">Pernambuco</option>
+                                <option value="PI">Piauí</option>
+                                <option value="RJ">Rio de Janeiro</option>
+                                <option value="RN">Rio Grande do Norte</option>
+                                <option value="RS">Rio Grande do Sul</option>
+                                <option value="RO">Rondônia</option>
+                                <option value="RR">Roraima</option>
+                                <option value="SC">Santa Catarina</option>
+                                <option value="SP">São Paulo</option>
+                                <option value="SE">Sergipe</option>
+                                <option value="TO">Tocantins</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Horário Profissional -->
+                <div style="background:rgba(77,227,255,0.1);padding:20px;border-radius:10px;margin-bottom:20px;border:1px solid rgba(77,227,255,0.3)">
+                    <h3 style="color:#4de3ff;margin-top:0;margin-bottom:15px">⏰ Horário Profissional</h3>
+                    
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+                        <div>
+                            <label style="display:block;margin-bottom:8px;color:#8aa9c7;font-weight:bold">Dias da Semana *</label>
+                            <select id="diasFuncionamento" style="width:100%;background:#111;color:#fff;border:1px solid #4de3ff;padding:12px;border-radius:8px">
+                                <option value="">Selecione os dias...</option>
+                                <option value="Segunda a Sexta">Segunda a Sexta</option>
+                                <option value="Segunda a Sábado" selected>Segunda a Sábado</option>
+                                <option value="Terça a Sábado">Terça a Sábado</option>
+                                <option value="Todos os dias">Todos os dias</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display:block;margin-bottom:8px;color:#8aa9c7;font-weight:bold">Horário Comercial *</label>
+                            <input type="text" id="horarioComercial" placeholder="Ex: 08:00 às 20:00" style="width:100%;background:#111;color:#fff;border:1px solid #4de3ff;padding:12px;border-radius:8px">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Serviços Profissionais -->
+                <div style="background:rgba(77,227,255,0.1);padding:20px;border-radius:10px;margin-bottom:20px;border:1px solid rgba(77,227,255,0.3)">
+                    <h3 style="color:#4de3ff;margin-top:0;margin-bottom:15px">✂️ Serviços Profissionais</h3>
+                    
+                    <div style="margin-bottom:15px">
+                        <label style="display:block;margin-bottom:8px;color:#8aa9c7;font-weight:bold">Principais Serviços *</label>
+                        <textarea id="servicosPrincipais" placeholder="Ex: Corte Masculino, Barba, Coloração, Escova, Selagem Capilar, Hidratação" style="width:100%;height:100px;background:#111;color:#fff;border:1px solid #4de3ff;padding:12px;border-radius:8px;resize:vertical"></textarea>
+                    </div>
+                    
+                    <div>
+                        <label style="display:block;margin-bottom:8px;color:#8aa9c7;font-weight:bold">Especialidades</label>
+                        <input type="text" id="especialidades" placeholder="Ex: Cabelos Cacheados, Química Capilar, Restauração Capilar" style="width:100%;background:#111;color:#fff;border:1px solid #4de3ff;padding:12px;border-radius:8px">
+                    </div>
+                </div>
                 
                 <!-- Upload de Logo -->
                 <div style="margin-top:20px">
@@ -361,9 +481,10 @@
                     <div id="fotosMessage" style="margin-top:10px"></div>
                 </div>
                 
-                <button class="btn" onclick="salvarPersonalizacao()" style="width: 100%; background: linear-gradient(90deg, #00ff88, #00cc6a); color: #000; padding: 15px; font-size: 18px; margin-top: 20px;">
-                    💾 Salvar Personalização
+                <button class="btn" onclick="salvarPersonalizacaoCompleta()" style="width: 100%; background: linear-gradient(90deg, #00ff88, #00cc6a); color: #000; padding: 15px; font-size: 18px; margin-top: 20px;">
+                    💾 Salvar Personalização Completa
                 </button>
+                <div id="personalizacaoMessage" style="margin-top:15px"></div>
             </div>
         </section>
 
@@ -376,12 +497,17 @@
                     <button class="btn" onclick="pagarManutencao()" style="flex:1;background:linear-gradient(90deg,#00ff88,#00cc6a);color:#000">🔧 Manutenção Sistema - R$ 10,00/mês</button>
                 </div>
                 <button class="btn" onclick="abrirSitePersonalizado()" style="background:linear-gradient(90deg,#00ff88,#00cc6a);color:#000;margin-top:10px;width:100%" id="btnAbrirSite">🚀 Abrir Meu Site Personalizado</button>
+                <button class="btn" onclick="acessarDiagnosticoAvancado()" style="background:linear-gradient(90deg,#4de3ff,#6f7cff);color:#000;margin-top:10px;width:100%">🔍 Acessar Diagnóstico Avançado</button>
                 <div id="dominioMessage" style="margin-top:15px"></div>
-                <div id="sitePreview" style="margin-top:20px;display:none">
+                
+                <!-- Área de Preview Sempre Visível -->
+                <div id="sitePreview" style="margin-top:20px;background:rgba(77,227,255,0.1);padding:20px;border-radius:10px;border:1px solid rgba(77,227,255,0.3)">
                     <h3 style="color:#4de3ff;margin-bottom:15px">🌐 Preview do Seu Site</h3>
-                    <iframe id="siteFrame" style="width:100%;height:400px;border:2px solid #4de3ff;border-radius:8px;background:white" src="site-personalizado.html?timestamp=1" sandbox="allow-scripts allow-same-origin"></iframe>
+                    <p style="color:#8aa9c7;margin-bottom:15px">Monte seu site personalizado abaixo:</p>
+                    <iframe id="siteFrame" style="width:100%;height:400px;border:2px solid #4de3ff;border-radius:8px;background:white" src="site-personalizado.html?timestamp=1" sandbox="allow-scripts allow-same-origin allow-popups allow-modals"></iframe>
                     <div style="margin-top:15px;display:flex;gap:10px">
                         <button class="btn" onclick="atualizarPreview()" style="flex:1;background:linear-gradient(90deg,#00ff88,#00cc6a);color:#000">🔄 Atualizar Preview</button>
+                        <button class="btn" onclick="testarFotosPreview()" style="flex:1;background:linear-gradient(90deg,#ffaa00,#ff8800);color:#000">📸 Testar Fotos</button>
                     </div>
                 </div>
             </div>
@@ -451,7 +577,21 @@
                 <div style="display:flex;gap:15px;margin-bottom:20px;flex-wrap:wrap">
                     <div style="flex:1;min-width:200px">
                         <label style="display:block;margin-bottom:8px;color:#8aa9c7">WhatsApp</label>
-                        <input type="text" id="whatsapp" placeholder="5511999998888">
+                        <div style="display:flex;gap:10px">
+                            <select id="paisWhatsAppRedes" style="width:80px;background:#111;color:#fff;border:1px solid #4de3ff;padding:12px;border-radius:8px">
+                                <option value="+55" selected>🇧🇷 +55</option>
+                                <option value="+1">🇺🇸 +1</option>
+                                <option value="+351">🇵🇹 +351</option>
+                                <option value="+54">🇦🇷 +54</option>
+                                <option value="+56">🇨🇱 +56</option>
+                                <option value="+57">🇨🇴 +57</option>
+                                <option value="+598">🇺🇾 +598</option>
+                                <option value="+595">🇵🇾 +595</option>
+                                <option value="+593">🇪🇨 +593</option>
+                                <option value="+51">🇵🇪 +51</option>
+                            </select>
+                            <input type="text" id="whatsapp" placeholder="999998888" style="flex:1">
+                        </div>
                     </div>
                     <div style="flex:1;min-width:200px">
                         <label style="display:block;margin-bottom:8px;color:#8aa9c7">Facebook</label>
@@ -904,17 +1044,72 @@
             document.getElementById('senhaProfissional').value = '';
         }
         
-        // Salvar personalização
-        function salvarPersonalizacao() {
-            const titulo = document.getElementById('tituloSite').value.trim();
-            const descricao = document.getElementById('descricaoSalao').value.trim();
-            const endereco = document.getElementById('enderecoSalao').value.trim();
-            const horario = document.getElementById('horarioSalao').value.trim();
+        // Funções de formatação
+        function formatarCEP(input) {
+            let valor = input.value.replace(/\D/g, '');
+            if (valor.length > 5) {
+                valor = valor.substring(0, 5) + '-' + valor.substring(5, 8);
+            }
+            input.value = valor;
+        }
+        
+        // Salvar personalização completa
+        function salvarPersonalizacaoCompleta() {
+            // Validar campos obrigatórios
+            const camposObrigatorios = [
+                { id: 'nomeFantasia', nome: 'Nome Fantasia' },
+                { id: 'logradouro', nome: 'Logradouro' },
+                { id: 'numero', nome: 'Número' },
+                { id: 'bairro', nome: 'Bairro' },
+                { id: 'cep', nome: 'CEP' },
+                { id: 'cidade', nome: 'Cidade' },
+                { id: 'estado', nome: 'Estado' },
+                { id: 'diasFuncionamento', nome: 'Dias da Semana' },
+                { id: 'horarioComercial', nome: 'Horário Comercial' },
+                { id: 'servicosPrincipais', nome: 'Principais Serviços' }
+            ];
             
-            if (!titulo || !endereco) {
-                mostrarMensagem('❌ Preencha pelo menos Título e Endereço!', 'erro', 'dominioMessage');
+            for (let campo of camposObrigatorios) {
+                const elemento = document.getElementById(campo.id);
+                if (!elemento || !elemento.value.trim()) {
+                    mostrarMensagem(`❌ Campo obrigatório: ${campo.nome}`, 'erro', 'personalizacaoMessage');
+                    elemento.focus();
+                    return;
+                }
+            }
+            
+            // Validar CEP
+            const cep = document.getElementById('cep').value;
+            if (cep.length !== 9 || !cep.includes('-')) {
+                mostrarMensagem('❌ CEP inválido! Formato correto: 00000-000', 'erro', 'personalizacaoMessage');
+                document.getElementById('cep').focus();
                 return;
             }
+            
+            // Montar endereço completo
+            const enderecoCompleto = `${document.getElementById('logradouro').value}, ${document.getElementById('numero').value}` +
+                                   (document.getElementById('complemento').value ? `, ${document.getElementById('complemento').value}` : '') +
+                                   `, ${document.getElementById('bairro').value}, ${document.getElementById('cidade').value} - ${document.getElementById('estado').value}, ${cep}`;
+            
+            // Montar dados completos
+            const dadosCompletos = {
+                nomeFantasia: document.getElementById('nomeFantasia').value.trim(),
+                razaoSocial: document.getElementById('razaoSocial').value.trim(),
+                descricao: document.getElementById('descricaoProfissional').value.trim(),
+                endereco: enderecoCompleto,
+                logradouro: document.getElementById('logradouro').value.trim(),
+                numero: document.getElementById('numero').value.trim(),
+                complemento: document.getElementById('complemento').value.trim(),
+                bairro: document.getElementById('bairro').value.trim(),
+                cep: cep,
+                cidade: document.getElementById('cidade').value.trim(),
+                estado: document.getElementById('estado').value,
+                diasFuncionamento: document.getElementById('diasFuncionamento').value,
+                horario: document.getElementById('horarioComercial').value.trim(),
+                servicos: document.getElementById('servicosPrincipais').value.trim(),
+                especialidades: document.getElementById('especialidades').value.trim(),
+                timestamp: new Date().toISOString()
+            };
             
             // Obter preços das categorias fixas
             const precosFixos = JSON.parse(localStorage.getItem('precosCategoriasFixas') || '{}');
@@ -938,18 +1133,26 @@
                 }
             ];
             
+            // Dados para o site personalizado
             const dadosSite = {
-                titulo: titulo || 'Meu Salão',
-                descricao: descricao || 'Salão Profissional',
-                endereco: endereco || 'Endereço não informado',
-                horario: horario || 'Segunda a Sábado',
+                titulo: dadosCompletos.nomeFantasia,
+                descricao: dadosCompletos.descricao,
+                endereco: dadosCompletos.endereco,
+                horario: `${dadosCompletos.diasFuncionamento} das ${dadosCompletos.horario}`,
                 categoriasFixas: categoriasFixas,
                 mostrarCategoriasFixas: localStorage.getItem('mostrarCategoriasFixas') !== 'false',
-                dataAtualizacao: new Date().toISOString()
+                dataAtualizacao: new Date().toISOString(),
+                dadosCompletos: dadosCompletos
             };
             
+            // Salvar no localStorage
             localStorage.setItem('dadosSite', JSON.stringify(dadosSite));
-            mostrarMensagem('✅ Personalização salva com sucesso!', 'sucesso', 'dominioMessage');
+            localStorage.setItem('dadosCompletosSalao', JSON.stringify(dadosCompletos));
+            
+            mostrarMensagem('✅ Personalização completa salva com sucesso!', 'sucesso', 'personalizacaoMessage');
+            
+            // Atualizar preview
+            setTimeout(atualizarPreview, 1000);
         }
         
         // Função para forçar liberação total de acesso
@@ -1293,12 +1496,20 @@ WhatsApp: ${whatsappFormatado}` : ''}`);
         // Funções de redes sociais
         function salvarRedesSociais() {
             const whatsapp = document.getElementById('whatsapp').value.trim();
+            const codigoPais = document.getElementById('paisWhatsAppRedes').value;
             const facebook = document.getElementById('facebook').value.trim();
             const instagram = document.getElementById('instagram').value.trim();
             const outraRede = document.getElementById('outraRede').value.trim();
             
+            // Formatar número do WhatsApp com código do país
+            let whatsappFormatado = '';
+            if (whatsapp) {
+                const numeroLimpo = whatsapp.replace(/\D/g, '');
+                whatsappFormatado = codigoPais + numeroLimpo;
+            }
+            
             const redes = {
-                whatsapp: whatsapp,
+                whatsapp: whatsappFormatado, // Usar número formatado
                 facebook: facebook,
                 instagram: instagram,
                 outraRede: outraRede
@@ -1354,13 +1565,82 @@ WhatsApp: ${whatsappFormatado}` : ''}`);
         
         // Funções de site personalizado
         function abrirSitePersonalizado() {
-            window.open('site-personalizado.html', '_blank');
+            // Verificar se acesso já foi liberado
+            const acessoLiberado = localStorage.getItem('acessoSiteLiberado') === 'true' || 
+                                 localStorage.getItem('sitePersonalizadoAprovado') === 'true';
+            
+            if (acessoLiberado) {
+                // Acesso liberado - abrir site real
+                window.open('site-personalizado.html', '_blank');
+            } else {
+                // Acesso bloqueado - mostrar aviso e redirecionar
+                alert(`⚠️ ATENÇÃO: Acesso Bloqueado!
+
+Para acessar seu site personalizado, você precisa:
+
+1. Realizar o pagamento via PIX
+2. Enviar o comprovante no Diagnóstico Avançado
+3. Aguardar aprovação do comprovante
+
+Clique em "OK" para ser redirecionado ao Diagnóstico Avançado.`);
+                
+                // Redirecionar para diagnóstico avançado
+                window.location.href = 'diagnostico-avançado-de-comprovante.html';
+            }
+        }
+        
+        // Função para acessar diagnóstico avançado diretamente
+        function acessarDiagnosticoAvancado() {
+            window.location.href = 'diagnostico-avançado-de-comprovante.html';
+        }
+        
+        // Garantir que o preview esteja sempre visível
+        function garantirPreviewVisivel() {
+            const sitePreview = document.getElementById('sitePreview');
+            if (sitePreview) {
+                sitePreview.style.display = 'block';
+                console.log('✅ Preview ativado automaticamente');
+            }
+        }
+        
+        // Ativar preview ao carregar a página
+        window.addEventListener('load', function() {
+            setTimeout(garantirPreviewVisivel, 500);
+        });
+        
+        // Função para testar se fotos aparecem no preview
+        function testarFotosPreview() {
+            const fotosSalvas = JSON.parse(localStorage.getItem('fotosServicos') || '[]');
+            
+            console.log('=== TESTE DE FOTOS NO PREVIEW ===');
+            console.log('Fotos salvas no localStorage:', fotosSalvas.length);
+            console.log('Lista de fotos:', fotosSalvas);
+            
+            if (fotosSalvas.length === 0) {
+                alert('❌ Nenhuma foto encontrada!\n\nVá na seção "Galeria de Serviços" e adicione algumas fotos primeiro.');
+                return;
+            }
+            
+            // Atualizar preview
+            atualizarPreview();
+            
+            alert(`✅ Teste iniciado!
+
+Encontradas ${fotosSalvas.length} fotos salvas.
+
+O preview será atualizado. Verifique se a seção "📸 Nossos Trabalhos" aparece no site personalizado.`);
+            
+            // Abrir console para ver logs
+            console.log('💡 Abra o Console (F12) para ver detalhes do carregamento das fotos');
         }
         
         function atualizarPreview() {
             const frame = document.getElementById('siteFrame');
             if (frame) {
-                frame.src = 'site-personalizado.html?timestamp=' + new Date().getTime();
+                // Forçar recarga com novo timestamp e parâmetros
+                const timestamp = new Date().getTime();
+                frame.src = `site-personalizado.html?timestamp=${timestamp}&perms=sandbox-full`;
+                console.log('🔄 Preview atualizado com permissões expandidas');
             }
         }
         
@@ -1450,20 +1730,45 @@ Copie manualmente a chave acima e envie o comprovante via Diagnóstico Avançado
             // Carregar redes sociais salvas
             const redesSalvas = JSON.parse(localStorage.getItem('redesSociais') || '{}');
             if (Object.keys(redesSalvas).length > 0) {
-                document.getElementById('whatsapp').value = redesSalvas.whatsapp || '';
+                // Extrair código do país e número do WhatsApp
+                if (redesSalvas.whatsapp) {
+                    const whatsappCompleto = redesSalvas.whatsapp;
+                    if (whatsappCompleto.startsWith('+55')) {
+                        document.getElementById('paisWhatsAppRedes').value = '+55';
+                        document.getElementById('whatsapp').value = whatsappCompleto.substring(3);
+                    } else if (whatsappCompleto.startsWith('+1')) {
+                        document.getElementById('paisWhatsAppRedes').value = '+1';
+                        document.getElementById('whatsapp').value = whatsappCompleto.substring(2);
+                    } else {
+                        // Para outros códigos, manter o +55 como padrão
+                        document.getElementById('paisWhatsAppRedes').value = '+55';
+                        document.getElementById('whatsapp').value = whatsappCompleto.replace(/\D/g, '');
+                    }
+                }
                 document.getElementById('facebook').value = redesSalvas.facebook || '';
                 document.getElementById('instagram').value = redesSalvas.instagram || '';
                 document.getElementById('outraRede').value = redesSalvas.outraRede || '';
                 atualizarIconesFlutuantes(redesSalvas);
             }
             
-            // Carregar dados do site
-            const dadosSite = JSON.parse(localStorage.getItem('dadosSite') || '{}');
-            if (Object.keys(dadosSite).length > 0) {
-                document.getElementById('tituloSite').value = dadosSite.titulo || '';
-                document.getElementById('descricaoSalao').value = dadosSite.descricao || '';
-                document.getElementById('enderecoSalao').value = dadosSite.endereco || '';
-                document.getElementById('horarioSalao').value = dadosSite.horario || '';
+            // Carregar dados completos do salão
+            const dadosCompletos = JSON.parse(localStorage.getItem('dadosCompletosSalao') || '{}');
+            if (Object.keys(dadosCompletos).length > 0) {
+                document.getElementById('nomeFantasia').value = dadosCompletos.nomeFantasia || '';
+                document.getElementById('razaoSocial').value = dadosCompletos.razaoSocial || '';
+                document.getElementById('descricaoProfissional').value = dadosCompletos.descricao || '';
+                document.getElementById('logradouro').value = dadosCompletos.logradouro || '';
+                document.getElementById('numero').value = dadosCompletos.numero || '';
+                document.getElementById('complemento').value = dadosCompletos.complemento || '';
+                document.getElementById('bairro').value = dadosCompletos.bairro || '';
+                document.getElementById('cep').value = dadosCompletos.cep || '';
+                document.getElementById('cidade').value = dadosCompletos.cidade || '';
+                document.getElementById('estado').value = dadosCompletos.estado || '';
+                document.getElementById('diasFuncionamento').value = dadosCompletos.diasFuncionamento || '';
+                document.getElementById('horarioComercial').value = dadosCompletos.horario || '';
+                document.getElementById('servicosPrincipais').value = dadosCompletos.servicos || '';
+                document.getElementById('especialidades').value = dadosCompletos.especialidades || '';
+                console.log('✅ Dados completos do salão carregados');
             }
             
             // Carregar categorias personalizadas

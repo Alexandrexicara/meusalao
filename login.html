@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Salão Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #001122 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .login-container {
+            background: rgba(30, 30, 40, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(77, 227, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-header h1 {
+            color: #4de3ff;
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(77, 227, 255, 0.5);
+        }
+        
+        .login-header p {
+            color: #8aa9c7;
+            font-size: 16px;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #8aa9c7;
+            font-weight: 500;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(77, 227, 255, 0.3);
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #4de3ff;
+            box-shadow: 0 0 15px rgba(77, 227, 255, 0.3);
+        }
+        
+        .input-group input::placeholder {
+            color: #666;
+        }
+        
+        .btn-login {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(90deg, #4de3ff, #6f7cff);
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+        
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(77, 227, 255, 0.4);
+        }
+        
+        .btn-voltar {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #8aa9c7;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+        
+        .btn-voltar:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        
+        .mensagem {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .mensagem.sucesso {
+            background: rgba(0, 255, 136, 0.2);
+            border: 1px solid #00ff88;
+            color: #00ff88;
+        }
+        
+        .mensagem.erro {
+            background: rgba(255, 68, 68, 0.2);
+            border: 1px solid #ff4444;
+            color: #ff4444;
+        }
+        
+        .credenciais-padrao {
+            background: rgba(77, 227, 255, 0.1);
+            border: 1px solid rgba(77, 227, 255, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+        
+        .credenciais-padrao h3 {
+            color: #4de3ff;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .credenciais-padrao p {
+            color: #8aa9c7;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .credenciais-padrao code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 3px 8px;
+            border-radius: 5px;
+            color: #4de3ff;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1>🔐 Login</h1>
+            <p>Acesse sua conta do Salão Digital</p>
+        </div>
+        
+        <div id="mensagemLogin"></div>
+        
+        <form id="formLogin">
+            <div class="input-group">
+                <label for="email">📧 Email</label>
+                <input type="email" id="email" placeholder="seu@email.com" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="senha">🔒 Senha</label>
+                <input type="password" id="senha" placeholder="Digite sua senha" required>
+            </div>
+            
+            <button type="submit" class="btn-login"> Entrar</button>
+        </form>
+        
+        <a href="index.html" class="btn-voltar">← Voltar para Cadastro</a>
+        
+        <div class="credenciais-padrao">
+            <h3>🔑 Credenciais Padrão</h3>
+          
+        </div>
+    </div>
+
+    <script>
+        // Verificar se usuário já está logado
+        if (localStorage.getItem('usuarioLogado') === 'true') {
+            window.location.href = 'index.html';
+        }
+        
+        document.getElementById('formLogin').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const senha = document.getElementById('senha').value;
+            const mensagemDiv = document.getElementById('mensagemLogin');
+            
+            // Verificar credenciais padrão
+            const credenciaisPadrao = (email === 'admin@salaodigital.com' && senha === 'salao123');
+            
+            if (credenciaisPadrao) {
+                // Salvar login
+                localStorage.setItem('usuarioLogado', 'true');
+                localStorage.setItem('emailUsuario', email);
+                
+                // Mostrar mensagem de sucesso
+                mensagemDiv.innerHTML = '<div class="mensagem sucesso">✅ Login realizado com sucesso! Redirecionando...</div>';
+                
+                // Redirecionar após 1 segundo
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1000);
+                
+            } else {
+                // Mostrar erro
+                mensagemDiv.innerHTML = '<div class="mensagem erro">❌ Email ou senha incorretos!</div>';
+                
+                // Limpar campos
+                document.getElementById('senha').value = '';
+                document.getElementById('email').focus();
+            }
+        });
+        
+        // Foco no primeiro campo ao carregar
+        window.addEventListener('load', () => {
+            document.getElementById('email').focus();
+        });
+    </script>
+</body>
+</html>
