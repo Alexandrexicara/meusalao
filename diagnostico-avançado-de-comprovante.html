@@ -1294,8 +1294,31 @@ ${typeof conteudo === 'object' ? JSON.stringify(conteudo, null, 2) : conteudo}
             
             // Adicionar evento de clique ao botão de continuação
             btnAcesso.onclick = () => {
-              // Redirecionar para o site personalizado
-              window.location.href = 'site-personalizado.html';
+              console.log('👑 FORÇANDO LIBERAÇÃO TOTAL DO ADMIN...');
+              
+              // FORÇAR TODAS FLAGS DE ACESSO
+              localStorage.setItem('acessoSiteLiberado', 'true');
+              localStorage.setItem('sitePersonalizadoAprovado', 'true');
+              localStorage.setItem('acessoPermanenteLiberado', 'true');
+              localStorage.setItem('pagamentoConfirmado', 'true');
+              localStorage.setItem('adminLiberado', 'true');
+              
+              // Enviar mensagem para index.html
+              if (window.opener) {
+                window.opener.postMessage({
+                  tipo: 'sincronizar-acesso-admin',
+                  adminLiberado: 'true',
+                  acessoSiteLiberado: 'true',
+                  sitePersonalizadoAprovado: 'true',
+                  acessoPermanenteLiberado: 'true',
+                  pagamentoConfirmado: 'true'
+                }, '*');
+              }
+              
+              console.log('✅ ADMIN LIBERADO - REDIRECIONANDO PARA PAINEL ADMIN...');
+              
+              // REDIRECIONAR PARA PAINEL ADMIN (INDEX.HTML)
+              window.location.href = 'index.html';
             };
           }
           
@@ -1488,9 +1511,9 @@ ${typeof conteudo === 'object' ? JSON.stringify(conteudo, null, 2) : conteudo}
           `;
         }
         
-        // Redirecionar para index.html (PAINEL ADMIN) após 2 segundos
+        // Redirecionar para PAINEL ADMIN (index.html) após 2 segundos
         setTimeout(() => {
-          console.log('➡️ REDIRECIONANDO PARA PAINEL ADMIN...');
+          console.log('➡️ REDIRECIONANDO PARA PAINEL ADMIN PARA LIBERAR ACESSO...');
           window.location.href = 'index.html';
         }, 2000);
       }

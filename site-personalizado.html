@@ -134,7 +134,7 @@
     <section>
         <div class="card">
             <h2 style="color: #4de3ff; text-align: center; margin-bottom: 25px;">✂️ Nossos Serviços</h2>
-            <div class="services-grid" id="servicosGrid">
+            <div class="services-grid" id="servicosGrid" style="display: grid !important; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important; gap: 20px !important; margin-top: 25px !important; visibility: visible !important; opacity: 1 !important;">
                 <!-- Serviços serão carregados dinamicamente -->
             </div>
         </div>
@@ -318,8 +318,10 @@
             
             const mostrarFixas = deveMostrarCategoriasFixas();
             
-            // Limpar opções
+            // Limpar opções mantendo o onchange
+            const currentValue = select.value;
             select.innerHTML = '';
+            select.onchange = function() { toggleOutrosPublico(this); };
             
             if (mostrarFixas) {
                 // Adicionar categorias fixas
@@ -338,11 +340,21 @@
             optionOutros.textContent = 'Outros';
             select.appendChild(optionOutros);
             
+            // Restaurar valor selecionado
+            if (currentValue) {
+                select.value = currentValue;
+                if (currentValue === 'Outros') {
+                    toggleOutrosPublico(select);
+                }
+            }
+            
             // Se não mostrar fixas e só tiver "Outros", selecionar automaticamente
             if (!mostrarFixas && select.options.length === 1) {
                 select.selectedIndex = 0;
                 toggleOutrosPublico(select);
             }
+            
+            console.log('✅ Select de agendamento atualizado com', select.options.length, 'opções');
         }
 
         function confirmarAgendamentoPublico() {
@@ -413,6 +425,19 @@
             let agendamentos = JSON.parse(localStorage.getItem('agendamentos') || '[]');
             agendamentos.push(agendamento);
             localStorage.setItem('agendamentos', JSON.stringify(agendamentos));
+
+            // Tentar sincronizar com admin (contexto pai)
+            try {
+                if (window.parent && window.parent !== window) {
+                    window.parent.postMessage({
+                        tipo: 'novo-agendamento',
+                        agendamento: agendamento
+                    }, '*');
+                    console.log('📤 Agendamento enviado para admin');
+                }
+            } catch (e) {
+                console.log('⚠️ Não foi possível sincronizar com admin:', e.message);
+            }
 
             // Atualizar agenda pública
             atualizarAgendaPublica(agendamento);
@@ -702,6 +727,14 @@ Copie o endereço acima e cole no Google Maps para obter direções.`);
             // Carregar todos os serviços (com delay para garantir carregamento do DOM)
             setTimeout(() => {
                 carregarTodosServicos();
+                
+                // Carregar serviços personalizados para o agendamento
+                carregarServicosPersonalizadosPublico();
+                
+                // Atualizar select de agendamento
+                atualizarSelectAgendamento();
+                
+                console.log('✅ Todos serviços e categorias carregados');
             }, 100);
             
             // Carregar serviços personalizados
@@ -854,6 +887,47 @@ Copie o endereço acima e cole no Google Maps para obter direções.`);
             
             console.log('HTML gerado:', htmlServicos);
             container.innerHTML = htmlServicos;
+            
+            // FORÇAR VISIBILIDADE E VERIFICAÇÃO
+            console.log('🔍 Forçando visibilidade dos serviços...');
+            
+            // Garantir que o container pai esteja visível
+            const sectionPai = container.closest('section');
+            if (sectionPai) {
+                sectionPai.style.display = 'block';
+                sectionPai.style.visibility = 'visible';
+                sectionPai.style.opacity = '1';
+                console.log('🔧 Section pai forçada para visível');
+            }
+            
+            // Forçar estilo do container
+            container.style.display = 'grid';
+            container.style.gridTemplateColumns = 'repeat(auto-fit, minmax(250px, 1fr))';
+            container.style.gap = '20px';
+            container.style.marginTop = '25px';
+            
+            // Verificar se os cards foram criados
+            const cardsCriados = container.querySelectorAll('.service-card');
+            console.log('📊 Cards criados:', cardsCriados.length);
+            
+            if (cardsCriados.length > 0) {
+                // Adicionar animação de fade-in
+                cardsCriados.forEach((card, index) => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'all 0.3s ease';
+                    
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, index * 100);
+                });
+                
+                console.log('✅ Serviços renderizados e animados com sucesso!');
+            } else {
+                console.error('❌ Nenhum card foi criado!');
+            }
+            
             console.log('=== FIM DEBUG ===');
         }
     </script>

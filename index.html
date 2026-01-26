@@ -1379,16 +1379,57 @@ WhatsApp: ${whatsappFormatado}` : ''}`);
         
         function carregarAgendamentosAdmin() {
             console.log('🔄 Carregando agenda do admin...');
-            const lista = document.getElementById('listaAgendamentos');
+            
+            // Primeiro carregar agendamentos locais
+            let agendamentos = JSON.parse(localStorage.getItem('agendamentos') || '[]');
+            console.log('📊 Agendamentos locais:', agendamentos.length);
+            
+            // Tentar sincronizar com site personalizado
+            try {
+                const frame = document.getElementById('siteFrame');
+                if (frame && frame.contentWindow) {
+                    const agendamentosSite = JSON.parse(frame.contentWindow.localStorage.getItem('agendamentos') || '[]');
+                    console.log('📊 Agendamentos do site:', agendamentosSite.length);
                     
+                    if (agendamentosSite.length > 0) {
+                        // Mesclar agendamentos (evitar duplicatas)
+                        const agendamentosUnicos = [...agendamentos];
+                        let novosAdicionados = 0;
+                        
+                        agendamentosSite.forEach(agendamentoSite => {
+                            const existe = agendamentosUnicos.some(a => 
+                                (a.cliente === agendamentoSite.cliente || a.nome === agendamentoSite.cliente) &&
+                                a.data === agendamentoSite.data && 
+                                a.hora === agendamentoSite.hora &&
+                                (a.servico === agendamentoSite.servico || a.categoria === agendamentoSite.servico)
+                            );
+                            
+                            if (!existe) {
+                                agendamentosUnicos.push(agendamentoSite);
+                                novosAdicionados++;
+                            }
+                        });
+                        
+                        if (novosAdicionados > 0) {
+                            agendamentos = agendamentosUnicos;
+                            // Salvar agendamentos mesclados
+                            localStorage.setItem('agendamentos', JSON.stringify(agendamentos));
+                            console.log(`🔄 ${novosAdicionados} novos agendamentos sincronizados do site`);
+                        }
+                    }
+                }
+            } catch (e) {
+                console.log('⚠️ Não foi possível acessar agendamentos do site:', e.message);
+            }
+            
+            const lista = document.getElementById('listaAgendamentos');
             if (!lista) {
                 console.error('❌ Elemento #listaAgendamentos não encontrado!');
                 return;
             }
-                    
-            const agendamentos = JSON.parse(localStorage.getItem('agendamentos') || '[]');
-            console.log('📊 Total de agendamentos:', agendamentos.length);
-                    
+            
+            console.log('📊 Total de agendamentos a exibir:', agendamentos.length);
+            
             if (agendamentos.length === 0) {
                 lista.innerHTML = '<p style="text-align:center;color:#8aa9c7">Nenhum agendamento registrado</p>';
                 console.log('📭 Nenhum agendamento encontrado');
@@ -1658,11 +1699,18 @@ Clique em "OK" para ser redirecionado ao Diagnóstico Avançado.`);
                 if (elemento) {
                     elemento.style.display = 'block';
                     elemento.style.visibility = 'visible';
+                    elemento.style.opacity = '1';
+                    console.log(`✅ Elemento ${id} forçado para visível`);
                 }
             });
             
             // Garantir que o preview funcione
             setTimeout(garantirPreviewVisivel, 100);
+            
+            // Habilitar funcionalidades pagas
+            habilitarFuncionalidadesPagas();
+            
+            console.log('✅ MODO ADMIN COMPLETO ATIVADO');
         }
         function garantirPreviewVisivel() {
             const sitePreview = document.getElementById('sitePreview');
@@ -1698,6 +1746,32 @@ Clique em "OK" para ser redirecionado ao Diagnóstico Avançado.`);
                     mostrarPainelAdminCompleto();
                     console.log('✅ ADMIN LIBERADO VIA POSTMESSAGE - TODOS PRIVILÉGIOS ATIVADOS');
                 }, 100);
+            }
+            
+            // Nova mensagem para receber agendamentos do site
+            if (event.data && event.data.tipo === 'novo-agendamento') {
+                console.log('📥 Recebendo novo agendamento do site:', event.data.agendamento);
+                
+                // Adicionar ao localStorage do admin
+                let agendamentos = JSON.parse(localStorage.getItem('agendamentos') || '[]');
+                
+                // Verificar se já existe para evitar duplicatas
+                const existe = agendamentos.some(a => 
+                    (a.cliente === event.data.agendamento.cliente || a.nome === event.data.agendamento.cliente) &&
+                    a.data === event.data.agendamento.data &&
+                    a.hora === event.data.agendamento.hora
+                );
+                
+                if (!existe) {
+                    agendamentos.push(event.data.agendamento);
+                    localStorage.setItem('agendamentos', JSON.stringify(agendamentos));
+                    console.log('✅ Novo agendamento adicionado ao admin');
+                    
+                    // Atualizar visualização
+                    carregarAgendamentosAdmin();
+                } else {
+                    console.log('⚠️ Agendamento já existe, ignorando duplicata');
+                }
             }
         });
         
