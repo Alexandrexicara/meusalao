@@ -836,6 +836,10 @@
             document.getElementById('precoCategoria').value = '';
             
             atualizarListaCategorias();
+            
+            // ATUALIZAR DROPDOWNS AUTOMATICAMENTE
+            carregarCategoriasPersonalizadas();
+            
             mostrarMensagem('✅ Categoria adicionada com sucesso!', 'sucesso', 'fotosMessage');
         }
         
@@ -1775,6 +1779,67 @@ O preview será atualizado. Verifique se a seção "📸 Nossos Trabalhos" apare
             console.log('💡 Abra o Console (F12) para ver detalhes do carregamento das fotos');
         }
         
+        // Função para carregar categorias personalizadas
+        function carregarCategoriasPersonalizadas() {
+            const categoriasSalvas = JSON.parse(localStorage.getItem('categoriasPersonalizadas') || '[]');
+            
+            console.log('📊 Categorias personalizadas encontradas:', categoriasSalvas.length);
+            
+            if (categoriasSalvas.length > 0) {
+                // Adicionar ao dropdown de categorias
+                const categoriaSelect = document.getElementById('categoriaServico');
+                if (categoriaSelect) {
+                    // Limpar opções personalizadas antigas (exceto as padrão)
+                    const opcoesPadrao = ['Corte Masculino', 'Corte Feminino', 'Barba', 'Sobrancelha'];
+                    Array.from(categoriaSelect.options).forEach(option => {
+                        if (!opcoesPadrao.includes(option.value)) {
+                            option.remove();
+                        }
+                    });
+                    
+                    // Adicionar categorias personalizadas
+                    categoriasSalvas.forEach((categoria, index) => {
+                        const option = document.createElement('option');
+                        option.value = categoria.nome;
+                        option.textContent = `${categoria.nome} - R$ ${categoria.preco}`;
+                        categoriaSelect.appendChild(option);
+                        console.log(`➕ Categoria adicionada: ${categoria.nome} (R$ ${categoria.preco})`);
+                    });
+                    
+                    console.log('✅ Categorias personalizadas carregadas no dropdown');
+                }
+                
+                // Também atualizar o formulário de agendamento se estiver aberto
+                atualizarDropdownAgendamento(categoriasSalvas);
+            } else {
+                console.log('⚠️ Nenhuma categoria personalizada encontrada');
+            }
+        }
+        
+        // Função para atualizar dropdown no formulário de agendamento
+        function atualizarDropdownAgendamento(categoriasSalvas) {
+            const categoriaAgendamento = document.getElementById('categoriaAgendamento');
+            if (categoriaAgendamento) {
+                // Limpar opções personalizadas
+                const opcoesPadrao = ['Corte Masculino', 'Corte Feminino', 'Barba', 'Sobrancelha', 'Outros'];
+                Array.from(categoriaAgendamento.options).forEach(option => {
+                    if (!opcoesPadrao.includes(option.value)) {
+                        option.remove();
+                    }
+                });
+                
+                // Adicionar categorias personalizadas
+                categoriasSalvas.forEach(categoria => {
+                    const option = document.createElement('option');
+                    option.value = categoria.nome;
+                    option.textContent = `${categoria.nome} - R$ ${categoria.preco}`;
+                    categoriaAgendamento.appendChild(option);
+                });
+                
+                console.log('✅ Dropdown de agendamento atualizado com categorias personalizadas');
+            }
+        }
+        
         function atualizarPreview() {
             const frame = document.getElementById('siteFrame');
             if (frame) {
@@ -1867,6 +1932,10 @@ Copie manualmente a chave acima e envie o comprovante via Diagnóstico Avançado
             // Carregar agendamentos
             console.log('📥 Iniciando carregamento de agendamentos...');
             carregarAgendamentosAdmin();
+            
+            // Carregar categorias personalizadas
+            console.log('📂 Carregando categorias personalizadas...');
+            carregarCategoriasPersonalizadas();
             
             // Carregar redes sociais salvas
             const redesSalvas = JSON.parse(localStorage.getItem('redesSociais') || '{}');
