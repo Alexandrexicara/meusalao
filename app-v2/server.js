@@ -110,8 +110,8 @@ app.post("/api/bookings",auth,asyncRoute(async(req,res)=>{
   }
   const duration=service?.duration_minutes||30;
   const overlap=await pool.query(
-    "SELECT 1 FROM bookings WHERE business_id=$1 AND status IN ('pending','confirmed') AND starts_at < $3::timestamptz + ($4::int * interval '1 minute') AND starts_at + (duration_minutes * interval '1 minute') > $3::timestamptz LIMIT 1",
-    [b,serviceId||null,start.toISOString(),duration]
+    "SELECT 1 FROM bookings WHERE business_id=$1 AND status IN ('pending','confirmed') AND starts_at < $2::timestamptz + ($3::int * interval '1 minute') AND starts_at + (duration_minutes * interval '1 minute') > $2::timestamptz LIMIT 1",
+    [b,start.toISOString(),duration]
   );
   if(overlap.rowCount) return res.status(409).json({error:"Já existe um agendamento nesse horário. Escolha outro horário."});
   const client=await pool.query(
