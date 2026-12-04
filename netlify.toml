@@ -1,9 +1,9 @@
 "$schema" = "https://open-api.netlify.com/netlify.schema.json"
 
 [build]
-  publish = "app-v2/public"
+  publish = "."
 
-# Encaminha as chamadas da interface para a API hospedada no Render.
+# Encaminha as chamadas da API para o backend no Render.
 [[redirects]]
   from = "/api/*"
   to = "https://meusalao.onrender.com/api/:splat"
