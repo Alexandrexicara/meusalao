@@ -23,3 +23,18 @@ footer{margin-top:34px!important;padding:26px 22px!important;text-align:center!i
 .login-container,.authcard{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:22px!important;box-shadow:var(--shadow)!important}.login-header h1,.authbrand{color:var(--orange-dark)!important;text-shadow:none!important}.login-header p,.login-container label{color:var(--muted)!important}.login-container button,.login-container .btn{background:linear-gradient(135deg,#ff8a24,#ff5b00)!important;color:#fff!important;border:0!important;border-radius:11px!important}.login-container a{color:var(--orange-dark)!important}
 .services-grid,.gallery{gap:18px!important}.service-card,.gallery-item{background:#fff!important;border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:var(--shadow)!important}#siteFrame{border:2px solid #ef9b62!important;border-radius:14px!important}
 @media(max-width:760px){.container{width:min(100% - 22px,1320px)!important;margin:11px auto!important}header{padding:26px 18px!important;border-radius:18px!important}header h1{font-size:2rem!important}.card{padding:19px!important;border-radius:16px!important}section{padding:12px 0!important}header>div:last-child{gap:10px!important}header a,header button{width:100%!important;justify-content:center!important}.social-float{right:8px;gap:9px}.social-icon{width:42px;height:42px;border-radius:13px!important}.social-icon svg{width:21px!important;height:21px!important}}
+
+/* Ajustes compartilhados entre login e site público */
+.social-link{width:48px!important;height:48px!important;border-radius:15px!important;border:2px solid rgba(255,255,255,.9)!important;box-shadow:0 5px 14px rgba(45,25,10,.18)!important;transition:transform .2s ease,box-shadow .2s ease!important}
+.social-link:hover{transform:translateY(-3px) scale(1.05)!important;box-shadow:0 8px 20px rgba(45,25,10,.25)!important}
+.social-link.whatsapp{background:#20bd62!important}.social-link.facebook{background:#1877f2!important}.social-link.instagram{background:linear-gradient(135deg,#7b35b8,#e13c78,#ff9a36)!important}
+.social-link svg,.social-icon svg{width:24px!important;height:24px!important;fill:#fff!important}
+body>section[style*="background"]{background:#fff8f2!important;border:1px solid var(--line)!important;box-shadow:var(--shadow)!important}
+.login-page{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:18px!important}
+.login-page>.login-site-header,.login-page>footer{width:min(100%,450px)!important;margin:0!important}
+.login-page>.login-site-header{padding:22px 18px!important;border-radius:18px!important}
+.login-page>.login-site-header h1{font-size:1.65rem!important;margin:0 0 6px!important}
+.login-page>.login-site-header p{margin:0!important;font-size:.95rem!important}
+.login-page>.login-container{width:min(100%,450px)!important;padding:30px!important}
+.login-page>footer{padding:17px!important;font-size:.85rem!important}
+@media(max-width:760px){.login-page{padding:12px!important}.login-page>.login-container{padding:22px!important}.social-link{width:42px!important;height:42px!important}}
