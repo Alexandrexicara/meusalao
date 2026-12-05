@@ -170,6 +170,21 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="tema-profissional.css">
+    <script>
+        (function () {
+            const params = new URLSearchParams(window.location.search);
+            const pagina = params.get('pagina') || 'inicio';
+            const paginasValidas = ['inicio', 'criar-site', 'agendamentos', 'redes-sociais'];
+            document.documentElement.dataset.pagina = paginasValidas.includes(pagina) ? pagina : 'inicio';
+            const titulos = {
+                inicio: 'Início e cadastro',
+                'criar-site': 'Criar meu site',
+                agendamentos: 'Agendamentos',
+                'redes-sociais': 'Redes sociais'
+            };
+            document.title = titulos[document.documentElement.dataset.pagina] + ' - Meu Salão Mundial';
+        })();
+    </script>
 </head>
 <body>
     <div class="container">
@@ -181,6 +196,15 @@
             
             <h1 style="color:#4de3ff;margin:20px 0;font-size:2.8rem;text-shadow:0 0 10px rgba(77,227,255,0.5)">💈 Meu Salão Mundial</h1>
             <p style="color:#8aa9c7;font-size:1.2rem;margin:15px 0">Sistema Profissional de Gerenciamento de Salões</p>
+            
+            <nav class="salon-main-nav" aria-label="Navegação principal">
+                <a href="index.html?pagina=inicio" data-nav="inicio">Início / Cadastro</a>
+                <a href="index.html?pagina=criar-site" data-nav="criar-site">Criar meu site</a>
+                <a href="index.html?pagina=agendamentos" data-nav="agendamentos">Agendamentos</a>
+                <a href="index.html?pagina=redes-sociais" data-nav="redes-sociais">Redes sociais</a>
+                <a href="site-personalizado.html" target="_blank" rel="noopener">Ver exemplo do site</a>
+            </nav>
+
             
             <!-- Informações do Criador -->
             <div style="margin:25px 0;padding:15px;background:rgba(77,227,255,0.1);border-radius:10px;border:1px solid rgba(77,227,255,0.3);display:inline-block">
@@ -696,20 +720,17 @@
         
         // Funções para serviços no topo
         function agendarServico(servico) {
-            // Preencher automaticamente o formulário de agendamento
-            document.getElementById('categoriaServico').value = servico;
-            
-            // Scroll para a seção de agendamento
-            document.querySelector('section:nth-child(4) .card').scrollIntoView({
-                behavior: 'smooth'
-            });
-            
-            // Destacar o campo
+            const paginaAtual = document.documentElement.dataset.pagina || 'inicio';
+            if (paginaAtual !== 'agendamentos') {
+                window.location.href = 'index.html?pagina=agendamentos&servico=' + encodeURIComponent(servico);
+                return;
+            }
             const campo = document.getElementById('categoriaServico');
-            campo.style.boxShadow = '0 0 20px rgba(0, 255, 136, 0.5)';
-            setTimeout(() => {
-                campo.style.boxShadow = '';
-            }, 2000);
+            if (!campo) return;
+            campo.value = servico;
+            campo.focus();
+            campo.style.boxShadow = '0 0 0 4px rgba(124,58,237,.22)';
+            setTimeout(() => { campo.style.boxShadow = ''; }, 1800);
         }
         
         function carregarServicosPersonalizadosTopo() {
@@ -2132,6 +2153,23 @@ Copie manualmente a chave acima e envie o comprovante via Diagnóstico Avançado
             if (precosFixos.barba) document.getElementById('precoBarba').value = precosFixos.barba;
             if (precosFixos.coloracao) document.getElementById('precoColoracao').value = precosFixos.coloracao;
         });
+    </script>
+    <script>
+        (function () {
+            const params = new URLSearchParams(window.location.search);
+            const servico = params.get('servico');
+            if (servico && document.documentElement.dataset.pagina === 'agendamentos') {
+                const campo = document.getElementById('categoriaServico');
+                if (campo) campo.value = servico;
+            }
+            const pagina = document.documentElement.dataset.pagina || 'inicio';
+            document.querySelectorAll('.salon-main-nav [data-nav]').forEach(link => {
+                if (link.dataset.nav === pagina) {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+        })();
     </script>
 </body>
 </html>
