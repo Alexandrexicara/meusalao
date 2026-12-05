@@ -38,3 +38,22 @@ body>section[style*="background"]{background:#fff8f2!important;border:1px solid 
 .login-page>.login-container{width:min(100%,450px)!important;padding:30px!important}
 .login-page>footer{padding:17px!important;font-size:.85rem!important}
 @media(max-width:760px){.login-page{padding:12px!important}.login-page>.login-container{padding:22px!important}.social-link{width:42px!important;height:42px!important}}
+
+/* Paleta roxa — fundo com profundidade, sem competir com os formulários */
+body{background:radial-gradient(ellipse at 15% 8%,rgba(196,181,253,.68) 0,transparent 34%),radial-gradient(ellipse at 88% 82%,rgba(167,139,250,.48) 0,transparent 36%),linear-gradient(135deg,#f3edff 0%,#e9ddff 48%,#f7f2ff 100%)!important;color:#26183d!important}
+body.login-page{background:radial-gradient(ellipse at 15% 8%,rgba(196,181,253,.68) 0,transparent 34%),linear-gradient(135deg,#f3edff,#e9ddff 55%,#f7f2ff)!important}
+.social-float{gap:13px!important;filter:drop-shadow(0 7px 12px rgba(40,20,75,.25))!important}
+.social-icon{width:50px!important;height:50px!important;border-radius:15px!important;border:2px solid rgba(255,255,255,.96)!important;box-shadow:0 5px 15px rgba(35,20,60,.22)!important;animation:none!important}
+.social-icon svg{width:27px!important;height:27px!important;display:block!important}
+.social-icon.whatsapp{background:#25D366!important}
+.social-icon.facebook{background:#1877F2!important}
+.social-icon.instagram{background:linear-gradient(45deg,#feda75 0%,#fa7e1e 22%,#d62976 52%,#962fbf 76%,#4f5bd5 100%)!important}
+.social-icon.outra{background:#111!important}
+.social-link{width:50px!important;height:50px!important;border-radius:15px!important}
+.social-link svg{width:27px!important;height:27px!important}
+.social-link.whatsapp{background:#25D366!important}
+.social-link.facebook{background:#1877F2!important}
+.social-link.instagram{background:linear-gradient(45deg,#feda75 0%,#fa7e1e 22%,#d62976 52%,#962fbf 76%,#4f5bd5 100%)!important}
+.social-link.outra{background:#111!important}
+.social-icon:hover,.social-link:hover{transform:translateY(-3px) scale(1.05)!important}
+@media(max-width:760px){.social-icon,.social-link{width:44px!important;height:44px!important}.social-icon svg,.social-link svg{width:24px!important;height:24px!important}}
