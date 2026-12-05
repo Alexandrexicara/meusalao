@@ -57,3 +57,70 @@ body.login-page{background:radial-gradient(ellipse at 15% 8%,rgba(196,181,253,.6
 .social-link.outra{background:#111!important}
 .social-icon:hover,.social-link:hover{transform:translateY(-3px) scale(1.05)!important}
 @media(max-width:760px){.social-icon,.social-link{width:44px!important;height:44px!important}.social-icon svg,.social-link svg{width:24px!important;height:24px!important}}
+
+
+/* Identidade violeta — Meu Salão Mundial */
+:root{
+  --ink:#24143f;--muted:#6e6281;--orange:#7c3aed;--orange-dark:#6d28d9;
+  --line:#ded0fa;--shadow:0 14px 36px rgba(76,29,149,.10);
+}
+body{
+  background:
+    radial-gradient(ellipse at 12% 10%,rgba(167,139,250,.52) 0,transparent 36%),
+    radial-gradient(ellipse at 88% 82%,rgba(196,181,253,.58) 0,transparent 38%),
+    linear-gradient(135deg,#f5f0ff 0%,#e9ddff 48%,#f8f5ff 100%)!important;
+  color:#24143f!important;
+}
+header,.login-page>.login-site-header{
+  background:linear-gradient(125deg,#32105f 0%,#5b21b6 55%,#7c3aed 100%)!important;
+  border:1px solid rgba(196,181,253,.72)!important;
+  border-bottom:4px solid #a78bfa!important;
+  box-shadow:0 18px 42px rgba(76,29,149,.20)!important;
+}
+header p{color:#eee5ff!important}
+.card,.login-container,.authcard,.service-card,.gallery-item{
+  border-color:#ded0fa!important;
+}
+.card{border-top-color:#8b5cf6!important}
+.card h2{border-bottom-color:#eee7ff!important}
+label{color:#4c3670!important}
+input,select,textarea{border-color:#c4b5fd!important;color:#2e1950!important}
+input:hover,select:hover,textarea:hover{border-color:#8b5cf6!important}
+input:focus,select:focus,textarea:focus{
+  border-color:#7c3aed!important;box-shadow:0 0 0 4px rgba(124,58,237,.16)!important;
+}
+.btn,button,.login-container button,.login-container .btn{
+  background:linear-gradient(135deg,#8b5cf6,#6d28d9)!important;
+  color:#fff!important;box-shadow:0 7px 18px rgba(109,40,217,.22)!important;
+}
+.login-header h1,.authbrand,.login-container a{color:#6d28d9!important}
+footer{
+  color:#f3eaff!important;
+  background:linear-gradient(120deg,#32105f,#5b21b6 58%,#6d28d9)!important;
+  border-color:rgba(196,181,253,.45)!important;border-top:4px solid #a78bfa!important;
+  box-shadow:0 12px 30px rgba(76,29,149,.16)!important;
+}
+footer p{color:#f3eaff!important}
+#siteFrame{border-color:#a78bfa!important}
+.social-float{gap:12px!important;filter:drop-shadow(0 7px 13px rgba(46,16,101,.24))!important}
+.social-icon,.social-link{
+  width:50px!important;height:50px!important;border-radius:15px!important;
+  border:2px solid rgba(255,255,255,.98)!important;
+  box-shadow:0 6px 16px rgba(46,16,101,.22)!important;
+  animation:none!important;transform:none!important;
+}
+.social-icon svg,.social-link svg{width:27px!important;height:27px!important;display:block!important}
+.social-icon.whatsapp,.social-link.whatsapp{background:#25D366!important}
+.social-icon.facebook,.social-link.facebook{background:#1877F2!important}
+.social-icon.instagram,.social-link.instagram{
+  background:linear-gradient(45deg,#feda75 0%,#fa7e1e 22%,#d62976 52%,#962fbf 76%,#4f5bd5 100%)!important
+}
+.social-icon.outra,.social-link.outra{background:#111!important}
+.social-icon:hover,.social-link:hover{
+  transform:translateY(-3px) scale(1.05)!important;
+  box-shadow:0 9px 22px rgba(46,16,101,.28)!important;
+}
+@media(max-width:760px){
+ .social-icon,.social-link{width:44px!important;height:44px!important;border-radius:13px!important}
+ .social-icon svg,.social-link svg{width:24px!important;height:24px!important}
+}
